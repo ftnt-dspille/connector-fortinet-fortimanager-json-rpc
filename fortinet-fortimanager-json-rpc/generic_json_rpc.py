@@ -143,6 +143,65 @@ HOLD_LOCK_UNTIL_TASK_URLS = frozenset({
 SCRIPT_EXECUTE_URL = re.compile(r'^/dvmdb/(?:adom/[^/]+/)?script/execute/?$')
 
 
+# Jobs FortiManager runs on the CALLER'S SESSION after the exec returns. The connector
+# logs out when an untracked call returns, so the worker's own calls are refused
+# "-11 No permission for the resource" and the job fails inside a task the caller never
+# sees, while the RPC reports success. Measured on a live 7.6.7 appliance, workspace mode
+# off, through operations["json_rpc_execute"] (tests/live/session_task_probe.py):
+#
+#   /dvm/cmd/reload/dev-list  create_task+nonblocking  track False 0/3 ("Probe failed",
+#                             retrieveconffail)   track True 3/3
+#   /dvm/cmd/reload/dev-list  create_task (blocking)   track False 3/3   track True 3/3
+#   /securityconsole/install/device                    track False 0/3 ("get install scripts
+#                             error, st=3", status=FAILED)   track True 3/3
+#
+# In workspace mode the connector already follows an install's task while holding its
+# lock (HOLD_LOCK_UNTIL_TASK_URLS), so the session survives and those calls are not
+# refused.
+#
+# These are refused up front with a message naming the fix, instead of reporting
+# success for a job that cannot succeed. Values are the payload flag that makes the call
+# asynchronous (None = always asynchronous).
+SESSION_BOUND_TASK_URLS = {
+    "/dvm/cmd/reload/dev-list": "nonblocking",
+    "/securityconsole/install/device": None,
+}
+
+
+def _payload_flags(data) -> set:
+    flags = set()
+    if isinstance(data, dict):
+        value = data.get("flags")
+        if isinstance(value, str):
+            flags.add(value)
+        elif isinstance(value, (list, tuple)):
+            flags.update(f for f in value if isinstance(f, str))
+    return flags
+
+
+def untracked_session_task_error(action: str, url: str, data, params: dict) -> Union[str, None]:
+    """Message for an execute that will always fail because nothing keeps its session alive."""
+    tracked = params.get("track_task", False)
+    if isinstance(tracked, str):
+        tracked = tracked.strip().lower() in ("true", "1", "yes", "on")
+    if action != "execute" or bool(tracked):
+        return None
+    norm = (url or "").rstrip("/")
+    if norm not in SESSION_BOUND_TASK_URLS:
+        return None
+    flag = SESSION_BOUND_TASK_URLS[norm]
+    if flag is not None and flag not in _payload_flags(data):
+        return None   # synchronous form: FMG finishes the job before the RPC returns
+    how = (f"set track_task to true, or drop the '{flag}' flag so FortiManager finishes the job "
+           f"before replying" if flag else "set track_task to true")
+    symptom = ('"get install scripts error" / status=FAILED' if "install" in norm
+               else '"Probe failed" / "No permission for the resource"')
+    return (f"Refusing {norm} with track_task false: FortiManager runs this job on the "
+            f"connector's session after the call returns, and the connector logs out at once, so "
+            f"the job always fails ({symptom}) while "
+            f"the call reports success. To run it, {how}.")
+
+
 def holds_lock_until_task(url: str) -> bool:
     return url in HOLD_LOCK_UNTIL_TASK_URLS or bool(SCRIPT_EXECUTE_URL.match(url or ""))
 
@@ -1168,6 +1227,15 @@ def perform_rpc_action(action: str, config: dict, params: dict) -> dict:
                     and url not in NO_LOCK_URLS
                     and not requests_server_side_lock(data)
                 )
+
+                # Refuse, before any lock or RPC, a job that will always fail because
+                # nothing keeps its session alive. When the connector itself follows the
+                # task (an install holding its workspace lock) the session survives, so
+                # that path is left alone.
+                if not (needs_lock and holds_lock_until_task(url)):
+                    refusal = untracked_session_task_error(action, url, data, params)
+                    if refusal:
+                        raise ConnectorError(refusal)
 
                 # Name the reason. "Did this call lock, and if not why not?" is the first
                 # question asked when a workspace goes wrong, and until this line the

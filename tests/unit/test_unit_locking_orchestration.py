@@ -1404,3 +1404,83 @@ class TestMoveCloneReplace:
         run_action(fmg, "clone", {"url": "/pm/config/adom/root/obj/firewall/address/a",
                                   "data": {"name": "b"}}, BASE_CONFIG)
         assert fmg.clone_kwargs == {"data": {"name": "b"}}
+
+
+# ---------------------------------------------------------------------------
+# Session-bound jobs: refused when untracked, because they always fail
+# ---------------------------------------------------------------------------
+
+RELOAD_URL = "/dvm/cmd/reload/dev-list"
+RELOAD_NB = {"adom": "root", "flags": ["create_task", "nonblocking"],
+             "reload-dev-member-list": [{"name": "dev1", "vdom": "root"}]}
+
+
+class TestSessionBoundTasks:
+    @pytest.mark.parametrize("uses_workspace", [True, False])
+    def test_untracked_nonblocking_retrieve_is_refused_before_any_call(self, uses_workspace):
+        fmg = FakeFMG(uses_workspace=uses_workspace)
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": RELOAD_URL, "data": RELOAD_NB}, BASE_CONFIG)
+        assert "track_task" in str(err.value) and "nonblocking" in str(err.value)
+        assert ("execute", RELOAD_URL) not in fmg.calls
+        assert not any(name == "lock_adom" for name, _ in fmg.calls)
+
+    @pytest.mark.parametrize("value", [False, "false", "False", "0", ""])
+    def test_track_task_false_in_any_form_is_refused(self, value):
+        fmg = FakeFMG(uses_workspace=False)
+        with pytest.raises(Exception):
+            run_action(fmg, "execute", {"url": RELOAD_URL, "data": RELOAD_NB, "track_task": value},
+                       BASE_CONFIG)
+
+    def test_tracked_retrieve_runs_and_is_followed(self):
+        fmg = FakeFMG(uses_workspace=False, exec_result=(0, {"taskid": 7}))
+        run_action(fmg, "execute", {"url": RELOAD_URL, "data": RELOAD_NB, "track_task": True}, BASE_CONFIG)
+        assert ("execute", RELOAD_URL) in fmg.calls
+        assert ("track_task", 7) in fmg.calls
+
+    def test_blocking_retrieve_is_allowed_untracked(self):
+        fmg = FakeFMG(uses_workspace=False)
+        data = dict(RELOAD_NB, flags=["create_task"])
+        run_action(fmg, "execute", {"url": RELOAD_URL, "data": data}, BASE_CONFIG)
+        assert ("execute", RELOAD_URL) in fmg.calls
+
+    def test_other_execute_urls_are_untouched(self):
+        fmg = FakeFMG(uses_workspace=False)
+        run_action(fmg, "execute", {"url": "/sys/proxy/json", "data": {"action": "get"}}, BASE_CONFIG)
+        assert ("execute", "/sys/proxy/json") in fmg.calls
+
+    def test_get_on_the_same_url_is_untouched(self):
+        fmg = FakeFMG(uses_workspace=False)
+        run_action(fmg, "get", {"url": RELOAD_URL, "data": RELOAD_NB}, BASE_CONFIG)
+        assert ("get", RELOAD_URL) in fmg.calls
+
+    INSTALL_DEV = {"adom": "root", "scope": [{"name": "dev1", "vdom": "root"}], "flags": ["none"]}
+
+    def test_untracked_install_without_workspace_is_refused(self):
+        fmg = FakeFMG(uses_workspace=False)
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": "/securityconsole/install/device", "data": self.INSTALL_DEV},
+                       BASE_CONFIG)
+        assert "get install scripts error" in str(err.value)
+        assert ("execute", "/securityconsole/install/device") not in fmg.calls
+
+    def test_untracked_install_in_workspace_mode_is_followed_not_refused(self):
+        # The connector holds the lock and follows the task itself, so the session lives.
+        fmg = FakeFMG(uses_workspace=True)
+        run_action(fmg, "execute", {"url": "/securityconsole/install/device", "data": self.INSTALL_DEV},
+                   BASE_CONFIG)
+        assert ("execute", "/securityconsole/install/device") in fmg.calls
+        assert ("track_task", 42) in fmg.calls
+
+    def test_tracked_install_without_workspace_runs(self):
+        fmg = FakeFMG(uses_workspace=False)
+        run_action(fmg, "execute", {"url": "/securityconsole/install/device", "data": self.INSTALL_DEV,
+                                    "track_task": True}, BASE_CONFIG)
+        assert ("track_task", 42) in fmg.calls
+
+    def test_untracked_install_with_auto_lock_ws_is_refused(self):
+        # auto_lock_ws skips the connector's lock, so nothing follows the task.
+        fmg = FakeFMG(uses_workspace=True)
+        data = dict(self.INSTALL_DEV, flags=["auto_lock_ws"])
+        with pytest.raises(Exception):
+            run_action(fmg, "execute", {"url": "/securityconsole/install/device", "data": data}, BASE_CONFIG)
