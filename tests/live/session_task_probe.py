@@ -97,6 +97,8 @@ def main():
     p.add_argument("--vdom", default="root")
     p.add_argument("--repeat", type=int, default=3)
     p.add_argument("--arms", default="reload_nb,reload_block,install")
+    p.add_argument("--pkg", help="install_pkg arm: a policy package scoped to --device")
+    p.add_argument("--tracks", default="False,True")
     a = p.parse_args()
     member = [{"name": a.device, "vdom": a.vdom}]
     arms = {
@@ -109,10 +111,14 @@ def main():
         "install": ("/securityconsole/install/device",
                     "/securityconsole/install/device",
                     {"adom": a.adom, "scope": member, "flags": ["none"]}),
+        # --pkg must already match the device (e.g. imported from it), so the install is a no-op.
+        "install_pkg": ("/securityconsole/install/package",
+                        "/securityconsole/install/package",
+                        {"adom": a.adom, "pkg": a.pkg, "scope": member, "flags": ["none"]}),
     }
     for key in a.arms.split(","):
         label, url, data = arms[key]
-        for track in (False, True):
+        for track in (t.strip() == "True" for t in a.tracks.split(",")):
             arm(label, url, data, track, a.repeat)
 
 

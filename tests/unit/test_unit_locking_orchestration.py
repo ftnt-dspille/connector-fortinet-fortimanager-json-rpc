@@ -691,7 +691,8 @@ class TestAutoLockWorkspaceFlag:
 
     AUTO_LOCK_PAYLOAD = {"data": {"adom": "root", "pkg": "Pkg1",
                                   "scope": [{"name": "dev1", "vdom": "root"}],
-                                  "flags": ["auto_lock_ws"]}}
+                                  "flags": ["auto_lock_ws"]},
+                         "track_task": True}   # untracked is refused (TestSessionBoundTasks)
 
     @pytest.mark.parametrize("config", [BASE_CONFIG, MINIMAL])
     def test_no_lock_is_taken_when_the_payload_asks_fmg_to_lock(self, config):
@@ -727,7 +728,7 @@ class TestAutoLockWorkspaceFlag:
     def test_flag_forms_that_appear_in_real_traffic(self, flags):
         fmg = FakeFMG()
         params = {"url": INSTALL_PACKAGE_URL,
-                  "data": {"adom": "root", "pkg": "Pkg1", "flags": flags}}
+                  "data": {"adom": "root", "pkg": "Pkg1", "flags": flags}, "track_task": True}
         run_action(fmg, "execute", params, MINIMAL)
         assert workspace_calls(fmg) == []
 
@@ -1463,6 +1464,23 @@ class TestSessionBoundTasks:
                        BASE_CONFIG)
         assert "get install scripts error" in str(err.value)
         assert ("execute", "/securityconsole/install/device") not in fmg.calls
+
+    INSTALL_PKG = {"adom": "root", "pkg": "p1", "scope": [{"name": "dev1", "vdom": "root"}], "flags": ["none"]}
+
+    def test_untracked_package_install_without_workspace_is_refused(self):
+        fmg = FakeFMG(uses_workspace=False)
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": "/securityconsole/install/package", "data": self.INSTALL_PKG},
+                       BASE_CONFIG)
+        assert "track_task" in str(err.value)
+        assert ("execute", "/securityconsole/install/package") not in fmg.calls
+
+    def test_untracked_package_install_in_workspace_mode_is_followed(self):
+        fmg = FakeFMG(uses_workspace=True)
+        run_action(fmg, "execute", {"url": "/securityconsole/install/package", "data": self.INSTALL_PKG},
+                   BASE_CONFIG)
+        assert ("execute", "/securityconsole/install/package") in fmg.calls
+        assert ("track_task", 42) in fmg.calls
 
     def test_untracked_install_in_workspace_mode_is_followed_not_refused(self):
         # The connector holds the lock and follows the task itself, so the session lives.

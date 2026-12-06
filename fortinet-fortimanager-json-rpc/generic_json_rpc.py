@@ -154,10 +154,13 @@ SCRIPT_EXECUTE_URL = re.compile(r'^/dvmdb/(?:adom/[^/]+/)?script/execute/?$')
 #   /dvm/cmd/reload/dev-list  create_task (blocking)   track False 3/3   track True 3/3
 #   /securityconsole/install/device                    track False 0/3 ("get install scripts
 #                             error, st=3", status=FAILED)   track True 3/3
+#   /securityconsole/install/package                   track False 0/3 ("Init vpnmgr context
+#                             failed")   track True 3/3
 #
 # In workspace mode the connector already follows an install's task while holding its
 # lock (HOLD_LOCK_UNTIL_TASK_URLS), so the session survives and those calls are not
-# refused.
+# refused: measured untracked in workspace mode, install/device 3/3 and install/package
+# 3/3. /securityconsole/reinstall/package is not measured and not listed.
 #
 # These are refused up front with a message naming the fix, instead of reporting
 # success for a job that cannot succeed. Values are the payload flag that makes the call
@@ -165,6 +168,7 @@ SCRIPT_EXECUTE_URL = re.compile(r'^/dvmdb/(?:adom/[^/]+/)?script/execute/?$')
 SESSION_BOUND_TASK_URLS = {
     "/dvm/cmd/reload/dev-list": "nonblocking",
     "/securityconsole/install/device": None,
+    "/securityconsole/install/package": None,
 }
 
 
@@ -194,8 +198,9 @@ def untracked_session_task_error(action: str, url: str, data, params: dict) -> U
         return None   # synchronous form: FMG finishes the job before the RPC returns
     how = (f"set track_task to true, or drop the '{flag}' flag so FortiManager finishes the job "
            f"before replying" if flag else "set track_task to true")
-    symptom = ('"get install scripts error" / status=FAILED' if "install" in norm
-               else '"Probe failed" / "No permission for the resource"')
+    symptom = {"/securityconsole/install/device": '"get install scripts error" / status=FAILED',
+               "/securityconsole/install/package": '"Init vpnmgr context failed"',
+               }.get(norm, '"Probe failed" / "No permission for the resource"')
     return (f"Refusing {norm} with track_task false: FortiManager runs this job on the "
             f"connector's session after the call returns, and the connector logs out at once, so "
             f"the job always fails ({symptom}) while "
