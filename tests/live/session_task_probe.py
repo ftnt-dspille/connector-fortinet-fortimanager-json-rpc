@@ -71,18 +71,18 @@ def task_outcome(task_id, wait=300):
         fmg.logout()
 
 
-def arm(label, url, data, track, repeat):
+def arm(label, url, data, track, repeat, task_timeout=300):
     rows = []
     for i in range(repeat):
         try:
             r = operations["json_rpc_execute"](config(), {"url": url, "data": json.dumps(data),
-                                                          "track_task": track, "task_timeout": 300})
+                                                          "track_task": track, "task_timeout": task_timeout})
         except Exception as e:  # the guard under test raises ConnectorError
             rows.append(("refused", str(e)[:160]))
             continue
         er = (r or {}).get("execute_response") or {}
         tid = er.get("taskid") or er.get("task")
-        rows.append(task_outcome(tid) if tid else ("no task", json.dumps(r)[:160]))
+        rows.append(task_outcome(tid, wait=task_timeout) if tid else ("no task", json.dumps(r)[:160]))
         time.sleep(3)
     ok = sum(1 for r in rows if r[0] in ("done", 4))
     print(f"{label:<44} track={str(track):<5} ok {ok}/{repeat}")
@@ -99,6 +99,13 @@ def main():
     p.add_argument("--arms", default="reload_nb,reload_block,install")
     p.add_argument("--pkg", help="install_pkg arm: a policy package scoped to --device")
     p.add_argument("--tracks", default="False,True")
+    p.add_argument("--script-remote", help="script_remote arm: a remote_device CLI script")
+    p.add_argument("--script-db", help="script_db arm: a device_database CLI script")
+    p.add_argument("--device-ip", help="add_dev arm: the device's management address")
+    p.add_argument("--device-user", default="admin")
+    p.add_argument("--image", help="fw_upgrade arm: staged image version")
+    p.add_argument("--task-timeout", type=int, default=300)
+    p.add_argument("--no-guard", action="store_true", help="disable the connector's untracked refusal")
     a = p.parse_args()
     member = [{"name": a.device, "vdom": a.vdom}]
     arms = {
@@ -115,11 +122,56 @@ def main():
         "install_pkg": ("/securityconsole/install/package",
                         "/securityconsole/install/package",
                         {"adom": a.adom, "pkg": a.pkg, "scope": member, "flags": ["none"]}),
+        "reinstall_pkg": ("/securityconsole/reinstall/package",
+                          "/securityconsole/reinstall/package",
+                          {"adom": a.adom, "flags": ["none"], "target": [{"pkg": a.pkg, "scope": member}]}),
+        "assign_pkg": ("/securityconsole/assign/package",
+                       "/securityconsole/assign/package",
+                       {"adom": a.adom, "pkg": a.pkg, "target": member, "flags": ["none"]}),
+        # re-imports the device's own policy into --pkg (overwrites it with the same rules)
+        "import_objs": ("/securityconsole/import/dev/objs",
+                        "/securityconsole/import/dev/objs",
+                        {"adom": a.adom, "dst_name": a.pkg, "if_all_policy": "enable", "import_action": "do",
+                         "name": a.device, "vdom": a.vdom, "if_all_objs": "all", "add_mappings": "enable"}),
+        "update_dev": ("/dvm/cmd/update/device nonblocking",
+                       "/dvm/cmd/update/device",
+                       {"adom": a.adom, "device": a.device, "flags": ["create_task", "nonblocking"]}),
+        # --script-remote / --script-db name existing scripts (remote: a read-only CLI;
+        # db: a no-op set of the current value)
+        "script_remote": ("/dvmdb/adom/<adom>/script/execute remote",
+                          f"/dvmdb/adom/{a.adom}/script/execute",
+                          {"adom": a.adom, "script": a.script_remote, "scope": member}),
+        "script_db": ("/dvmdb/adom/<adom>/script/execute device db",
+                      f"/dvmdb/adom/{a.adom}/script/execute",
+                      {"adom": a.adom, "script": a.script_db, "scope": member}),
+        # destructive pair: run del_dev, then add_dev (needs --device-ip and FGT_PASSWORD) to bring it back
+        "del_dev": ("/dvm/cmd/del/device",
+                    "/dvm/cmd/del/device",
+                    {"adom": a.adom, "device": a.device, "flags": ["create_task", "nonblocking"]}),
+        "add_dev": ("/dvm/cmd/add/device",
+                    "/dvm/cmd/add/device",
+                    {"adom": a.adom, "flags": ["create_task", "nonblocking"],
+                     "device": {"name": a.device, "ip": a.device_ip, "adm_usr": a.device_user,
+                                "adm_pass": os.environ.get("FGT_PASSWORD", ""), "mgmt_mode": "fmg"}}),
+        # authorize a device sitting as unregistered (the way back after del_dev: the FGT re-registers)
+        "promote_dev": ("/dvm/cmd/add/device promote_unreg",
+                        "/dvm/cmd/add/device",
+                        {"adom": a.adom, "flags": ["create_task", "nonblocking"],
+                         "device": {"name": a.device, "device action": "promote_unreg", "adm_usr": a.device_user,
+                                    "adm_pass": os.environ.get("FGT_PASSWORD", "")}}),
+        # REAL firmware move (reboots the device): --image is a staged image, e.g. 7.6.8-b3744-M
+        "fw_upgrade": ("/um/image/upgrade/ext",
+                       "/um/image/upgrade/ext",
+                       {"adom": a.adom, "flags": 900, "create_task": "enable",
+                        "devices": [{"name": a.device, "image": a.image}]}),
     }
+    if a.no_guard:   # measure FortiManager itself, not the connector's refusal
+        gjr = importlib.import_module("fortinet-fortimanager-json-rpc.generic_json_rpc")
+        gjr.untracked_session_task_error = lambda *args, **kw: None
     for key in a.arms.split(","):
         label, url, data = arms[key]
         for track in (t.strip() == "True" for t in a.tracks.split(",")):
-            arm(label, url, data, track, a.repeat)
+            arm(label, url, data, track, a.repeat, a.task_timeout)
 
 
 if __name__ == "__main__":

@@ -1482,6 +1482,40 @@ class TestSessionBoundTasks:
         assert ("execute", "/securityconsole/install/package") in fmg.calls
         assert ("track_task", 42) in fmg.calls
 
+    def test_untracked_reinstall_without_workspace_is_refused(self):
+        fmg = FakeFMG(uses_workspace=False)
+        data = {"adom": "root", "flags": ["none"],
+                "target": [{"pkg": "p1", "scope": [{"name": "dev1", "vdom": "root"}]}]}
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": "/securityconsole/reinstall/package", "data": data}, BASE_CONFIG)
+        assert "Init vpnmgr context failed" in str(err.value)
+        assert ("execute", "/securityconsole/reinstall/package") not in fmg.calls
+
+    PROMOTE = {"adom": "root", "flags": ["create_task", "nonblocking"],
+               "device": {"name": "dev1", "device action": "promote_unreg"}}
+
+    @pytest.mark.parametrize("uses_workspace", [False, True])
+    def test_untracked_nonblocking_add_device_is_refused(self, uses_workspace):
+        fmg = FakeFMG(uses_workspace=uses_workspace)
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": "/dvm/cmd/add/device", "data": self.PROMOTE}, BASE_CONFIG)
+        assert "half-added" in str(err.value)
+        assert ("execute", "/dvm/cmd/add/device") not in fmg.calls
+
+    def test_blocking_add_device_is_allowed_untracked(self):
+        fmg = FakeFMG(uses_workspace=False)
+        data = dict(self.PROMOTE, flags=["create_task"])
+        run_action(fmg, "execute", {"url": "/dvm/cmd/add/device", "data": data}, BASE_CONFIG)
+        assert ("execute", "/dvm/cmd/add/device") in fmg.calls
+
+    @pytest.mark.parametrize("url", ["/dvm/cmd/del/device", "/dvm/cmd/update/device",
+                                     "/securityconsole/import/dev/objs", "/um/image/upgrade/ext"])
+    def test_measured_safe_async_calls_are_not_refused(self, url):
+        fmg = FakeFMG(uses_workspace=False)
+        run_action(fmg, "execute", {"url": url, "data": {"adom": "root", "flags": ["create_task", "nonblocking"]}},
+                   BASE_CONFIG)
+        assert ("execute", url) in fmg.calls
+
     def test_untracked_install_in_workspace_mode_is_followed_not_refused(self):
         # The connector holds the lock and follows the task itself, so the session lives.
         fmg = FakeFMG(uses_workspace=True)

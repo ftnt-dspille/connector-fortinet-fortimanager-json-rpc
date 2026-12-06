@@ -156,11 +156,21 @@ SCRIPT_EXECUTE_URL = re.compile(r'^/dvmdb/(?:adom/[^/]+/)?script/execute/?$')
 #                             error, st=3", status=FAILED)   track True 3/3
 #   /securityconsole/install/package                   track False 0/3 ("Init vpnmgr context
 #                             failed")   track True 3/3
+#   /securityconsole/reinstall/package                 track False 0/3 ("Init vpnmgr context
+#                             failed")   track True 3/3
+#   /dvm/cmd/add/device  promote_unreg, create_task+nonblocking   track False 0/1 ("update
+#                             failed, reason: Probe failed"; the device is left half-added)
+#                             track True 1/1
+#
+# Measured and NOT session-bound (untracked succeeded every time, workspace mode off):
+#   /dvm/cmd/update/device nonblocking 3/3, /dvmdb/adom/<adom>/script/execute (remote and
+#   device-database scripts) 3/3 each, /securityconsole/import/dev/objs 3/3,
+#   /dvm/cmd/del/device nonblocking 1/1, /um/image/upgrade/ext (real upgrade) 2/2.
 #
 # In workspace mode the connector already follows an install's task while holding its
 # lock (HOLD_LOCK_UNTIL_TASK_URLS), so the session survives and those calls are not
 # refused: measured untracked in workspace mode, install/device 3/3 and install/package
-# 3/3. /securityconsole/reinstall/package is not measured and not listed.
+# 3/3.
 #
 # These are refused up front with a message naming the fix, instead of reporting
 # success for a job that cannot succeed. Values are the payload flag that makes the call
@@ -169,6 +179,8 @@ SESSION_BOUND_TASK_URLS = {
     "/dvm/cmd/reload/dev-list": "nonblocking",
     "/securityconsole/install/device": None,
     "/securityconsole/install/package": None,
+    "/securityconsole/reinstall/package": None,
+    "/dvm/cmd/add/device": "nonblocking",
 }
 
 
@@ -200,6 +212,8 @@ def untracked_session_task_error(action: str, url: str, data, params: dict) -> U
            f"before replying" if flag else "set track_task to true")
     symptom = {"/securityconsole/install/device": '"get install scripts error" / status=FAILED',
                "/securityconsole/install/package": '"Init vpnmgr context failed"',
+               "/securityconsole/reinstall/package": '"Init vpnmgr context failed"',
+               "/dvm/cmd/add/device": '"Probe failed", device left half-added',
                }.get(norm, '"Probe failed" / "No permission for the resource"')
     return (f"Refusing {norm} with track_task false: FortiManager runs this job on the "
             f"connector's session after the call returns, and the connector logs out at once, so "
