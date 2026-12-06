@@ -160,12 +160,22 @@ SCRIPT_EXECUTE_URL = re.compile(r'^/dvmdb/(?:adom/[^/]+/)?script/execute/?$')
 #                             failed")   track True 3/3
 #   /dvm/cmd/add/device  promote_unreg, create_task+nonblocking   track False 0/1 ("update
 #                             failed, reason: Probe failed"; the device is left half-added)
+#                             track True 1/1; workspace mode track False 0/1 (same)
+#   /securityconsole/install/objects/v2 (partial install)   track False 0/2 ("internal
+#                             error"), workspace mode 0/2 too (no lock is held across it)
 #                             track True 1/1
+#
+# The same results held for an HA cluster target, a device-group scope, and API-key
+# auth (install/device 0/3, Retrieve 0/3, install/package 0/3, reinstall/package with a
+# real change 0/2 untracked; all succeeded tracked). An install with nothing to push can
+# finish before the logout and succeed untracked; one with a real change cannot.
 #
 # Measured and NOT session-bound (untracked succeeded every time, workspace mode off):
 #   /dvm/cmd/update/device nonblocking 3/3, /dvmdb/adom/<adom>/script/execute (remote and
 #   device-database scripts) 3/3 each, /securityconsole/import/dev/objs 3/3,
-#   /dvm/cmd/del/device nonblocking 1/1, /um/image/upgrade/ext (real upgrade) 2/2.
+#   /dvm/cmd/del/device nonblocking 2/2, /um/image/upgrade/ext (real upgrade) 2/2.
+#   /deployment/revert, /dvm/cmd/discover/device and /dvm/cmd/import/dev-list answer
+#   synchronously (no task), so the session cannot matter.
 #
 # In workspace mode the connector already follows an install's task while holding its
 # lock (HOLD_LOCK_UNTIL_TASK_URLS), so the session survives and those calls are not
@@ -181,6 +191,7 @@ SESSION_BOUND_TASK_URLS = {
     "/securityconsole/install/package": None,
     "/securityconsole/reinstall/package": None,
     "/dvm/cmd/add/device": "nonblocking",
+    "/securityconsole/install/objects/v2": None,
 }
 
 
@@ -214,6 +225,7 @@ def untracked_session_task_error(action: str, url: str, data, params: dict) -> U
                "/securityconsole/install/package": '"Init vpnmgr context failed"',
                "/securityconsole/reinstall/package": '"Init vpnmgr context failed"',
                "/dvm/cmd/add/device": '"Probe failed", device left half-added',
+               "/securityconsole/install/objects/v2": '"internal error"',
                }.get(norm, '"Probe failed" / "No permission for the resource"')
     return (f"Refusing {norm} with track_task false: FortiManager runs this job on the "
             f"connector's session after the call returns, and the connector logs out at once, so "

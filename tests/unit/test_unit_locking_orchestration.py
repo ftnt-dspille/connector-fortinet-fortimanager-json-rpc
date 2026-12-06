@@ -1502,6 +1502,16 @@ class TestSessionBoundTasks:
         assert "half-added" in str(err.value)
         assert ("execute", "/dvm/cmd/add/device") not in fmg.calls
 
+    @pytest.mark.parametrize("uses_workspace", [False, True])
+    def test_untracked_partial_install_is_refused(self, uses_workspace):
+        fmg = FakeFMG(uses_workspace=uses_workspace)
+        data = {"adom": "root", "flags": 0, "objects": [["update", "obj/firewall/address/a1", "", ""]],
+                "scope": [{"name": "dev1", "vdom": "root"}]}
+        with pytest.raises(Exception) as err:
+            run_action(fmg, "execute", {"url": "/securityconsole/install/objects/v2", "data": data}, BASE_CONFIG)
+        assert "internal error" in str(err.value)
+        assert ("execute", "/securityconsole/install/objects/v2") not in fmg.calls
+
     def test_blocking_add_device_is_allowed_untracked(self):
         fmg = FakeFMG(uses_workspace=False)
         data = dict(self.PROMOTE, flags=["create_task"])

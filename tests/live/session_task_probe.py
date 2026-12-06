@@ -50,6 +50,10 @@ def session():
 
 
 def config():
+    if os.environ.get("FMG_API_KEY"):   # measure API-key auth (no session login/logout)
+        return {"address": os.environ["ADDRESS"], "port": os.environ["PORT"], "auth_method": "API Key",
+                "api_key": os.environ["FMG_API_KEY"], "verify_ssl": False,
+                "verbose_json": False, "debug_connection": False}
     return {"address": os.environ["ADDRESS"], "port": os.environ["PORT"], "auth_method": "Username/Password",
             "username": os.environ["FMG_USER"], "password": os.environ["PASSWORD"], "verify_ssl": False,
             "verbose_json": False, "debug_connection": False}
@@ -103,6 +107,8 @@ def main():
     p.add_argument("--script-db", help="script_db arm: a device_database CLI script")
     p.add_argument("--device-ip", help="add_dev arm: the device's management address")
     p.add_argument("--device-user", default="admin")
+    p.add_argument("--object", help="install_obj arm: ADOM object path, e.g. obj/firewall/address/<name>")
+    p.add_argument("--group", help="install_grp arm: a device group containing --device")
     p.add_argument("--image", help="fw_upgrade arm: staged image version")
     p.add_argument("--task-timeout", type=int, default=300)
     p.add_argument("--no-guard", action="store_true", help="disable the connector's untracked refusal")
@@ -159,6 +165,14 @@ def main():
                         {"adom": a.adom, "flags": ["create_task", "nonblocking"],
                          "device": {"name": a.device, "device action": "promote_unreg", "adm_usr": a.device_user,
                                     "adm_pass": os.environ.get("FGT_PASSWORD", "")}}),
+        "install_grp": ("/securityconsole/install/device group scope",
+                        "/securityconsole/install/device",
+                        {"adom": a.adom, "scope": [{"name": a.group}], "flags": ["none"]}),
+        "install_obj": ("/securityconsole/install/objects/v2",
+                        "/securityconsole/install/objects/v2",
+                        # partial install (needs `set partial-install enable`); --object must be used by a
+                        # policy on the device, e.g. obj/firewall/address/<name>
+                        {"adom": a.adom, "flags": 0, "objects": [["update", a.object, "", ""]], "scope": member}),
         # REAL firmware move (reboots the device): --image is a staged image, e.g. 7.6.8-b3744-M
         "fw_upgrade": ("/um/image/upgrade/ext",
                        "/um/image/upgrade/ext",
