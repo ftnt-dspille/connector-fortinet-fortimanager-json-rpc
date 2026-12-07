@@ -29,7 +29,7 @@
 
 4. Create a virtual environment and install dependencies.
    ```bash
-   uv venv
+   uv venv --python 3.14
    uv pip install -r requirements.txt
    ```
 
