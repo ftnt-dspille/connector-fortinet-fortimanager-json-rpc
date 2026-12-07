@@ -1,0 +1,1305 @@
+# Source of truth for the sample playbook collection shipped with the
+# Fortinet FortiManager JSON RPC connector. Build playbooks.json from this file:
+#   fsrpb compile playbooks/playbooks.yaml -o playbooks/playbooks.json
+#
+# Two groups of playbooks:
+#   Use-case playbooks ("Device: ...", "Policy Package: ...", ...) take inputs an
+#   operator knows (device names, ADOM, package, IP address) and hide the FortiManager
+#   API: they build the URL and payload, track the task where one is started, and
+#   return a plain-language result in the "result" variable.
+#   Raw API playbooks ("JSON RPC ...") are one-per-operation escape hatches that send
+#   the URL and data you type straight to the connector.
+
+collection: Sample - Fortinet FortiManager JSON RPC - 1.2.8
+description: >-
+  Ready-to-run playbooks for the Fortinet FortiManager JSON RPC connector. The
+  use-case playbooks cover the common FortiManager jobs (device onboarding, config
+  retrieve and install, policy package preview and install, address block and
+  unblock, per-device variables, firmware upgrade path, task status and lookups).
+  The JSON RPC playbooks are one-per-operation raw API calls for anything else.
+visible: true
+
+playbooks:
+
+  # ---------------------------------------------------------------------------
+  # Devices
+  # ---------------------------------------------------------------------------
+
+  - name: "Device: List Managed Devices"
+    description: "Lists the FortiGate devices managed in an ADOM with their IP, FortiOS version, connection status and config sync state."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: List Managed Devices"
+        requires_record: false
+        inputVariables:
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: List Devices
+
+      - name: List Devices
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/dvmdb/adom/{{ vars.adom }}/device"
+          data: '{"fields": ["name", "ip", "sn", "os_ver", "mr", "patch", "platform_str", "conn_status", "conf_status", "db_status", "ha_mode", "mgmt_mode"]}'
+        next: Show Devices
+
+      - name: Show Devices
+        type: set_variable
+        vars:
+          summary: |
+            {%- set d = vars.steps.List_Devices.data -%}
+            {%- if d.status != 0 -%}
+            Could not list devices in ADOM {{ vars.adom }} (FortiManager status {{ d.status }}).
+            {%- elif (d.get_response | length) == 0 -%}
+            No devices are managed in ADOM {{ vars.adom }}.
+            {%- else -%}
+            {{ d.get_response | length }} device(s) in ADOM {{ vars.adom }}:
+            {% for dev in d.get_response -%}
+            - {{ dev.name }} | {{ dev.ip }} | {{ dev.platform_str }} | FortiOS {{ dev.os_ver.split('.')[0] }}.{{ dev.mr }}.{{ dev.patch }} | connection {{ dev.conn_status }} | config {{ dev.conf_status }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Device: List Unauthorized Devices"
+    description: "Lists FortiGates that have connected to FortiManager and are waiting to be authorized into an ADOM."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: List Unauthorized Devices"
+        requires_record: false
+        next: List Unauthorized
+
+      - name: List Unauthorized
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/dvmdb/device"
+          data: '{"filter": [["mgmt_mode", "==", 0], "&&", ["os_type", "==", "fos"]]}'
+        next: Show Unauthorized
+
+      - name: Show Unauthorized
+        type: set_variable
+        vars:
+          summary: |
+            {%- set d = vars.steps.List_Unauthorized.data -%}
+            {%- if d.status != 0 -%}
+            Could not list unauthorized devices (FortiManager status {{ d.status }}).
+            {%- elif (d.get_response | length) == 0 -%}
+            No FortiGate is waiting for authorization on this FortiManager.
+            {%- else -%}
+            {{ d.get_response | length }} FortiGate(s) waiting for authorization:
+            {% for dev in d.get_response -%}
+            - {{ dev.name }} | serial {{ dev.sn }} | {{ dev.ip }} | FortiOS {{ dev.os_ver }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Device: Authorize Device"
+    description: "Authorizes an unauthorized FortiGate into an ADOM. Checks first that the device is actually waiting, then runs the authorization and follows the FortiManager task to the end."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: Authorize Device"
+        requires_record: false
+        inputVariables:
+          - {name: device_name, label: "Device name (the serial number, as listed by List Unauthorized Devices)", formType: text}
+          - {name: adom, label: "ADOM to authorize into (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          device: "{{ vars.input.params.device_name | trim }}"
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Find Pending Device
+
+      - name: Find Pending Device
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/dvmdb/device"
+          data: '{"filter": [["name", "==", "{{ vars.device }}"], "&&", ["mgmt_mode", "==", 0]]}'
+        next: Is Waiting
+
+      - name: Is Waiting
+        type: decision
+        conditions:
+          - display: waiting
+            when: "{{ (vars.steps.Find_Pending_Device.data.get_response or []) | length > 0 }}"
+            next: Authorize Device
+        default: Not Waiting
+
+      - name: Authorize Device
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/dvm/cmd/add/device"
+          track_task: true
+          data: '{{ {"adom": vars.adom, "flags": ["create_task", "nonblocking"], "device": {"name": vars.device, "device action": "promote_unreg", "mgmt_mode": "fmg", "adm_user": "admin", "adm_pass": ""}} }}'
+        next: Authorize Result
+
+      - name: Authorize Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Authorize_Device.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Authorize failed for {{ vars.device }} in ADOM {{ vars.adom }}: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            {{ vars.device }} is authorized into ADOM {{ vars.adom }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            Authorize of {{ vars.device }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: Not Waiting
+        type: set_variable
+        vars:
+          summary: "Nothing was authorized: {{ vars.device }} is not in the unauthorized device list on this FortiManager. Run 'Device: List Unauthorized Devices' to see what is waiting."
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Device: Retrieve Config"
+    description: "Pulls the current configuration from the FortiGates into FortiManager (retrieve config). Waits for the FortiManager task and reports the result per device."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: Retrieve Config"
+        requires_record: false
+        inputVariables:
+          - {name: devices, label: "Devices (comma separated, e.g. fgt-1,fgt-2 or fgt-1:vdom2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Retrieve
+
+      - name: Retrieve
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/dvm/cmd/reload/dev-list"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "flags": ["create_task"], "reload-dev-member-list": scope} }}
+        next: Retrieve Result
+
+      - name: Retrieve Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Retrieve.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Retrieve config failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Config retrieved for {{ vars.input.params.devices }} in ADOM {{ vars.adom }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            Retrieve config ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Device: Install Config"
+    description: "Installs the FortiManager device database (the device's pending config changes) to the listed FortiGates. Waits for the task and reports the outcome per device. Pushes pending changes to the live device."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: Install Config"
+        requires_record: false
+        inputVariables:
+          - {name: devices, label: "Devices (comma separated, e.g. fgt-1,fgt-2 or fgt-1:vdom2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Install
+
+      - name: Install
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/securityconsole/install/device"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "scope": scope} }}
+        next: Install Result
+
+      - name: Install Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Install.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Config install failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Config installed to {{ vars.input.params.devices }} in ADOM {{ vars.adom }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            Config install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Device: Run CLI Script"
+    description: "Runs an existing FortiManager CLI script against the listed FortiGates (remote script, or device database script) and reports the output."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Device: Run CLI Script"
+        requires_record: false
+        inputVariables:
+          - {name: script_name, label: "CLI script name (as defined in FortiManager)", formType: text}
+          - {name: devices, label: "Devices (comma separated, e.g. fgt-1,fgt-2 or fgt-1:vdom2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Run Script
+
+      - name: Run Script
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/dvmdb/adom/{{ vars.adom }}/script/execute"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "script": vars.input.params.script_name, "scope": scope} }}
+        next: Script Result
+
+      - name: Script Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Run_Script.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Script {{ vars.input.params.script_name }} failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Script {{ vars.input.params.script_name }} ran on {{ vars.input.params.devices }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            Script {{ vars.input.params.script_name }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}).
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Policy packages
+  # ---------------------------------------------------------------------------
+
+  - name: "Policy Package: List Policies"
+    description: "Lists the firewall policies in a policy package (IPv4 policy rows with the main matching fields)."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Policy Package: List Policies"
+        requires_record: false
+        inputVariables:
+          - {name: package, label: "Policy package name", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: List Policies
+
+      - name: List Policies
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_package_policies
+        params:
+          adom: "{{ vars.adom }}"
+          policy_package: "{{ vars.input.params.package }}"
+          fields: "policyid,name,status,action,srcintf,dstintf,srcaddr,dstaddr,service,schedule"
+        next: Show Policies
+
+      - name: Show Policies
+        type: set_variable
+        vars:
+          summary: |
+            {%- set d = vars.steps.List_Policies.data -%}
+            {%- if d.status is defined and d.status != 0 -%}
+            Could not list policies in package {{ vars.input.params.package }} (FortiManager status {{ d.status }}).
+            {%- else -%}
+            {{ d | length }} policy row(s) in package {{ vars.input.params.package }} (ADOM {{ vars.adom }}):
+            {% for p in d -%}
+            - #{{ p.policyid }} {{ p.name }} | {{ p.srcintf | join(',') if p.srcintf is iterable and p.srcintf is not string else p.srcintf }} -> {{ p.dstintf | join(',') if p.dstintf is iterable and p.dstintf is not string else p.dstintf }} | {{ p.srcaddr | join(',') if p.srcaddr is iterable and p.srcaddr is not string else p.srcaddr }} -> {{ p.dstaddr | join(',') if p.dstaddr is iterable and p.dstaddr is not string else p.dstaddr }} | {{ p.service | join(',') if p.service is iterable and p.service is not string else p.service }} | {{ p.action }} | {{ p.status }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Policy Package: Preview Install"
+    description: "Shows what installing a policy package to the listed FortiGates would change, without pushing anything. Read this before running Policy Package - Install to Devices."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Policy Package: Preview Install"
+        requires_record: false
+        inputVariables:
+          - {name: package, label: "Policy package name", formType: text}
+          - {name: devices, label: "Devices (comma separated, e.g. fgt-1,fgt-2 or fgt-1:vdom2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Preview
+
+      - name: Preview
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/securityconsole/install/preview"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "pkg": vars.input.params.package, "scope": scope} }}
+        next: Preview Result
+
+      - name: Preview Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Preview.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Preview failed for {{ vars.input.params.package }}: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state != 'done' or r.special_case_response is not defined -%}
+            Preview for {{ vars.input.params.package }} did not finish (task {{ r.task_response.id }} state {{ r.task_response.state }}). Nothing was installed.
+            {%- else -%}
+            Preview of {{ vars.input.params.package }} on {{ vars.input.params.devices }} (nothing was installed):
+            {% for p in (r.special_case_response.message | from_json) -%}
+            --- {{ p.name }} ---
+            {% if 'No preview result' in p.result %}No changes: FortiManager has nothing to push to this device.{% else %}{{ p.result }}{% endif %}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Policy Package: Install to Devices"
+    description: "Installs a policy package to the listed FortiGates and waits for the FortiManager task. Use Policy Package - Preview Install first to see what will change."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Policy Package: Install to Devices"
+        requires_record: false
+        inputVariables:
+          - {name: package, label: "Policy package name", formType: text}
+          - {name: devices, label: "Devices (comma separated, e.g. fgt-1,fgt-2 or fgt-1:vdom2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Install Package
+
+      - name: Install Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/securityconsole/install/package"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "pkg": vars.input.params.package, "flags": ["auto_lock_ws"], "scope": scope} }}
+        next: Install Result
+
+      - name: Install Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Install_Package.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            Install of {{ vars.input.params.package }} failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Installed {{ vars.input.params.package }} to {{ vars.input.params.devices }} in ADOM {{ vars.adom }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            Install of {{ vars.input.params.package }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Address objects and address-group blocking
+  # ---------------------------------------------------------------------------
+
+  - name: "Address: Create or Update Address"
+    description: "Creates a host or subnet address object in an ADOM, or updates it if it already exists. Does not install anything."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Address: Create or Update Address"
+        requires_record: false
+        inputVariables:
+          - {name: address_name, label: "Address object name", formType: text}
+          - {name: ip_address, label: "IP address (e.g. 198.51.100.10)", formType: text}
+          - {name: netmask, label: "Netmask (blank = 255.255.255.255, a single host)", formType: text}
+          - {name: comment, label: "Comment", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          mask: "{{ vars.input.params.netmask or '255.255.255.255' }}"
+        next: Save Address
+
+      - name: Save Address
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_set
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/address/{{ vars.input.params.address_name }}"
+          data: '{{ {"name": vars.input.params.address_name, "subnet": [vars.input.params.ip_address, vars.mask], "comment": vars.input.params.comment or ""} }}'
+        next: Save Result
+
+      - name: Save Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Save_Address.data -%}
+            {%- if r.status == 0 -%}
+            Address {{ vars.input.params.address_name }} saved in ADOM {{ vars.adom }}: {{ vars.input.params.ip_address }} / {{ vars.mask }}. Not installed to any device yet.
+            {%- else -%}
+            Could not save address {{ vars.input.params.address_name }} (FortiManager status {{ r.status }}).
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Address: Block IP Address"
+    description: "Blocks an IP address by adding a host address object to an address group, then installs the policy package to the listed FortiGates. The address group must be used by a deny policy in the package for the block to take effect on traffic."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Address: Block IP Address"
+        requires_record: false
+        inputVariables:
+          - {name: ip_address, label: "IP address to block", formType: text}
+          - {name: group_name, label: "Address group that the deny policy uses (created if missing)", formType: text}
+          - {name: package, label: "Policy package to install", formType: text}
+          - {name: devices, label: "Devices to install to (comma separated, e.g. fgt-1,fgt-2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          addr_name: "{{ ('blk_' ~ vars.input.params.ip_address) | replace('.', '_') }}"
+        next: Save Address
+
+      - name: Save Address
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_set
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/address/{{ vars.addr_name }}"
+          data: '{{ {"name": vars.addr_name, "subnet": [vars.input.params.ip_address, "255.255.255.255"], "comment": "Blocked from FortiSOAR"} }}'
+        next: Get Group
+
+      - name: Get Group
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}"
+          data: '{"option": ["object member"]}'
+        next: Group Exists
+
+      - name: Group Exists
+        type: decision
+        conditions:
+          - display: group exists
+            when: "{{ vars.steps.Get_Group.data.status == 0 }}"
+            next: Already In Group
+        default: Create Group
+
+      - name: Already In Group
+        type: decision
+        conditions:
+          - display: already a member
+            when: "{{ vars.addr_name in (vars.steps.Get_Group.data.get_response.member or []) }}"
+            next: Install Package
+        default: Add To Group
+
+      - name: Add To Group
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member"
+          data: '{{ {"name": vars.addr_name} }}'
+        next: Install Package
+
+      - name: Create Group
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp"
+          data: '{{ {"name": vars.input.params.group_name, "member": [vars.addr_name]} }}'
+        next: Install Package
+
+      - name: Install Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/securityconsole/install/package"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "pkg": vars.input.params.package, "flags": ["auto_lock_ws"], "scope": scope} }}
+        next: Block Result
+
+      - name: Block Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Install_Package.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            {{ vars.input.params.ip_address }} is in address group {{ vars.input.params.group_name }} (object {{ vars.addr_name }}), but the install of {{ vars.input.params.package }} failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Blocked {{ vars.input.params.ip_address }}: address {{ vars.addr_name }} is in group {{ vars.input.params.group_name }}, and {{ vars.input.params.package }} was installed to {{ vars.input.params.devices }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            {{ vars.input.params.ip_address }} is in group {{ vars.input.params.group_name }}, but the install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Address: Unblock IP Address"
+    description: "Removes an IP address object from an address group, then installs the policy package to the listed FortiGates. The address object itself is kept. Does nothing if the address is not in the group."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Address: Unblock IP Address"
+        requires_record: false
+        inputVariables:
+          - {name: ip_address, label: "IP address to unblock", formType: text}
+          - {name: group_name, label: "Address group that the block uses", formType: text}
+          - {name: package, label: "Policy package to install", formType: text}
+          - {name: devices, label: "Devices to install to (comma separated, e.g. fgt-1,fgt-2)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          addr_name: "{{ ('blk_' ~ vars.input.params.ip_address) | replace('.', '_') }}"
+        next: Get Group
+
+      - name: Get Group
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}"
+          data: '{"option": ["object member"]}'
+        next: Is Blocked
+
+      - name: Is Blocked
+        type: decision
+        conditions:
+          - display: in group
+            when: "{{ vars.steps.Get_Group.data.status == 0 and vars.addr_name in (vars.steps.Get_Group.data.get_response.member or []) }}"
+            next: Remove From Group
+        default: Not Blocked
+
+      - name: Remove From Group
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member/{{ vars.addr_name }}"
+          data: '{"option": []}'
+        next: Install Package
+
+      - name: Install Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/securityconsole/install/package"
+          track_task: true
+          data: |
+            {%- set scope = [] -%}
+            {%- for d in vars.input.params.devices.split(",") if d | trim -%}
+            {%- set p = d.split(":") -%}
+            {%- set _do = scope.append({"name": p[0] | trim, "vdom": (p[1] | trim) if p | length > 1 else "root"}) -%}
+            {%- endfor -%}
+            {{ {"adom": vars.adom, "pkg": vars.input.params.package, "flags": ["auto_lock_ws"], "scope": scope} }}
+        next: Unblock Result
+
+      - name: Unblock Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Install_Package.data -%}
+            {%- if r.status != 0 or r.task_response is not defined -%}
+            {{ vars.input.params.ip_address }} was removed from group {{ vars.input.params.group_name }}, but the install of {{ vars.input.params.package }} failed: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
+            {%- elif r.task_response.state == 'done' -%}
+            Unblocked {{ vars.input.params.ip_address }}: removed from group {{ vars.input.params.group_name }}, and {{ vars.input.params.package }} was installed to {{ vars.input.params.devices }} (task {{ r.task_response.id }} finished).
+            {%- for l in r.task_response.line %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- else -%}
+            {{ vars.input.params.ip_address }} was removed from group {{ vars.input.params.group_name }}, but the install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- endif -%}
+        next: End
+
+      - name: Not Blocked
+        type: set_variable
+        vars:
+          summary: "Nothing changed: {{ vars.input.params.ip_address }} is not in address group {{ vars.input.params.group_name }}, so there is nothing to unblock. Nothing was installed."
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Variables
+  # ---------------------------------------------------------------------------
+
+  - name: "Variable: Set Per-Device Value"
+    description: "Sets a FortiManager metadata variable to a value for one device (and VDOM). Creates the variable first if it does not exist in the ADOM. Used by templates and scripts that read per-device values."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Variable: Set Per-Device Value"
+        requires_record: false
+        inputVariables:
+          - {name: variable_name, label: "Variable name", formType: text}
+          - {name: device, label: "Device name", formType: text}
+          - {name: value, label: "Value for this device", formType: text}
+          - {name: vdom, label: "VDOM (blank = root)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          vdom: "{{ vars.input.params.vdom or 'root' }}"
+        next: Get Variable
+
+      - name: Get Variable
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable/{{ vars.input.params.variable_name }}"
+          data: '{"option": ["object member"]}'
+        next: Variable Exists
+
+      - name: Variable Exists
+        type: decision
+        conditions:
+          - display: exists
+            when: "{{ vars.steps.Get_Variable.data.status == 0 }}"
+            next: Set Device Value
+        default: Create Variable
+
+      - name: Create Variable
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable"
+          data: '{{ {"name": vars.input.params.variable_name, "description": "Created by FortiSOAR playbook", "value": ""} }}'
+        next: Set Device Value
+
+      - name: Set Device Value
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_set
+        params:
+          url: "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable/{{ vars.input.params.variable_name }}/dynamic_mapping"
+          data: '{{ {"value": vars.input.params.value, "_scope": [{"name": vars.input.params.device, "vdom": vars.vdom}]} }}'
+        next: Variable Result
+
+      - name: Variable Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Set_Device_Value.data -%}
+            {%- if r.status == 0 -%}
+            Variable {{ vars.input.params.variable_name }} is set to {{ vars.input.params.value }} for device {{ vars.input.params.device }} (VDOM {{ vars.vdom }}) in ADOM {{ vars.adom }}. It is saved in FortiManager; install a template or package to push it.
+            {%- else -%}
+            Could not set variable {{ vars.input.params.variable_name }} for {{ vars.input.params.device }} (FortiManager status {{ r.status }}).
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Firmware
+  # ---------------------------------------------------------------------------
+
+  - name: "Firmware: Show Upgrade Path"
+    description: "Shows the firmware upgrade path FortiManager would take to move a device to a target version. Preview only: nothing is upgraded and no task is created."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Firmware: Show Upgrade Path"
+        requires_record: false
+        inputVariables:
+          - {name: device, label: "Device name", formType: text}
+          - {name: version, label: "Target FortiOS version (e.g. 7.6.9)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+        next: Get Path
+
+      - name: Get Path
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/um/image/upgrade/ext"
+          track_task: false
+          data: '{{ {"adom": vars.adom, "flags": 16, "devices": [{"name": vars.input.params.device, "image": vars.input.params.version}]} }}'
+        next: Path Result
+
+      - name: Path Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set r = vars.steps.Get_Path.data -%}
+            {%- if r.status != 0 -%}
+            Could not get an upgrade path for {{ vars.input.params.device }} (FortiManager status {{ r.status }}).
+            {%- elif r.execute_response.upgrade_path is not defined -%}
+            FortiManager returned no upgrade path from the device's current version to {{ vars.input.params.version }}. Check the version name. Nothing was upgraded.
+            {%- else -%}
+            Upgrade path preview for {{ vars.input.params.device }} to {{ vars.input.params.version }} (nothing was upgraded):
+            {% for u in r.execute_response.upgrade_path -%}
+            - {{ u.name }}: {{ u.path | join(' -> ') if u.path is defined else 'no path' }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Tasks and lookups
+  # ---------------------------------------------------------------------------
+
+  - name: "Task: Get Task Status"
+    description: "Reads a FortiManager task by its ID (the task ID is returned by the install, retrieve and authorize playbooks) and reports its state, progress and the latest lines."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Task: Get Task Status"
+        requires_record: false
+        inputVariables:
+          - {name: task_id, label: "FortiManager task ID", formType: text}
+        next: Get Task
+
+      - name: Get Task
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/task/task/{{ vars.input.params.task_id }}"
+          data: '{}'
+        next: Task Result
+
+      - name: Task Result
+        type: set_variable
+        vars:
+          summary: |
+            {%- set d = vars.steps.Get_Task.data -%}
+            {%- if d.status != 0 -%}
+            Task {{ vars.input.params.task_id }} not found (FortiManager status {{ d.status }}).
+            {%- else -%}
+            Task {{ vars.input.params.task_id }}: {{ d.get_response.title }} | state {{ d.get_response.state }} | {{ d.get_response.percent }}%
+            {% for l in (d.get_response.line or []) -%}
+            - {{ l.name }}: {{ l.detail }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "ADOM: List ADOMs"
+    description: "Lists the ADOMs on the FortiManager with their FortiOS base version and workspace mode."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "ADOM: List ADOMs"
+        requires_record: false
+        next: List ADOMs
+
+      - name: List ADOMs
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/dvmdb/adom"
+          data: '{"fields": ["name", "os_ver", "mode", "workspace_mode", "state"]}'
+        next: Show ADOMs
+
+      - name: Show ADOMs
+        type: set_variable
+        vars:
+          summary: |
+            {%- set d = vars.steps.List_ADOMs.data -%}
+            {%- if d.status != 0 -%}
+            Could not list ADOMs (FortiManager status {{ d.status }}).
+            {%- else -%}
+            {{ d.get_response | length }} ADOM(s):
+            {% for a in d.get_response -%}
+            - {{ a.name }} | FortiOS base {{ a.os_ver }} | workspace mode {{ 'on' if a.workspace_mode else 'off' }}
+            {% endfor -%}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "FortiManager: Get System Status"
+    description: "Reads the FortiManager system status (hostname, version, serial, HA mode, license and time)."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "FortiManager: Get System Status"
+        requires_record: false
+        next: Get Status
+
+      - name: Get Status
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "/sys/status"
+          data: '{}'
+        next: Show Status
+
+      - name: Show Status
+        type: set_variable
+        vars:
+          summary: |
+            {%- set s = vars.steps.Get_Status.data -%}
+            {%- if s.status != 0 -%}
+            Could not read FortiManager status (status {{ s.status }}).
+            {%- else -%}
+            Hostname: {{ s.get_response['Hostname'] }}
+            Version: {{ s.get_response['Version'] }}
+            Serial number: {{ s.get_response['Serial Number'] }}
+            HA mode: {{ s.get_response['HA Mode'] }}
+            License: {{ s.get_response['License Status'] }}
+            Current time: {{ s.get_response['Current Time'] }}
+            {%- endif -%}
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Raw API playbooks (one per connector operation, for anything the use-case
+  # playbooks do not cover). Type the URL and data exactly as the FortiManager
+  # JSON-RPC API expects them.
+  # ---------------------------------------------------------------------------
+
+  - name: "JSON RPC Add"
+    description: "Raw API - sends an add (POST) to a FortiManager URL with the data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Add"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL (e.g. /pm/config/adom/root/obj/firewall/address)", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Add
+
+      - name: JSON RPC Add
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Set"
+    description: "Raw API - sends a set (upsert) to a FortiManager URL with the data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Set"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Set
+
+      - name: JSON RPC Set
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_set
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Update"
+    description: "Raw API - sends an update to a FortiManager URL with the data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Update"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Update
+
+      - name: JSON RPC Update
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_update
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Move"
+    description: "Raw API - moves an object in an ordered table (for example a firewall policy) before or after a target."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Move"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL of the object to move", formType: text}
+          - {name: option, label: "Option (before or after)", formType: text}
+          - {name: target, label: "Target (object to move relative to)", formType: text}
+        next: JSON RPC Move
+
+      - name: JSON RPC Move
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_move
+        params:
+          url: "{{ vars.input.params.url }}"
+          option: "{{ vars.input.params.option }}"
+          target: "{{ vars.input.params.target }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Clone"
+    description: "Raw API - clones an object at a FortiManager URL with the data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Clone"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Clone
+
+      - name: JSON RPC Clone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_clone
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Replace"
+    description: "Raw API - replaces an object at a FortiManager URL with the data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Replace"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Replace
+
+      - name: JSON RPC Replace
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_replace
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Get"
+    description: "Raw API - reads a FortiManager URL. Data is optional (options and filter)."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Get"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL (e.g. /dvmdb/device)", formType: text}
+          - {name: data, label: "Data (JSON, optional)", formType: textarea}
+        next: JSON RPC Get
+
+      - name: JSON RPC Get
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data or '{}' }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Exec"
+    description: "Raw API - runs an exec (task) against a FortiManager URL. Keep track task on so the connector follows the FortiManager task to the end."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Exec"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL (e.g. /securityconsole/install/package)", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+          - {name: track_task, label: "Track task (recommended)", formType: checkbox}
+        next: JSON RPC Exec
+
+      - name: JSON RPC Exec
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+          track_task: "{{ vars.input.params.track_task if vars.input.params.track_task is defined else true }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Delete"
+    description: "Raw API - deletes an object at a FortiManager URL. Data is required (use an empty options object if the URL needs none)."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Delete"
+        requires_record: false
+        inputVariables:
+          - {name: url, label: "URL of the object to delete", formType: text}
+          - {name: data, label: "Data (JSON)", formType: textarea}
+        next: JSON RPC Delete
+
+      - name: JSON RPC Delete
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.input.params.url }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "JSON RPC Freeform"
+    description: "Raw API - sends any FortiManager JSON-RPC method (get, set, add, update, delete, exec, ...) with the URL and data you enter."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "JSON RPC Freeform"
+        requires_record: false
+        inputVariables:
+          - {name: method, label: "Method (get, set, add, update, delete, exec, ...)", formType: text}
+          - {name: data, label: "Request (JSON list of {url, data, ...})", formType: textarea}
+        next: JSON RPC Freeform
+
+      - name: JSON RPC Freeform
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_freeform
+        params:
+          method: "{{ vars.input.params.method }}"
+          data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
