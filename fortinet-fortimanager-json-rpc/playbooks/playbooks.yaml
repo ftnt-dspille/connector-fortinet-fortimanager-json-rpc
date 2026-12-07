@@ -10,7 +10,7 @@
 #   Raw API playbooks ("JSON RPC ...") are one-per-operation escape hatches that send
 #   the URL and data you type straight to the connector.
 
-collection: Sample - Fortinet FortiManager JSON RPC - 1.2.8
+collection: Sample - Fortinet FortiManager JSON RPC - 1.2.9
 description: >-
   Ready-to-run playbooks for the Fortinet FortiManager JSON RPC connector. The
   use-case playbooks cover the common FortiManager jobs (device onboarding, config
@@ -123,8 +123,10 @@ playbooks:
         button_label: "Device: Authorize Device"
         requires_record: false
         inputVariables:
-          - {name: device_name, label: "Device name (the serial number, as listed by List Unauthorized Devices)", formType: text}
+          - {name: device_name, label: "Device name (as listed by List Unauthorized Devices)", formType: text}
           - {name: adom, label: "ADOM to authorize into (blank = root)", formType: text}
+          - {name: fgt_username, label: "FortiGate admin username (blank = admin)", formType: text}
+          - {name: fgt_password, label: "FortiGate admin password (FortiManager needs it to authorize the device)", formType: text}
         next: Prepare
 
       - name: Prepare
@@ -158,7 +160,7 @@ playbooks:
         params:
           url: "/dvm/cmd/add/device"
           track_task: true
-          data: '{{ {"adom": vars.adom, "flags": ["create_task", "nonblocking"], "device": {"name": vars.device, "device action": "promote_unreg", "mgmt_mode": "fmg", "adm_user": "admin", "adm_pass": ""}} }}'
+          data: '{{ {"adom": vars.adom, "flags": ["create_task", "nonblocking"], "device": {"name": vars.device, "device action": "promote_unreg", "mgmt_mode": "fmg", "adm_usr": vars.input.params.fgt_username or "admin", "adm_pass": vars.input.params.fgt_password}} }}'
         next: Authorize Result
 
       - name: Authorize Result
@@ -175,6 +177,9 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             Authorize of {{ vars.device }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
             {%- endif -%}
         next: End
 
@@ -237,6 +242,9 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             Retrieve config ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
             {%- endif -%}
         next: End
 
@@ -293,6 +301,12 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             Config install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- if 'No installing devices' in ((r.task_response.line or []) | map(attribute='detail') | join(' ')) %}
+            The package is not assigned to these devices: add them to the package's Installation Targets in FortiManager first.
+            {%- endif -%}
             {%- endif -%}
         next: End
 
@@ -350,6 +364,9 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             Script {{ vars.input.params.script_name }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}).
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
             {%- endif -%}
         next: End
 
@@ -454,6 +471,12 @@ playbooks:
             Preview failed for {{ vars.input.params.package }}: {{ r.execute_response.status.message if (r.execute_response is defined and r.execute_response.status is defined) else ('FortiManager returned status ' ~ r.status) }}
             {%- elif r.task_response.state != 'done' or r.special_case_response is not defined -%}
             Preview for {{ vars.input.params.package }} did not finish (task {{ r.task_response.id }} state {{ r.task_response.state }}). Nothing was installed.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- if 'No installing devices' in ((r.task_response.line or []) | map(attribute='detail') | join(' ')) %}
+            The package is not assigned to these devices: add them to the package's Installation Targets in FortiManager first.
+            {%- endif -%}
             {%- else -%}
             Preview of {{ vars.input.params.package }} on {{ vars.input.params.devices }} (nothing was installed):
             {% for p in (r.special_case_response.message | from_json) -%}
@@ -517,6 +540,12 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             Install of {{ vars.input.params.package }} ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- if 'No installing devices' in ((r.task_response.line or []) | map(attribute='detail') | join(' ')) %}
+            The package is not assigned to these devices: add them to the package's Installation Targets in FortiManager first.
+            {%- endif -%}
             {%- endif -%}
         next: End
 
@@ -639,7 +668,7 @@ playbooks:
         operation: json_rpc_add
         params:
           url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member"
-          data: '{{ {"name": vars.addr_name} }}'
+          data: '{{ [vars.addr_name] }}'
         next: Install Package
 
       - name: Create Group
@@ -681,6 +710,12 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             {{ vars.input.params.ip_address }} is in group {{ vars.input.params.group_name }}, but the install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- if 'No installing devices' in ((r.task_response.line or []) | map(attribute='detail') | join(' ')) %}
+            The package is not assigned to these devices: add them to the package's Installation Targets in FortiManager first.
+            {%- endif -%}
             {%- endif -%}
         next: End
 
@@ -733,8 +768,8 @@ playbooks:
         connector: fortinet-fortimanager-json-rpc
         operation: json_rpc_delete
         params:
-          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member/{{ vars.addr_name }}"
-          data: '{"option": []}'
+          url: "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member"
+          data: '{{ [vars.addr_name] }}'
         next: Install Package
 
       - name: Install Package
@@ -767,6 +802,12 @@ playbooks:
             {%- endfor -%}
             {%- else -%}
             {{ vars.input.params.ip_address }} was removed from group {{ vars.input.params.group_name }}, but the install ended in state {{ r.task_response.state }} (task {{ r.task_response.id }}). Check the task on FortiManager.
+            {%- for l in (r.task_response.line or []) %}
+            - {{ l.name }}: {{ l.detail }}
+            {%- endfor -%}
+            {%- if 'No installing devices' in ((r.task_response.line or []) | map(attribute='detail') | join(' ')) %}
+            The package is not assigned to these devices: add them to the package's Installation Targets in FortiManager first.
+            {%- endif -%}
             {%- endif -%}
         next: End
 
@@ -839,7 +880,7 @@ playbooks:
         operation: json_rpc_set
         params:
           url: "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable/{{ vars.input.params.variable_name }}/dynamic_mapping"
-          data: '{{ {"value": vars.input.params.value, "_scope": [{"name": vars.input.params.device, "vdom": vars.vdom}]} }}'
+          data: '{{ {"value": "" ~ vars.input.params.value, "_scope": [{"name": vars.input.params.device, "vdom": vars.vdom}]} }}'
         next: Variable Result
 
       - name: Variable Result
