@@ -1,3 +1,7 @@
+#### What's Improved in 1.2.10
+
+- **Operation output schemas**: every operation now declares its output_schema in info.json, so FortiSOAR and the playbook editor show the fields each action returns (status, the FortiManager response, task tracking, special-case results, policies, and vulnerabilities).
+
 #### What's Fixed
 
 Following fixes have been made to the sample playbooks of the Fortinet FortiManager JSON RPC Connector in version 1.2.9. All 27 playbooks were run end to end against FortiManager 7.6, and each result was checked on FortiManager itself (and, for block and unblock, on the FortiGate):

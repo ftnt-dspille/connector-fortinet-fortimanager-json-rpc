@@ -1,6 +1,6 @@
 {
   "name": "fortinet-fortimanager-json-rpc",
-  "version": "1.2.9",
+  "version": "1.2.10",
   "label": "Fortinet FortiManager JSON RPC",
   "description": "The Fortinet FortiManager JSON RPC Connector is an advanced connector with freeform actions to use the JSON-RPC API directly. This connector puts the onus on the user to understand the FortiManager API. To use the connector that simplify actions please see the original Fortinet FortiManager Connector.",
   "publisher": "Fortinet CSE",
@@ -173,7 +173,16 @@
           "description": "Pass a json object for the data you want to send. "
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "add_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_update",
@@ -206,7 +215,16 @@
           "description": "Pass a json object for the data you want to send. "
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "update_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_set",
@@ -239,7 +257,16 @@
           "description": "Pass a json object for the data you want to send. "
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "set_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_move",
@@ -289,7 +316,16 @@
           "tooltip": "Key of the object to move it next to (a policy ID for firewall policies)."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "move_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_clone",
@@ -328,7 +364,16 @@
           "tooltip": "Fields of the copy, at least the new name: {\"data\": {\"name\": \"new-name\"}}."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "clone_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_replace",
@@ -363,7 +408,16 @@
           "tooltip": "The complete object: fields you leave out are RESET, not kept."
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "replace_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_get",
@@ -396,7 +450,12 @@
           "description": "Pass a json object for the data you want to send. "
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "get_response": [
+          {}
+        ]
+      }
     },
     {
       "operation": "json_rpc_execute",
@@ -502,7 +561,101 @@
           }
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "execute_response": {
+          "task": 0
+        },
+        "task_response": {
+          "id": 0,
+          "state": 0,
+          "percent": 0,
+          "num_err": 0,
+          "num_done": 0,
+          "num_lines": 0,
+          "title": "",
+          "user": "",
+          "adom": "",
+          "start_tm": "",
+          "end_tm": "",
+          "line": [
+            {
+              "name": "",
+              "ip": "",
+              "oid": 0,
+              "state": 0,
+              "err": 0,
+              "detail": "",
+              "percent": 0,
+              "start_tm": "",
+              "end_tm": "",
+              "vdom": "",
+              "history": [
+                {
+                  "detail": "",
+                  "name": "",
+                  "percent": 0,
+                  "state": 0,
+                  "vdom": ""
+                }
+              ]
+            }
+          ]
+        },
+        "error": "",
+        "special_case_prepare": {
+          "url": "",
+          "status": 0,
+          "error": "",
+          "response": {},
+          "task_response": {
+            "id": 0,
+            "state": 0,
+            "percent": 0,
+            "num_err": 0,
+            "num_done": 0,
+            "num_lines": 0,
+            "title": "",
+            "user": "",
+            "adom": "",
+            "start_tm": "",
+            "end_tm": "",
+            "line": [
+              {
+                "name": "",
+                "ip": "",
+                "oid": 0,
+                "state": 0,
+                "err": 0,
+                "detail": "",
+                "percent": 0,
+                "start_tm": "",
+                "end_tm": "",
+                "vdom": "",
+                "history": [
+                  {
+                    "detail": "",
+                    "name": "",
+                    "percent": 0,
+                    "state": 0,
+                    "vdom": ""
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "special_case_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        },
+        "special_case_status": 0,
+        "special_case_skipped": "",
+        "special_case_error": ""
+      }
     },
     {
       "operation": "json_rpc_delete",
@@ -540,7 +693,16 @@
           "onchange": {}
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "delete_response": {
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": ""
+        }
+      }
     },
     {
       "operation": "json_rpc_freeform",
@@ -600,7 +762,19 @@
           "description": "Pass a json object for the data you want to send. "
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "status": 0,
+        "free_form_response": [
+          {
+            "status": {
+              "code": 0,
+              "message": ""
+            },
+            "url": "",
+            "data": {}
+          }
+        ]
+      }
     },
     {
       "operation": "get_package_policies",
@@ -643,7 +817,36 @@
           "description": "Comma seperated fields to return from the firewall policy. "
         }
       ],
-      "output_schema": {}
+      "output_schema": [
+        {
+          "policyid": 0,
+          "name": "",
+          "srcaddr": [
+            ""
+          ],
+          "dstaddr": [
+            ""
+          ],
+          "service": [
+            ""
+          ],
+          "srcaddr_resolved": [
+            {
+              "name": ""
+            }
+          ],
+          "dstaddr_resolved": [
+            {
+              "name": ""
+            }
+          ],
+          "service_resolved": [
+            {
+              "name": ""
+            }
+          ]
+        }
+      ]
     },
     {
       "operation": "get_fortimanager_device_stats",
@@ -1017,7 +1220,17 @@
           "description": "Optional parameters to send with the request"
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "gui_response": {
+          "result": [
+            {
+              "data": {}
+            }
+          ]
+        },
+        "method": "",
+        "url": ""
+      }
     },
     {
       "operation": "get_device_vulnerabilities",
@@ -1087,7 +1300,32 @@
           "value": ""
         }
       ],
-      "output_schema": {}
+      "output_schema": {
+        "vulnerabilities": [
+          {
+            "ir_number": "",
+            "cve": [
+              ""
+            ],
+            "title": "",
+            "severity": "",
+            "cvss_score": "",
+            "description": "",
+            "products": {
+              "FortiOS": [
+                ""
+              ]
+            },
+            "impacted_versions": {
+              "FortiOS": [
+                ""
+              ]
+            }
+          }
+        ],
+        "adom_oid": 0,
+        "url": ""
+      }
     }
   ]
 }
