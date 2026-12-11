@@ -22,15 +22,29 @@ PARAMETER_CATEGORY = ["text", "textarea", "integer", "datetime", "select", "mult
                       "json", "apiOperation"]
 
 
+# Directories that never hold the connector's own info.json (VCS data, CI, tests, fixtures, docs).
+SKIPPED_DIRS = {".git", ".github", "tests", "test", "docs", "fixtures", "examples", "node_modules", "__pycache__"}
+
+
 def get_info_file_path():
-    info_file_path = None
+    """Return (info.json path, its folder) for the connector itself.
+
+    Test fixtures and nested sample connectors also carry an info.json, so skip the
+    non-connector directories and prefer the shallowest match (the connector root).
+    os.walk order is filesystem-dependent, so candidates are sorted to keep the pick stable.
+    """
+    candidates = []
     for dirname, dirnames, filenames in os.walk('.'):
-        if dirname in [".git", ".github"]:
+        dirnames[:] = sorted(d for d in dirnames if d not in SKIPPED_DIRS and not d.startswith("."))
+        parts = [part for part in dirname.split(os.sep) if part not in ("", ".")]
+        if any(part in SKIPPED_DIRS or part.startswith(".") for part in parts):
             continue
         if "info.json" in filenames:
-            info_file_path = dirname + "/info.json"
-            break
-    return info_file_path, dirname
+            candidates.append((dirname.count(os.sep), dirname))
+    if not candidates:
+        return None, None
+    _, dirname = min(candidates)
+    return dirname + "/info.json", dirname
 
 
 def read_info(info_file_path: str) -> dict:
@@ -140,7 +154,7 @@ class TestConnectorInfoSanity:
                 f"Connector logo is invalid. Small logo value: '{small_logo}'; Large logo value: '{large_logo}'")
 
     def verify_connector_docs_link(self):
-        doc_link = self.connector_info.get("help_online", "").strip()
+        doc_link = (self.connector_info.get("help_online") or "").strip()
 
         if doc_link and doc_link.startswith("https://docs.fortinet.com/document/fortisoar"):
             self.append_correct("Connector doc link is available and valid.")
@@ -150,7 +164,7 @@ class TestConnectorInfoSanity:
             self.append_wrong(f"Connector doc link is missing.")
 
     def verify_configurations(self):
-        fields = self.connector_info.get("configuration", {}).get("fields")
+        fields = (self.connector_info.get("configuration") or {}).get("fields") or []
         for field in fields:
             self.verify_parameter("Configurations", field)
 
@@ -159,7 +173,10 @@ class TestConnectorInfoSanity:
         self.verify_operation_title(operation)
         self.verify_operation_category(operation)
 
-        for param in operation.get("parameters"):
+        for param in operation.get("parameters") or []:
+            # "label" rows are form section headings, not input parameters, so they carry no name/type.
+            if param.get("type") == "label":
+                continue
             self.verify_parameter(operation.get("title"), param)
 
     def verify_operation_name(self, operation):
@@ -242,8 +259,9 @@ class TestConnectorInfoSanity:
             self.append_correct(f"Operation: '{op_name}' -> Params: '{p_name}' -> Params description is available.")
         else:
             self.append_wrong(f"Operation: '{op_name}' -> Params: '{p_name}' -> Params descriptions is missing.")
+            return
 
-        if len(p_desc) < len(p_name) * 3:
+        if p_name and len(p_desc) < len(p_name) * 3:
             self.append_wrong(f"Operation: '{op_name}' -> Params: '{p_name}' -> Params descriptions is short.")
 
 
