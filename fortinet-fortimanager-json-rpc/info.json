@@ -3,12 +3,12 @@
   "version": "1.2.10",
   "label": "Fortinet FortiManager JSON RPC",
   "description": "The Fortinet FortiManager JSON RPC Connector is an advanced connector with freeform actions to use the JSON-RPC API directly. This connector puts the onus on the user to understand the FortiManager API. To use the connector that simplify actions please see the original Fortinet FortiManager Connector.",
-  "publisher": "Fortinet CSE",
+  "publisher": "Community",
   "contributor": "Dylan Spille",
   "cs_approved": false,
   "cs_compatible": true,
-  "category": "Centralized Security Management",
-  "help_online": "https://github.com/fortinet-fortisoar/connector-fortinet-fortimanager-json-rpc/blob/release/1.1.0/docs/FortinetFortimanagerJsonRpcConnectorDoc.md",
+  "category": "Firewall and Network Protection",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.2.10/fortinet-fortimanager-json-rpc",
   "icon_small_name": "FortiManager_small.png",
   "icon_large_name": "FortiManager_medium.png",
   "configuration": {
@@ -804,7 +804,7 @@
           "visible": true,
           "required": true,
           "tooltip": "The name of the policy package",
-          "description": "The name of the policy package"
+          "description": "Name of the FortiManager policy package whose firewall policies you want to read, for example \"default\"."
         },
         {
           "name": "fields",
@@ -1056,7 +1056,7 @@
           "editable": true,
           "visible": true,
           "required": false,
-          "description": "How to summarize resource data",
+          "description": "How to summarize resource usage data: current_only returns the latest values, summary_only adds max, min and average per time window (default), full returns every sample.",
           "options": [
             "current_only",
             "summary_only",
@@ -1092,7 +1092,7 @@
             "CPU",
             "Memory"
           ],
-          "description": "List of metrics to include"
+          "description": "Resource metrics to include in the output, such as CPU, Memory, Disk or Session. Default is CPU and Memory."
         },
         {
           "name": "resource_time_windows",
@@ -1113,7 +1113,7 @@
             "1 Hour",
             "24 Hours"
           ],
-          "description": "List of time windows to include",
+          "description": "Time windows that the resource metrics are summarized over, from 1 Minute to 24 Hours. Default is 1 Hour and 24 Hours.",
           "class": "group-element last"
         },
         {
@@ -1185,7 +1185,7 @@
           "editable": true,
           "visible": true,
           "required": true,
-          "description": "The GUI method to execute",
+          "description": "The GUI-style operation to run against the URL: get, add, update, set, delete, replace, clone, exec or move.",
           "options": [
             "get",
             "add",
@@ -1289,7 +1289,7 @@
           "editable": true,
           "visible": true,
           "required": false,
-          "description": "Filter vulnerabilities by severity level",
+          "description": "Only return vulnerabilities of this severity: Critical, High, Medium or Low. Leave empty to return all severities.",
           "options": [
             "",
             "Critical",
