@@ -8,7 +8,7 @@
   "cs_approved": false,
   "cs_compatible": true,
   "category": "Firewall and Network Protection",
-  "help_online": "https://docs.fortinet.com/document/fortisoar/1.2.10/fortinet-fortimanager-json-rpc",
+  "help_online": "https://docs.fortinet.com/document/fortisoar/1.1.0/fortinet-fortimanager-json-rpc",
   "icon_small_name": "FortiManager_small.png",
   "icon_large_name": "FortiManager_medium.png",
   "configuration": {
