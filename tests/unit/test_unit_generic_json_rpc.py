@@ -322,3 +322,26 @@ class TestReleaseStatusIsReported:
         with caplog.at_level(logging.WARNING):
             commit_minimal_scope(fmg, "root", "dev", "FGT_HQ")
         assert "may not have been persisted" in caplog.text
+
+
+# ---------------------------------------------------------------------------
+# parse_data
+# ---------------------------------------------------------------------------
+
+class TestParseData:
+    @pytest.mark.parametrize("data", [[{"name": "a"}, {"name": "b"}], '[{"name": "a"}, {"name": "b"}]', ' [{"name": "a"}, {"name": "b"}]\n'])
+    def test_a_list_is_accepted_as_a_list_and_as_json_text(self, data):
+        assert generic_json_rpc.parse_data(data) == {"data": [{"name": "a"}, {"name": "b"}]}
+
+    @pytest.mark.parametrize("data,expected", [({"name": "a"}, {"name": "a"}), ('{"name": "a"}', {"name": "a"}), ("", {}), ("  ", {}), ("{}", {}), ({}, {})])
+    def test_objects_and_empty_input(self, data, expected):
+        assert generic_json_rpc.parse_data(data) == expected
+
+    @pytest.mark.parametrize("data", ["5", "null", "true", '"text"', 5, None])
+    def test_anything_else_is_a_clear_error(self, data):
+        with pytest.raises(generic_json_rpc.ConnectorError, match="Unexpected data type"):
+            generic_json_rpc.parse_data(data)
+
+    def test_text_that_is_not_json(self):
+        with pytest.raises(generic_json_rpc.ConnectorError, match="Could not parse JSON"):
+            generic_json_rpc.parse_data("{name: a}")

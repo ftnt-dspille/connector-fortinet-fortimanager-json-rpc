@@ -314,7 +314,7 @@ def clean_server_url(server_url: str, port: Union[str, None]) -> str:
 def parse_data(data: Union[list, bool, str, dict]):
     if isinstance(data, str):
         try:
-            return json.loads(data) if data else {}
+            data = json.loads(data) if data.strip() else {}
         except json.JSONDecodeError as e:
             raise ConnectorError(f"Could not parse JSON: {e}")
     if isinstance(data, list):
