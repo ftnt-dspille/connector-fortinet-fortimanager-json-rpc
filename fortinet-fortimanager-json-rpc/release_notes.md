@@ -1,3 +1,9 @@
+#### What's Fixed in 1.2.11
+
+- **Add, Set, Update and Delete** accept a list written as JSON text, the same way as a real list. Before, the text form failed with "argument after ** must be a mapping, not list".
+- The help link opens the connector's documentation page.
+- The sample playbooks are pinned to this version. Their steps did not change.
+
 #### What's Improved in 1.2.10
 
 - **Operation output schemas**: every operation now declares its output_schema in info.json, so FortiSOAR and the playbook editor show the fields each action returns (status, the FortiManager response, task tracking, special-case results, policies, and vulnerabilities).

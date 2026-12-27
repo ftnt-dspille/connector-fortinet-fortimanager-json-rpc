@@ -5,7 +5,7 @@
   "data": [
     {
       "@type": "WorkflowCollection",
-      "name": "Sample - Fortinet FortiManager JSON RPC - 1.2.9",
+      "name": "Sample - Fortinet FortiManager JSON RPC - 1.2.11",
       "description": "Ready-to-run playbooks for the Fortinet FortiManager JSON RPC connector. The use-case playbooks cover the common FortiManager jobs (device onboarding, config retrieve and install, policy package preview and install, address block and unblock, per-device variables, firmware upgrade path, task status and lookups). The JSON RPC playbooks are one-per-operation raw API calls for anything else.",
       "visible": true,
       "image": null,
@@ -108,7 +108,7 @@
                   "url": "/dvmdb/adom/{{ vars.adom }}/device",
                   "data": "{\"fields\": [\"name\", \"ip\", \"sn\", \"os_ver\", \"mr\", \"patch\", \"platform_str\", \"conn_status\", \"conf_status\", \"db_status\", \"ha_mode\", \"mgmt_mode\"]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -281,7 +281,7 @@
                   "url": "/dvmdb/device",
                   "data": "{\"filter\": [[\"mgmt_mode\", \"==\", 0], \"&&\", [\"os_type\", \"==\", \"fos\"]]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -493,7 +493,7 @@
                   "url": "/dvmdb/device",
                   "data": "{\"filter\": [[\"name\", \"==\", \"{{ vars.device }}\"], \"&&\", [\"mgmt_mode\", \"==\", 0]]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -546,7 +546,7 @@
                   "track_task": true,
                   "data": "{{ {\"adom\": vars.adom, \"flags\": [\"create_task\", \"nonblocking\"], \"device\": {\"name\": vars.device, \"device action\": \"promote_unreg\", \"mgmt_mode\": \"fmg\", \"adm_usr\": vars.input.params.fgt_username or \"admin\", \"adm_pass\": vars.input.params.fgt_password}} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -806,7 +806,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"flags\": [\"create_task\"], \"reload-dev-member-list\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -1012,7 +1012,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -1226,7 +1226,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"script\": vars.input.params.script_name, \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -1432,7 +1432,7 @@
                   "policy_package": "{{ vars.input.params.package }}",
                   "fields": "policyid,name,status,action,srcintf,dstintf,srcaddr,dstaddr,service,schedule"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "Get Package Policies",
                 "step_variables": [],
@@ -1646,7 +1646,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"pkg\": vars.input.params.package, \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -1860,7 +1860,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"pkg\": vars.input.params.package, \"flags\": [\"auto_lock_ws\"], \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -2090,7 +2090,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/address/{{ vars.input.params.address_name }}",
                   "data": "{{ {\"name\": vars.input.params.address_name, \"subnet\": [vars.input.params.ip_address, vars.mask], \"comment\": vars.input.params.comment or \"\"} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Set",
                 "step_variables": [],
@@ -2320,7 +2320,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/address/{{ vars.addr_name }}",
                   "data": "{{ {\"name\": vars.addr_name, \"subnet\": [vars.input.params.ip_address, \"255.255.255.255\"], \"comment\": \"Blocked from FortiSOAR\"} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Set",
                 "step_variables": [],
@@ -2345,7 +2345,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}",
                   "data": "{\"option\": [\"object member\"]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -2424,7 +2424,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member",
                   "data": "{{ [vars.addr_name] }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Add",
                 "step_variables": [],
@@ -2449,7 +2449,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp",
                   "data": "{{ {\"name\": vars.input.params.group_name, \"member\": [vars.addr_name]} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Add",
                 "step_variables": [],
@@ -2475,7 +2475,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"pkg\": vars.input.params.package, \"flags\": [\"auto_lock_ws\"], \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -2785,7 +2785,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}",
                   "data": "{\"option\": [\"object member\"]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -2837,7 +2837,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/firewall/addrgrp/{{ vars.input.params.group_name }}/member",
                   "data": "{{ [vars.addr_name] }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Delete",
                 "step_variables": [],
@@ -2863,7 +2863,7 @@
                   "track_task": true,
                   "data": "{%- set scope = [] -%}\n{%- for d in vars.input.params.devices.split(\",\") if d | trim -%}\n{%- set p = d.split(\":\") -%}\n{%- set _do = scope.append({\"name\": p[0] | trim, \"vdom\": (p[1] | trim) if p | length > 1 else \"root\"}) -%}\n{%- endfor -%}\n{{ {\"adom\": vars.adom, \"pkg\": vars.input.params.package, \"flags\": [\"auto_lock_ws\"], \"scope\": scope} }}\n"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -3157,7 +3157,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable/{{ vars.input.params.variable_name }}",
                   "data": "{\"option\": [\"object member\"]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -3209,7 +3209,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable",
                   "data": "{{ {\"name\": vars.input.params.variable_name, \"description\": \"Created by FortiSOAR playbook\", \"value\": \"\"} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Add",
                 "step_variables": [],
@@ -3234,7 +3234,7 @@
                   "url": "/pm/config/adom/{{ vars.adom }}/obj/fmg/variable/{{ vars.input.params.variable_name }}/dynamic_mapping",
                   "data": "{{ {\"value\": \"\" ~ vars.input.params.value, \"_scope\": [{\"name\": vars.input.params.device, \"vdom\": vars.vdom}]} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Set",
                 "step_variables": [],
@@ -3488,7 +3488,7 @@
                   "track_task": false,
                   "data": "{{ {\"adom\": vars.adom, \"flags\": 16, \"devices\": [{\"name\": vars.input.params.device, \"image\": vars.input.params.version}]} }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -3671,7 +3671,7 @@
                   "url": "/task/task/{{ vars.input.params.task_id }}",
                   "data": "{}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -3834,7 +3834,7 @@
                   "url": "/dvmdb/adom",
                   "data": "{\"fields\": [\"name\", \"os_ver\", \"mode\", \"workspace_mode\", \"state\"]}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -3997,7 +3997,7 @@
                   "url": "/sys/status",
                   "data": "{}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -4178,7 +4178,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Add",
                 "step_variables": [],
@@ -4335,7 +4335,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Set",
                 "step_variables": [],
@@ -4492,7 +4492,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Update",
                 "step_variables": [],
@@ -4658,7 +4658,7 @@
                   "option": "{{ vars.input.params.option }}",
                   "target": "{{ vars.input.params.target }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Move",
                 "step_variables": [],
@@ -4815,7 +4815,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Clone",
                 "step_variables": [],
@@ -4972,7 +4972,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Replace",
                 "step_variables": [],
@@ -5129,7 +5129,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data or '{}' }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Get",
                 "step_variables": [],
@@ -5295,7 +5295,7 @@
                   "data": "{{ vars.input.params.data }}",
                   "track_task": "{{ vars.input.params.track_task if vars.input.params.track_task is defined else true }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Exec",
                 "step_variables": [],
@@ -5452,7 +5452,7 @@
                   "url": "{{ vars.input.params.url }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Delete",
                 "step_variables": [],
@@ -5609,7 +5609,7 @@
                   "method": "{{ vars.input.params.method }}",
                   "data": "{{ vars.input.params.data }}"
                 },
-                "version": "1.2.8",
+                "version": "1.2.11",
                 "name": "Fortinet FortiManager JSON RPC",
                 "operationTitle": "JSON RPC Freeform",
                 "step_variables": [],
