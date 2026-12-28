@@ -1,0 +1,177 @@
+{
+  "name": "json_rpc_get ok-tasks step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-232d6af44783",
+      "id": 1
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-tasks",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"admin\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13002",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "url": "/task/task",
+          "data": {
+            "range": [
+              0,
+              3
+            ]
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "get_response": [
+            {
+              "line": [
+                {
+                  "detail": "initconfdb",
+                  "end_tm": 82628,
+                  "err": 0,
+                  "history": [
+                    {
+                      "detail": "1970-01-01 14:57:08:adddev",
+                      "name": "host-1bd857b3",
+                      "percent": 45,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 14:57:08:initconfdb",
+                      "name": "host-1bd857b3",
+                      "percent": 100,
+                      "state": 4,
+                      "vdom": null
+                    }
+                  ],
+                  "ip": "198.51.100.1",
+                  "name": "host-1bd857b3",
+                  "oid": 4,
+                  "percent": 100,
+                  "poid": 0,
+                  "start_tm": 82628,
+                  "state": 4,
+                  "vdom": null
+                }
+              ],
+              "id": 1,
+              "state": 4,
+              "src": 0,
+              "flags": 0,
+              "percent": 100,
+              "tot_percent": 100,
+              "num_lines": 1,
+              "num_err": 0,
+              "num_warn": 0,
+              "num_done": 1,
+              "pid": 26234,
+              "adom": 3,
+              "start_tm": 82628,
+              "end_tm": 82628,
+              "user": "admin",
+              "title": "text-f96040e1"
+            },
+            {
+              "line": [
+                {
+                  "detail": "initconfdb",
+                  "end_tm": 82700,
+                  "err": 0,
+                  "history": [
+                    {
+                      "detail": "1970-01-01 14:58:20:adddev",
+                      "name": "host-eeec6107",
+                      "percent": 45,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 14:58:20:initconfdb",
+                      "name": "host-eeec6107",
+                      "percent": 100,
+                      "state": 4,
+                      "vdom": null
+                    }
+                  ],
+                  "ip": "198.51.100.176",
+                  "name": "host-eeec6107",
+                  "oid": 4,
+                  "percent": 100,
+                  "poid": 0,
+                  "start_tm": 82700,
+                  "state": 4,
+                  "vdom": null
+                }
+              ],
+              "id": 4,
+              "state": 4,
+              "src": 0,
+              "flags": 0,
+              "percent": 100,
+              "tot_percent": 100,
+              "num_lines": 1,
+              "num_err": 0,
+              "num_warn": 0,
+              "num_done": 1,
+              "pid": 26448,
+              "adom": 3,
+              "start_tm": 82699,
+              "end_tm": 82700,
+              "user": "admin",
+              "title": "text-f96040e1"
+            }
+          ],
+          "status": 0
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-tasks",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

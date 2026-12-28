@@ -1,0 +1,37 @@
+{
+  "schema_version": "1",
+  "name": "fortinet-fortimanager-json-rpc",
+  "version": "0.1.0",
+  "vendor": "Fortinet",
+  "product": "FortiManager",
+  "connector": "fortinet-fortimanager-json-rpc",
+  "operations": [
+    "json_rpc_add",
+    "json_rpc_update",
+    "json_rpc_set",
+    "json_rpc_move",
+    "json_rpc_clone",
+    "json_rpc_replace",
+    "json_rpc_get",
+    "json_rpc_execute",
+    "json_rpc_delete",
+    "json_rpc_freeform",
+    "get_package_policies",
+    "get_fortimanager_device_stats",
+    "json_rpc_gui",
+    "get_device_vulnerabilities"
+  ],
+  "data_class": "tenant",
+  "recorded_at": null,
+  "api_version": "",
+  "sources": [
+    {
+      "vendor": "Fortinet",
+      "api_version": "",
+      "docs": "https://docs.fortinet.com/product/fortimanager"
+    }
+  ],
+  "match": {
+    "query": "relaxed"
+  }
+}

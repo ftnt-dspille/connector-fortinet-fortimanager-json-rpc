@@ -1,0 +1,239 @@
+{
+  "data_class": "tenant",
+  "connector_config": {
+    "address": "$env:FMG_ADDRESS",
+    "auth_method": "Username/Password",
+    "username": "$env:FMG_USERNAME",
+    "password": "$env:FMG_PASSWORD",
+    "port": "$env:FMG_PORT",
+    "verify_ssl": false,
+    "debug_connection": false,
+    "verbose_json": false
+  },
+  "cases": [
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "url": "/sys/status",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-adoms",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/adom",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-devices",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/device",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-packages",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-tasks",
+      "kind": "success",
+      "params": {
+        "url": "/task/task",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_freeform",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "method": "get",
+        "data": {
+          "data": [
+            {
+              "url": "/sys/status"
+            }
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-not-found",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/adom/mockpack-no-such-adom",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "err-login",
+      "kind": "error",
+      "variant": "login",
+      "params": {
+        "url": "/sys/status",
+        "data": {}
+      },
+      "read_only_post": true,
+      "config": {
+        "password": "REDACTED-wrong-on-purpose"
+      }
+    }
+  ],
+  "fields": {
+    "method": "keep",
+    "type": "keep",
+    "status": "keep",
+    "state": "keep",
+    "severity": "keep",
+    "classification": "keep",
+    "category": "keep",
+    "action": "keep",
+    "version": "keep",
+    "os": "keep",
+    "platform": "keep",
+    "time": "keep",
+    "timezone": "keep",
+    "level": "keep",
+    "protocol": "keep",
+    "verify_ssl": "keep",
+    "sha256": "keep",
+    "sha1": "keep",
+    "md5": "keep",
+    "limit": "keep",
+    "offset": "keep",
+    "scope": "keep",
+    "token_type": "keep",
+    "kind": "keep",
+    "ip": "keep",
+    "ipaddress": "keep",
+    "ip_address": "keep",
+    "hostname": "host",
+    "host": "host",
+    "fqdn": "host",
+    "computername": "host",
+    "username": "user",
+    "user_name": "user",
+    "firstname": "person",
+    "lastname": "person",
+    "first_name": "person",
+    "last_name": "person",
+    "displayname": "person",
+    "macaddress": "mac",
+    "mac_address": "mac",
+    "macaddresses": "mac",
+    "id": "id",
+    "uuid": "id",
+    "uid": "id",
+    "url": "keep",
+    "message": "keep",
+    "admin domain configuration": "keep",
+    "bios version": "keep",
+    "branch point": "keep",
+    "build": "keep",
+    "current time": "keep",
+    "daylight time saving": "keep",
+    "fips mode": "keep",
+    "ha mode": "keep",
+    "license status": "keep",
+    "major": "keep",
+    "minor": "keep",
+    "max number of admin domains": "keep",
+    "max number of device groups": "keep",
+    "offline mode": "keep",
+    "patch": "keep",
+    "platform full name": "keep",
+    "platform type": "keep",
+    "release version information": "keep",
+    "time zone": "keep",
+    "x86-64 applications": "keep",
+    "tz": "keep",
+    "conf_status": "keep",
+    "conn_mode": "keep",
+    "conn_status": "keep",
+    "db_status": "keep",
+    "dev_status": "keep",
+    "mgmt_mode": "keep",
+    "os_type": "keep",
+    "os_ver": "keep",
+    "platform_str": "keep",
+    "mr": "keep",
+    "restricted_prds": "keep",
+    "log_disk_quota_alert_thres": "keep",
+    "mig_mr": "keep",
+    "mig_os_ver": "keep",
+    "obj_customize": "keep",
+    "workspace_mode": "keep",
+    "auth_method": "keep",
+    "address": "keep",
+    "port": "keep",
+    "flags": "keep",
+    "option": "keep",
+    "fields": "keep",
+    "filter": "keep",
+    "data": "keep",
+    "get_response": "keep",
+    "verbose": "keep",
+    "allow-routing": "keep",
+    "subnet": "keep",
+    "associated-interface": "keep",
+    "clear": "keep",
+    "fabric-object": "keep",
+    "name": "host",
+    "sn": "id",
+    "serial number": "id",
+    "serial": "id",
+    "oid": "id",
+    "session": "id",
+    "desc": "text",
+    "comment": "text",
+    "meta fields": "text",
+    "adm_pass": "text",
+    "adm_usr": "text",
+    "description": "text",
+    "detail": "keep",
+    "disk usage": "keep",
+    "primary_dns_ip4": "keep",
+    "secondary_dns_ip4": "keep",
+    "devid": "id",
+    "mgmt_uuid": "id",
+    "title": "text"
+  }
+}

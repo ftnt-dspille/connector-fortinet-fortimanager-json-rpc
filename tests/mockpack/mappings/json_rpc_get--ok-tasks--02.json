@@ -1,0 +1,148 @@
+{
+  "name": "json_rpc_get ok-tasks step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "data": [
+            {
+              "line": [
+                {
+                  "detail": "initconfdb",
+                  "end_tm": 82628,
+                  "err": 0,
+                  "history": [
+                    {
+                      "detail": "1970-01-01 14:57:08:adddev",
+                      "name": "host-1bd857b3",
+                      "percent": 45,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 14:57:08:initconfdb",
+                      "name": "host-1bd857b3",
+                      "percent": 100,
+                      "state": 4,
+                      "vdom": null
+                    }
+                  ],
+                  "ip": "198.51.100.1",
+                  "name": "host-1bd857b3",
+                  "oid": 4,
+                  "percent": 100,
+                  "poid": 0,
+                  "start_tm": 82628,
+                  "state": 4,
+                  "vdom": null
+                }
+              ],
+              "id": 1,
+              "state": 4,
+              "src": 0,
+              "flags": 0,
+              "percent": 100,
+              "tot_percent": 100,
+              "num_lines": 1,
+              "num_err": 0,
+              "num_warn": 0,
+              "num_done": 1,
+              "pid": 26234,
+              "adom": 3,
+              "start_tm": 82628,
+              "end_tm": 82628,
+              "user": "admin",
+              "title": "text-f96040e1"
+            },
+            {
+              "line": [
+                {
+                  "detail": "initconfdb",
+                  "end_tm": 82700,
+                  "err": 0,
+                  "history": [
+                    {
+                      "detail": "1970-01-01 14:58:20:adddev",
+                      "name": "host-eeec6107",
+                      "percent": 45,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 14:58:20:initconfdb",
+                      "name": "host-eeec6107",
+                      "percent": 100,
+                      "state": 4,
+                      "vdom": null
+                    }
+                  ],
+                  "ip": "198.51.100.176",
+                  "name": "host-eeec6107",
+                  "oid": 4,
+                  "percent": 100,
+                  "poid": 0,
+                  "start_tm": 82700,
+                  "state": 4,
+                  "vdom": null
+                }
+              ],
+              "id": 4,
+              "state": 4,
+              "src": 0,
+              "flags": 0,
+              "percent": 100,
+              "tot_percent": 100,
+              "num_lines": 1,
+              "num_err": 0,
+              "num_warn": 0,
+              "num_done": 1,
+              "pid": 26448,
+              "adom": 3,
+              "start_tm": 82699,
+              "end_tm": 82700,
+              "user": "admin",
+              "title": "text-f96040e1"
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/task/task"
+        }
+      ],
+      "id": 7
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-tasks",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/task/task\",\"range\":[0,3]}],\"session\":\"id-232d6af44783\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-tasks",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

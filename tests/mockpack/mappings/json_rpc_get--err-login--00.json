@@ -1,0 +1,69 @@
+{
+  "name": "json_rpc_get err-login step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "status": {
+            "code": -22,
+            "message": "Login fail"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "id": 1
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "err-login",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"admin\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13002",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "url": "/sys/status",
+          "data": {}
+        },
+        "variant": "login",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "A call using the get method was requested to /cli/global/system/global on a FortiManager instance that had no valid session or was not connected. Paramaters were:\n[{'url': '/cli/global/system/global', 'fields': ['workspace-mode', 'adom-status']}]"
+        }
+      }
+    }
+  }
+}

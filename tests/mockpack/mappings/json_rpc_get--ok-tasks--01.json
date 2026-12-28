@@ -1,0 +1,53 @@
+{
+  "name": "json_rpc_get ok-tasks step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "data": {
+            "adom-status": 0,
+            "obj flags": 2,
+            "ssl-cipher-suites": null
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/cli/global/system/global"
+        }
+      ],
+      "id": 4
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-tasks",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-232d6af44783\",\"id\":4}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-tasks",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

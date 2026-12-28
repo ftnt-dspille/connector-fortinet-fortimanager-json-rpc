@@ -1,0 +1,66 @@
+{
+  "name": "json_rpc_get ok-packages step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "data": [
+            {
+              "name": "default",
+              "obj ver": 0,
+              "oid": 392,
+              "package settings": {
+                "central-nat": 0,
+                "consolidated-firewall-mode": 0,
+                "fwpolicy-implicit-log": 0,
+                "fwpolicy6-implicit-log": 0,
+                "hitc-taskid": 0,
+                "hitc-timestamp": 0,
+                "ngfw-mode": 0,
+                "policy-offload-level": 0
+              },
+              "type": "pkg"
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/pkg/adom/root"
+        }
+      ],
+      "id": 7
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-packages",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/pkg/adom/root\"}],\"session\":\"id-f5c5ddebd29b\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-packages",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}
