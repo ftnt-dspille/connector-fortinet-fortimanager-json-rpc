@@ -1,0 +1,75 @@
+{
+  "name": "get_device_vulnerabilities err-empty-psirt step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/cgi-bin/module/flatui_auth"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "data": null,
+          "id": null,
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": "/gui/userauth"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_device_vulnerabilities",
+      "case": "err-empty-psirt",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"url\":\"/gui/userauth\",\"method\":\"login\",\"params\":{\"username\":\"fmg-user\",\"secretkey\":\"REDACTED\",\"logintype\":0}}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "adom_oid": 3,
+          "fortios_only": true,
+          "simplify": true,
+          "severity_filter": "Critical"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "the lab PSIRT feed answers HTTP 200 with an empty body; the connector raises a JSON decode error",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "Failed to get vulnerabilities: Request failed: Expecting value: line 1 column 1 (char 0)"
+        }
+      }
+    }
+  },
+  "scenarioName": "get_device_vulnerabilities--err-empty-psirt",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

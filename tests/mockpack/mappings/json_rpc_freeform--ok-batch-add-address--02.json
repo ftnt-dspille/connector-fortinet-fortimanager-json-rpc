@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_freeform ok-batch-add-address step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2530,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "name": "host-3667e480"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_freeform",
+      "case": "ok-batch-add-address",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address\",\"data\":{\"name\":\"host-3667e480\",\"subnet\":[\"198.51.100.156\",\"198.51.100.36\"]}}],\"session\":\"id-8c7759a6643b\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_freeform--ok-batch-add-address",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

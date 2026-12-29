@@ -1,0 +1,46 @@
+{
+  "name": "get_device_vulnerabilities err-bad-adom-oid step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/p/logout-api/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "status": {
+            "code": 0
+          },
+          "data": {}
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_device_vulnerabilities",
+      "case": "err-bad-adom-oid",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_device_vulnerabilities--err-bad-adom-oid",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

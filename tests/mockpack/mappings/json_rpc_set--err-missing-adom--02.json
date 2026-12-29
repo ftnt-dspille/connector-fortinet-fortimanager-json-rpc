@@ -1,0 +1,50 @@
+{
+  "name": "json_rpc_set err-missing-adom step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2496,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -6,
+            "message": "Invalid url"
+          },
+          "url": "/pm/config/adom/mockpack-tmp-no-such-adom/obj/firewall/address/host-cb596924"
+        }
+      ],
+      "session": 36915
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_set",
+      "case": "err-missing-adom",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"set\",\"params\":[{\"url\":\"/pm/config/adom/mockpack-tmp-no-such-adom/obj/firewall/address/host-cb596924\",\"data\":{\"name\":\"host-cb596924\",\"subnet\":[\"198.51.100.45\",\"198.51.100.36\"]}}],\"session\":\"id-61bc03b7636d\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_set--err-missing-adom",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

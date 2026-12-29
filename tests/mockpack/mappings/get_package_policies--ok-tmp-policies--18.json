@@ -1,0 +1,111 @@
+{
+  "name": "get_package_policies ok-tmp-policies step 18",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2554,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "oid": 7699,
+              "name": "host-a9802466",
+              "member": [
+                "DNS",
+                "host-8dadfc78",
+                "host-65353552",
+                "host-0f8b3dca",
+                "host-008127c6",
+                "SMTP",
+                "host-cad4ddda"
+              ],
+              "color": 0,
+              "proxy": 0,
+              "fabric-object": 0,
+              "uuid": "d2791622-fcc0-57da-bf3a-e14c13f1afe1"
+            },
+            {
+              "oid": 7039,
+              "name": "host-52bf0120",
+              "member": [
+                "DNS",
+                "HTTP",
+                "HTTPS"
+              ],
+              "color": 0,
+              "proxy": 0,
+              "fabric-object": 0,
+              "uuid": "id-4799794e4e5e"
+            },
+            {
+              "oid": 4302,
+              "name": "host-dacaa7b5",
+              "member": [
+                "host-58684acb",
+                "DNS",
+                "host-44679020",
+                "LDAP",
+                "host-531809a6",
+                "host-cd6a86ac",
+                "SMB"
+              ],
+              "color": 0,
+              "proxy": 0,
+              "fabric-object": 0,
+              "uuid": "54dc29b1-929c-55e1-bafd-2c6d29453d4e"
+            },
+            {
+              "oid": 7854,
+              "name": "host-e61af7d0",
+              "member": [
+                "host-58684acb",
+                "DNS",
+                "HTTPS"
+              ],
+              "color": 0,
+              "proxy": 0,
+              "fabric-object": 0,
+              "uuid": "7f257909-d974-5eea-8e7c-c4d2e18425af"
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/service/group"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "ok-tmp-policies",
+      "step": 18,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/service/group\"}],\"session\":\"id-3b8e485b3eff\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--ok-tmp-policies",
+  "requiredScenarioState": "step-18",
+  "newScenarioState": "step-19"
+}

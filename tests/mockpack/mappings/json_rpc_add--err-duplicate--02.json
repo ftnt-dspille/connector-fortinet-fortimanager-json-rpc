@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_add err-duplicate step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2460,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -2,
+            "message": "Object already exists"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "err-duplicate",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address\",\"data\":{\"name\":\"host-49e91774\",\"subnet\":[\"198.51.100.125\",\"198.51.100.36\"]}}],\"session\":\"id-b47bf4a8993e\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--err-duplicate",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

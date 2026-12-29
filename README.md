@@ -38,6 +38,22 @@ The Fortinet FortiManager JSON RPC Connector is an advanced connector with freef
 | `json_rpc_gui` | JSON RPC GUI | Execute GUI-based JSON RPC actions using the FortiManager flatui_proxy endpoint. Requires Username/Password authentication. |
 | `get_device_vulnerabilities` | Get Device Vulnerabilities | Retrieve PSIRT vulnerability information for devices in an ADOM with optional filtering |
 
+## Sample jobs
+
+The `Sample - Fortinet FortiManager JSON RPC - 1.2.11` collection (in `fortinet-fortimanager-json-rpc/playbooks/`)
+has three job playbooks that chain the operations into one FortiManager job each. They create only their own
+`sample-fmg-*` objects (or the names you give), read each change back, show the refusal paths, and clean up.
+Nothing is installed to a device.
+
+| Playbook | Operations used | Refusal paths shown |
+|---|---|---|
+| Sample - FortiManager - Address Object Lifecycle | get, add, update, set, clone, replace, delete | missing IP, existing name, duplicate add |
+| Sample - FortiManager - Policy Package Lifecycle | add, move, clone, execute, get_package_policies, delete | package already exists, utm logging on a deny policy, package clone through execute |
+| Sample - FortiManager - Device Health Check | get_fortimanager_device_stats, execute, freeform, get_package_policies, json_rpc_gui, get_device_vulnerabilities | no managed device (the proxy read is skipped), vulnerability feed with no data |
+
+Together they use all 14 operations. The offline tests and the captures are described in
+[`tests/README.md`](tests/README.md) and [`tests/mockpack/README.md`](tests/mockpack/README.md).
+
 ## Installation
 
 Package the `fortinet-fortimanager-json-rpc` directory as a `.tgz` whose single top-level
@@ -52,4 +68,5 @@ directory is named `fortinet-fortimanager-json-rpc` (matching `info.json`), and 
 - [`docs/workspace_mode_process.md`](docs/workspace_mode_process.md)
 - [`fortinet-fortimanager-json-rpc/release_notes.md`](fortinet-fortimanager-json-rpc/release_notes.md)
 - [`tests/README.md`](tests/README.md)
+- [`tests/mockpack/README.md`](tests/mockpack/README.md): recorded FortiManager captures and their coverage
 - `fortinet-fortimanager-json-rpc/playbooks/`: sample playbooks shipped with the connector

@@ -11,6 +11,8 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2357,
+      "id": 1,
       "result": [
         {
           "status": {
@@ -20,8 +22,7 @@
           "url": "sys/login/user"
         }
       ],
-      "session": "id-232d6af44783",
-      "id": 1
+      "session": "id-443099a5856e"
     }
   },
   "metadata": {
@@ -38,7 +39,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"admin\"}}],\"session\":null,\"id\":1}"
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
       },
       "read_only": true,
       "case_meta": {
@@ -47,7 +48,7 @@
           "auth_method": "Username/Password",
           "username": "admin",
           "password": "REDACTED",
-          "port": "13002",
+          "port": "13001",
           "verify_ssl": false,
           "debug_connection": false,
           "verbose_json": false
@@ -69,31 +70,73 @@
             {
               "line": [
                 {
-                  "detail": "initconfdb",
-                  "end_tm": 82628,
+                  "detail": "devaddsuccess",
+                  "end_tm": 13596,
                   "err": 0,
                   "history": [
                     {
-                      "detail": "1970-01-01 14:57:08:adddev",
-                      "name": "host-1bd857b3",
-                      "percent": 45,
+                      "detail": "1970-01-01 19:46:04:discoverdev",
+                      "name": "host-5cb727e3",
+                      "percent": 0,
                       "state": 1,
                       "vdom": null
                     },
                     {
-                      "detail": "1970-01-01 14:57:08:initconfdb",
-                      "name": "host-1bd857b3",
+                      "detail": "1970-01-01 19:46:10:adddev",
+                      "name": "host-5cb727e3",
+                      "percent": 25,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:10:initconfdb",
+                      "name": "host-5cb727e3",
+                      "percent": 50,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:16:retrieveconf",
+                      "name": "host-5cb727e3",
+                      "percent": 60,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:34:loaddata",
+                      "name": "host-5cb727e3",
+                      "percent": 80,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:36:Retrieve finish",
+                      "name": "host-5cb727e3",
+                      "percent": 93,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:36:devaddgrpupd",
+                      "name": "host-5cb727e3",
+                      "percent": 97,
+                      "state": 1,
+                      "vdom": null
+                    },
+                    {
+                      "detail": "1970-01-01 19:46:36:devaddsuccess",
+                      "name": "host-5cb727e3",
                       "percent": 100,
                       "state": 4,
                       "vdom": null
                     }
                   ],
                   "ip": "198.51.100.1",
-                  "name": "host-1bd857b3",
+                  "name": "host-5cb727e3",
                   "oid": 4,
                   "percent": 100,
                   "poid": 0,
-                  "start_tm": 82628,
+                  "start_tm": 13564,
                   "state": 4,
                   "vdom": null
                 }
@@ -108,46 +151,81 @@
               "num_err": 0,
               "num_warn": 0,
               "num_done": 1,
-              "pid": 26234,
+              "pid": 2187,
               "adom": 3,
-              "start_tm": 82628,
-              "end_tm": 82628,
+              "start_tm": 13564,
+              "end_tm": 13596,
               "user": "admin",
               "title": "text-f96040e1"
             },
             {
               "line": [
                 {
-                  "detail": "initconfdb",
-                  "end_tm": 82700,
+                  "detail": "devnotfound",
+                  "end_tm": 13604,
+                  "err": -4,
+                  "history": [
+                    {
+                      "detail": "1970-01-01 19:46:44:devnotfound",
+                      "name": "host-5cb727e3",
+                      "percent": 100,
+                      "state": 5,
+                      "vdom": null
+                    }
+                  ],
+                  "ip": null,
+                  "name": "host-5cb727e3",
+                  "oid": 4,
+                  "percent": 100,
+                  "poid": 0,
+                  "start_tm": 13604,
+                  "state": 5,
+                  "vdom": null
+                }
+              ],
+              "id": 4,
+              "state": 5,
+              "src": 0,
+              "flags": 0,
+              "percent": 100,
+              "tot_percent": 100,
+              "num_lines": 1,
+              "num_err": 1,
+              "num_warn": 0,
+              "num_done": 0,
+              "pid": 0,
+              "adom": 3,
+              "start_tm": 13604,
+              "end_tm": 13604,
+              "user": "admin",
+              "title": "text-596152c8"
+            },
+            {
+              "line": [
+                {
+                  "detail": "updatesuccess",
+                  "end_tm": 13623,
                   "err": 0,
                   "history": [
                     {
-                      "detail": "1970-01-01 14:58:20:adddev",
-                      "name": "host-eeec6107",
-                      "percent": 45,
-                      "state": 1,
-                      "vdom": null
-                    },
-                    {
-                      "detail": "1970-01-01 14:58:20:initconfdb",
-                      "name": "host-eeec6107",
+                      "detail": "1970-01-01 19:47:03:updatesuccess",
+                      "name": "host-5cb727e3",
                       "percent": 100,
                       "state": 4,
                       "vdom": null
                     }
                   ],
-                  "ip": "198.51.100.176",
-                  "name": "host-eeec6107",
+                  "ip": "198.51.100.1",
+                  "name": "host-5cb727e3",
                   "oid": 4,
                   "percent": 100,
                   "poid": 0,
-                  "start_tm": 82700,
+                  "start_tm": 13616,
                   "state": 4,
                   "vdom": null
                 }
               ],
-              "id": 4,
+              "id": 7,
               "state": 4,
               "src": 0,
               "flags": 0,
@@ -157,12 +235,12 @@
               "num_err": 0,
               "num_warn": 0,
               "num_done": 1,
-              "pid": 26448,
+              "pid": 0,
               "adom": 3,
-              "start_tm": 82699,
-              "end_tm": 82700,
+              "start_tm": 13616,
+              "end_tm": 13623,
               "user": "admin",
-              "title": "text-f96040e1"
+              "title": "text-596152c8"
             }
           ],
           "status": 0

@@ -23,7 +23,7 @@
   ],
   "data_class": "tenant",
   "recorded_at": null,
-  "api_version": "",
+  "api_version": "7.6",
   "sources": [
     {
       "vendor": "Fortinet",
@@ -33,5 +33,22 @@
   ],
   "match": {
     "query": "relaxed"
-  }
+  },
+  "default_cases": {
+    "get_fortimanager_device_stats": "ok-summary",
+    "get_package_policies": "ok-demo-policies",
+    "json_rpc_add": "ok-add-package",
+    "json_rpc_clone": "ok-clone-address",
+    "json_rpc_delete": "ok-delete-group",
+    "json_rpc_execute": "ok-proxy-read",
+    "json_rpc_freeform": "ok-get",
+    "json_rpc_get": "ok-normal",
+    "json_rpc_gui": "ok-gui-get",
+    "json_rpc_move": "ok-move-policy",
+    "json_rpc_replace": "ok-replace-address",
+    "json_rpc_set": "ok-set-address",
+    "json_rpc_update": "ok-update-address"
+  },
+  "description": "Recorded FortiManager JSON-RPC and GUI captures for the 14 operations, from a FortiManager 7.6 lab appliance. Temporary objects were created and removed by each case.",
+  "title": "FortiManager JSON RPC"
 }

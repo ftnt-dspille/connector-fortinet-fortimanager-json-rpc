@@ -11,6 +11,8 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2360,
+      "id": 1,
       "result": [
         {
           "status": {
@@ -19,8 +21,7 @@
           },
           "url": "sys/logout"
         }
-      ],
-      "id": 1
+      ]
     }
   },
   "metadata": {
@@ -37,7 +38,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/logout\"}],\"session\":\"id-232d6af44783\",\"id\":1}"
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/logout\"}],\"session\":\"id-443099a5856e\",\"id\":1}"
       },
       "read_only": true
     }

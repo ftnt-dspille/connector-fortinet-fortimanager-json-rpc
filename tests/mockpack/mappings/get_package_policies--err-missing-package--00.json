@@ -1,0 +1,75 @@
+{
+  "name": "get_package_policies err-missing-package step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2430,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-28a55b8fadd7"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "adom": "root",
+          "policy_package": "host-4c5d0aae",
+          "fields": "policyid,name"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": null,
+        "error": {
+          "type": "ConnectorError",
+          "message": "string indices must be integers, not 'str'"
+        }
+      }
+    }
+  },
+  "scenarioName": "get_package_policies--err-missing-package",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

@@ -172,3 +172,25 @@ The **Minimal Locking** feature is an opt-in checkbox in the connector configura
 | Everything else | ADOM (fallback) |
 
 > **Important:** The "default" policy package must exist in the `root` ADOM for the pkg-scope locking tests to pass. If your environment uses a different package name, update the `PKG = "default"` constant in `test_locking_fortimanager_rpc.py`.
+
+## Offline tests: recorded captures and sample playbooks (no FortiManager needed)
+
+These run on any machine with Python 3.9 or later, pytest and requests. They call every
+operation against the recorded captures in `tests/mockpack/`, and check the sample playbooks in
+`playbooks/playbooks.json` against the connector's `info.json`.
+
+```bash
+python -m pytest tests/offline tests/unit -q
+```
+
+- `tests/offline/test_offline_capture_replay.py`: one test per captured case (58). The HTTP layer
+  answers from the stubs in the order they were recorded. The connector must send the same JSON-RPC
+  methods in the same order, and every recorded exchange must be used. `ok-*` cases must succeed
+  (status 0 or 200), `err-*` cases must be refused. The one pinned exception is listed in
+  `KNOWN_SILENT` with the reason.
+- `tests/offline/test_offline_playbooks.py`: every connector step names a real operation and only
+  real parameters, every step is reachable from its trigger, the three sample jobs together use all
+  14 operations, and the lifecycle jobs read back and clean up. When the `fsrpb` command is found
+  (or `FSRPB` points at it), the playbook source is also validated with `fsrpb validate`.
+
+To re-record the captures, see `tests/mockpack/README.md`.

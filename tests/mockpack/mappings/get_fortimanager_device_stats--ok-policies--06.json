@@ -1,0 +1,95 @@
+{
+  "name": "get_fortimanager_device_stats ok-policies step 6",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2408,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "response": {
+                "http_method": "GET",
+                "size": 3,
+                "limit_reached": false,
+                "matched_count": 3,
+                "next_idx": 2,
+                "revision": "text-2c7cd8a0",
+                "results": [
+                  {
+                    "policyid": 88,
+                    "q_origin_key": 88,
+                    "name": "host-ec3b72c9",
+                    "action": "deny"
+                  },
+                  {
+                    "policyid": 86,
+                    "q_origin_key": 86,
+                    "name": "host-1486fa4d",
+                    "action": "accept"
+                  },
+                  {
+                    "policyid": 97,
+                    "q_origin_key": 97,
+                    "name": "host-a6544c2d",
+                    "action": "deny"
+                  }
+                ],
+                "vdom": "root",
+                "path": "text-83400e4f",
+                "name": "host-f17936aa",
+                "action": "",
+                "status": "success",
+                "http_status": 200,
+                "serial": "id-66210f8242c8",
+                "version": "v7.6.6",
+                "build": 3652
+              },
+              "status": {
+                "code": 0,
+                "message": "OK"
+              },
+              "target": "host-5cb727e3"
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/sys/proxy/json"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-policies",
+      "step": 6,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"/sys/proxy/json\",\"data\":{\"action\":\"get\",\"target\":[\"/device/host-5cb727e3\"],\"resource\":\"/api/v2/cmdb/firewall/policy?vdom=root&format=policyid|name|action\"}}],\"session\":\"id-5b41bb3b5380\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_fortimanager_device_stats--ok-policies",
+  "requiredScenarioState": "step-6",
+  "newScenarioState": "step-7"
+}

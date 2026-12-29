@@ -1,0 +1,49 @@
+{
+  "name": "get_package_policies ok-demo-policies step 19",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2429,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/logout"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "ok-demo-policies",
+      "step": 19,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/logout\"}],\"session\":\"id-9b5f3bf244dd\",\"id\":1}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--ok-demo-policies",
+  "requiredScenarioState": "step-19",
+  "newScenarioState": "step-20"
+}

@@ -1,0 +1,125 @@
+{
+  "name": "json_rpc_get ok-addresses step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2363,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8340,
+              "tagging": null,
+              "name": "host-d86c6ea2",
+              "type": 15,
+              "sub-type": 3,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "id-bb5044640f74",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 2,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2951,
+              "tagging": null,
+              "name": "host-784ea8d8",
+              "type": 15,
+              "sub-type": 3,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "a2bd5b97-2c53-5288-ba33-c5bcdfc60273",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 2,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2820,
+              "tagging": null,
+              "name": "host-df88ab0d",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.99"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-949b348a",
+              "color": 0,
+              "uuid": "4ca95990-b95c-5445-9d2b-141af2a02410",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-addresses",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address\",\"range\":[0,3]}],\"session\":\"id-a3ed78bd9f34\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-addresses",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

@@ -1,0 +1,101 @@
+{
+  "name": "json_rpc_add err-invalid-policy step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2478,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-259bbd407cb1"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "err-invalid-policy",
+      "step": 0,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "url": "/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy",
+          "data": {
+            "name": "host-29358080",
+            "status": 0,
+            "action": 0,
+            "logtraffic": "utm",
+            "srcintf": [
+              "any"
+            ],
+            "dstintf": [
+              "any"
+            ],
+            "srcaddr": [
+              "all"
+            ],
+            "dstaddr": [
+              "all"
+            ],
+            "service": [
+              "ALL"
+            ],
+            "schedule": "always"
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "FortiManager refuses utm logging on a deny policy",
+        "result": {
+          "add_response": {
+            "status": {
+              "code": -9998,
+              "message": "firewall/policy/19/ : logtraffic cannot be set to utm when policy action is deny"
+            },
+            "url": "/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy"
+          },
+          "status": -9998
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "json_rpc_add--err-invalid-policy",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

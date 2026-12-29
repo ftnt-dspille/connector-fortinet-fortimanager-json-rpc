@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_execute err-package-clone-exec step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2526,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -5,
+            "message": "No such command"
+          },
+          "url": "/pm/pkg/adom/root/host-1e86a08b"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_execute",
+      "case": "err-package-clone-exec",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"/pm/pkg/adom/root/host-1e86a08b\",\"data\":{\"target\":\"host-1e86a08b-3\"}}],\"session\":\"id-42cf65c4c109\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_execute--err-package-clone-exec",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

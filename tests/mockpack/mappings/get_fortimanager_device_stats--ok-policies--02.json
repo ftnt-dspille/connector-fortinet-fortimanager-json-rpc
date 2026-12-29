@@ -1,0 +1,115 @@
+{
+  "name": "get_fortimanager_device_stats ok-policies step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2404,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "assignment info": [],
+              "conn_status": 1,
+              "extra info": {
+                "adom": "root"
+              },
+              "ha_slave": null,
+              "hostname": "host-1bd857b3",
+              "ip": "198.51.100.1",
+              "meta fields": {
+                "Address": "",
+                "Company/Organization": "",
+                "Contact Email": "",
+                "Contact Phone Number": ""
+              },
+              "mr": 6,
+              "name": "host-5cb727e3",
+              "obj ver": -1,
+              "oid": 159,
+              "onboard_rule": null,
+              "os_type": 0,
+              "os_ver": 7,
+              "patch": 6,
+              "platform_str": "FortiGate-VM64-KVM",
+              "sn": "id-66210f8242c8",
+              "vdom": [
+                {
+                  "assignment info": [
+                    {
+                      "name": "host-6a5062ab",
+                      "status": "installed",
+                      "type": "policy"
+                    },
+                    {
+                      "name": "host-649d0285",
+                      "status": "installed",
+                      "type": "wtp"
+                    },
+                    {
+                      "name": "host-649d0285",
+                      "status": "installed",
+                      "type": "fext"
+                    }
+                  ],
+                  "comments": "",
+                  "devid": "id-fbb812048c42",
+                  "ext_flags": 1,
+                  "extra info": {
+                    "adom": "root"
+                  },
+                  "flags": 0,
+                  "name": "root",
+                  "node_flags": 0,
+                  "obj ver": -1,
+                  "oid": 7,
+                  "opmode": 1,
+                  "rtm_prof_id": 0,
+                  "status": null,
+                  "tab_status": null,
+                  "vdom_type": 1,
+                  "vpn_id": 0
+                }
+              ]
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/dvmdb/adom/root/device"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-policies",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/dvmdb/adom/root/device\",\"fields\":[\"name\",\"hostname\",\"extra info\",\"ha_slave\",\"platform_str\",\"os_type\",\"os_ver\",\"conn_status\",\"ip\",\"sn\",\"mr\",\"patch\"],\"option\":[\"extra info\",\"assignment info\",\"get meta\",\"loadsub\"],\"filter\":[[\"os_type\",\"==\",\"fos\"],\"&&\",[\"conn_status\",\"==\",\"up\"]]}],\"session\":\"id-14cb8c7ee37b\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_fortimanager_device_stats--ok-policies",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

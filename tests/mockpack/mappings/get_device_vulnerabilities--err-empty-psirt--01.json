@@ -1,0 +1,33 @@
+{
+  "name": "get_device_vulnerabilities err-empty-psirt step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/cgi-bin/module/flatui_proxy"
+  },
+  "response": {
+    "status": 200
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_device_vulnerabilities",
+      "case": "err-empty-psirt",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"url\":\"/gui/adoms/3/dvm/psirt\"}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_device_vulnerabilities--err-empty-psirt",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,112 @@
+{
+  "name": "json_rpc_freeform ok-get step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2378,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-21f1e2fc78f1"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_freeform",
+      "case": "ok-get",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "method": "get",
+          "data": [
+            {
+              "url": "/sys/status"
+            }
+          ]
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "free_form_response": [
+            {
+              "data": {
+                "Admin Domain Configuration": "Disabled",
+                "BIOS version": "04000002",
+                "Branch Point": "3654",
+                "Build": "3654",
+                "Current Time": "Thu Jan 1 15:54:20 PST 1970",
+                "Daylight Time Saving": "Yes",
+                "FIPS Mode": "Disabled",
+                "HA Mode": "Stand Alone",
+                "Hostname": "host-6139aa26",
+                "License Status": "Valid",
+                "Major": 7,
+                "Max Number of Admin Domains": 8,
+                "Max Number of Device Groups": 10,
+                "Minor": 6,
+                "Offline Mode": "Disabled",
+                "Patch": 6,
+                "Platform Full Name": "FortiManager-VM64-KVM",
+                "Platform Type": "host-6139aa26",
+                "Release Version Information": " (GA.M)",
+                "Serial Number": "id-c4de3f20b585",
+                "TZ": "US/Pacific",
+                "Time Zone": "(GMT-8:00) Pacific Time (US & Canada).",
+                "Version": "v7.6.6-build3654 260127 (GA.M)",
+                "x86-64 Applications": "Yes"
+              },
+              "status": {
+                "code": 0,
+                "message": "OK"
+              },
+              "url": "/sys/status"
+            }
+          ],
+          "status": 200
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "json_rpc_freeform--ok-get",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

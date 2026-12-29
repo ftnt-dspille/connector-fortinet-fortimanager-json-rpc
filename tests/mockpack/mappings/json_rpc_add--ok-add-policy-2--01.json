@@ -1,0 +1,56 @@
+{
+  "name": "json_rpc_add ok-add-policy-2 step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2471,
+      "id": 4,
+      "result": [
+        {
+          "data": {
+            "adom-status": 0,
+            "mc-policy-disabled-adoms": null,
+            "obj flags": 2,
+            "ssl-cipher-suites": null,
+            "workspace-mode": 0
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/cli/global/system/global"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "ok-add-policy-2",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-ea68031b334c\",\"id\":4}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--ok-add-policy-2",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,50 @@
+{
+  "name": "get_fortimanager_device_stats ok-summary step 4",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2394,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-942e28b60f23"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-summary",
+      "step": 4,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_fortimanager_device_stats--ok-summary",
+  "requiredScenarioState": "step-4",
+  "newScenarioState": "step-5"
+}

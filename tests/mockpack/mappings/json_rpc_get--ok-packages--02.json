@@ -11,13 +11,15 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2355,
+      "id": 7,
       "result": [
         {
           "data": [
             {
               "name": "default",
-              "obj ver": 0,
-              "oid": 392,
+              "obj ver": 1,
+              "oid": 8965,
               "package settings": {
                 "central-nat": 0,
                 "consolidated-firewall-mode": 0,
@@ -29,6 +31,28 @@
                 "policy-offload-level": 0
               },
               "type": "pkg"
+            },
+            {
+              "name": "host-6a5062ab",
+              "obj ver": 405,
+              "oid": 7395,
+              "package settings": {
+                "central-nat": 0,
+                "consolidated-firewall-mode": 0,
+                "fwpolicy-implicit-log": 0,
+                "fwpolicy6-implicit-log": 0,
+                "hitc-taskid": 0,
+                "hitc-timestamp": 0,
+                "ngfw-mode": 0,
+                "policy-offload-level": 0
+              },
+              "scope member": [
+                {
+                  "name": "host-5cb727e3",
+                  "vdom": "root"
+                }
+              ],
+              "type": "pkg"
             }
           ],
           "status": {
@@ -37,8 +61,7 @@
           },
           "url": "/pm/pkg/adom/root"
         }
-      ],
-      "id": 7
+      ]
     }
   },
   "metadata": {
@@ -55,7 +78,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/pkg/adom/root\"}],\"session\":\"id-f5c5ddebd29b\",\"id\":7}"
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/pkg/adom/root\"}],\"session\":\"id-e93668a44dc6\",\"id\":7}"
       },
       "read_only": true
     }

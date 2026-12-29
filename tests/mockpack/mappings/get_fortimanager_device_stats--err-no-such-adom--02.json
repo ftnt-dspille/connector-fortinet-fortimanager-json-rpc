@@ -1,0 +1,50 @@
+{
+  "name": "get_fortimanager_device_stats err-no-such-adom step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2400,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -6,
+            "message": "Invalid url"
+          },
+          "url": "/dvmdb/adom/mockpack-tmp-no-such-adom/device"
+        }
+      ],
+      "session": 52238
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fortimanager_device_stats",
+      "case": "err-no-such-adom",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/dvmdb/adom/mockpack-tmp-no-such-adom/device\",\"fields\":[\"name\",\"hostname\",\"extra info\",\"ha_slave\",\"platform_str\",\"os_type\",\"os_ver\",\"conn_status\",\"ip\",\"sn\",\"mr\",\"patch\"],\"option\":[\"extra info\",\"assignment info\",\"get meta\",\"loadsub\"],\"filter\":[[\"os_type\",\"==\",\"fos\"],\"&&\",[\"conn_status\",\"==\",\"up\"]]}],\"session\":\"id-9b7e6d92078b\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_fortimanager_device_stats--err-no-such-adom",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

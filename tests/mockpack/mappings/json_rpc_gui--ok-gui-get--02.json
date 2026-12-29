@@ -1,0 +1,46 @@
+{
+  "name": "json_rpc_gui ok-gui-get step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/p/logout-api/"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json; charset=UTF-8"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "status": {
+            "code": 0
+          },
+          "data": {}
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_gui",
+      "case": "ok-gui-get",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": null
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_gui--ok-gui-get",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

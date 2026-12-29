@@ -1,0 +1,56 @@
+{
+  "name": "get_package_policies err-missing-package step 13",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2443,
+      "id": 4,
+      "result": [
+        {
+          "data": {
+            "adom-status": 0,
+            "mc-policy-disabled-adoms": null,
+            "obj flags": 2,
+            "ssl-cipher-suites": null,
+            "workspace-mode": 0
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/cli/global/system/global"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "step": 13,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-56bf522716de\",\"id\":4}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--err-missing-package",
+  "requiredScenarioState": "step-13",
+  "newScenarioState": "step-14"
+}

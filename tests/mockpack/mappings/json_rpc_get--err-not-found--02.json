@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_get err-not-found step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2371,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -3,
+            "message": "Object does not exist"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-4c5d0aae"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "err-not-found",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-4c5d0aae\"}],\"session\":\"id-9f74979cdf5d\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--err-not-found",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

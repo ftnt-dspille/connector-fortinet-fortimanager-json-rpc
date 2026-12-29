@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_get err-adom-missing step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2375,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -3,
+            "message": "Object does not exist"
+          },
+          "url": "/dvmdb/adom/mockpack-tmp-no-such-adom"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "err-adom-missing",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/dvmdb/adom/mockpack-tmp-no-such-adom\"}],\"session\":\"id-c4a7437ac50c\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--err-adom-missing",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

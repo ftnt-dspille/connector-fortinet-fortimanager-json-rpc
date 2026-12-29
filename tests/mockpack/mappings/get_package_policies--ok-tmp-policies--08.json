@@ -1,0 +1,50 @@
+{
+  "name": "get_package_policies ok-tmp-policies step 8",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2544,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-ae56d03cb67f"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "ok-tmp-policies",
+      "step": 8,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--ok-tmp-policies",
+  "requiredScenarioState": "step-8",
+  "newScenarioState": "step-9"
+}

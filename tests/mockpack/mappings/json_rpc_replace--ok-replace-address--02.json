@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_replace ok-replace-address step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2500,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "name": "host-e854696f"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-e854696f"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_replace",
+      "case": "ok-replace-address",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"replace\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-e854696f\",\"data\":{\"name\":\"host-e854696f\",\"subnet\":[\"198.51.100.35\",\"198.51.100.36\"]}}],\"session\":\"id-c1285d32c3ef\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_replace--ok-replace-address",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

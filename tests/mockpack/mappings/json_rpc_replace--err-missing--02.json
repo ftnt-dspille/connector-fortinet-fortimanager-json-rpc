@@ -1,0 +1,50 @@
+{
+  "name": "json_rpc_replace err-missing step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2504,
+      "id": 7,
+      "result": [
+        {
+          "data": {},
+          "status": {
+            "code": -3,
+            "message": "Object does not exist"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-4c5d0aae"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_replace",
+      "case": "err-missing",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"replace\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-4c5d0aae\",\"data\":{\"name\":\"host-4c5d0aae\",\"subnet\":[\"198.51.100.62\",\"198.51.100.36\"]}}],\"session\":\"id-a02877c2ddec\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_replace--err-missing",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

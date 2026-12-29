@@ -1,0 +1,1066 @@
+{
+  "name": "get_package_policies err-missing-package step 6",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2436,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8340,
+              "tagging": null,
+              "name": "host-d86c6ea2",
+              "type": 15,
+              "sub-type": 3,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "id-bb5044640f74",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 2,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2951,
+              "tagging": null,
+              "name": "host-784ea8d8",
+              "type": 15,
+              "sub-type": 3,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "a2bd5b97-2c53-5288-ba33-c5bcdfc60273",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 2,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2820,
+              "tagging": null,
+              "name": "host-df88ab0d",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.99"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-949b348a",
+              "color": 0,
+              "uuid": "4ca95990-b95c-5445-9d2b-141af2a02410",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2530,
+              "tagging": null,
+              "name": "host-467858bc",
+              "type": 15,
+              "sub-type": 3,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "c9f22493-9d03-5ec4-9151-a7747963b4f1",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 2,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1520,
+              "tagging": null,
+              "name": "host-3f1b8527",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.99"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "a5d719ea-040f-5be6-a583-9b3b66483e33",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 3402,
+              "tagging": null,
+              "name": "host-a634f344",
+              "subnet": [
+                "198.51.100.57",
+                "198.51.100.186"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-b65c8c10",
+              "color": 0,
+              "uuid": "65ca9a8d-edc5-52b0-9d0c-cf64a918f446",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8947,
+              "tagging": null,
+              "name": "host-b29acfef",
+              "subnet": [
+                "198.51.100.209",
+                "198.51.100.186"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-5c7e856e",
+              "color": 0,
+              "uuid": "6a0d66f1-7b65-503d-8209-2e53e7eb7fe3",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1394,
+              "tagging": null,
+              "name": "host-492d409f",
+              "subnet": [
+                "198.51.100.197",
+                "198.51.100.186"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-b65c8c10",
+              "color": 0,
+              "uuid": "id-834c41aec150",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 4534,
+              "tagging": null,
+              "name": "host-b91929cd",
+              "subnet": [
+                "198.51.100.0",
+                "198.51.100.186"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-b80ec60d",
+              "color": 0,
+              "uuid": "id-bcae89d6deaf",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 4235,
+              "tagging": null,
+              "name": "host-1ede2c56",
+              "subnet": [
+                "198.51.100.45",
+                "198.51.100.168"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-f8d2a7c4",
+              "color": 0,
+              "uuid": "79d4290e-cbbd-5be8-8f2d-cbdbd38ed0aa",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1667,
+              "tagging": null,
+              "name": "host-208986ba",
+              "subnet": [
+                "198.51.100.165",
+                "198.51.100.85"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "f99e64f3-bd6b-51e4-b3a3-41f8c61baf55",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 9221,
+              "tagging": null,
+              "name": "host-959113c1",
+              "subnet": [
+                "198.51.100.42",
+                "198.51.100.48"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "id-2ef74f4eaa60",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 3620,
+              "tagging": null,
+              "name": "host-ea2745a3",
+              "subnet": [
+                "198.51.100.140",
+                "198.51.100.251"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "5aa515f4-1648-56f6-b37c-f619d21ca5f4",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 9767,
+              "tagging": null,
+              "name": "host-84e9884b",
+              "type": 1,
+              "start-ip": "text-8361b7af",
+              "end-ip": "text-53145ae0",
+              "color": 0,
+              "uuid": "id-754f5403a60b",
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 3292,
+              "tagging": null,
+              "name": "all",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.99"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "79d11367-95fb-595d-a4c4-b42c8e381ebb",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1345,
+              "tagging": null,
+              "name": "host-93b1e203",
+              "subnet": [
+                "198.51.100.74",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-7218d3a0",
+              "color": 0,
+              "uuid": "id-56edbd9736dd",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8896,
+              "tagging": null,
+              "name": "host-234e0373",
+              "type": 2,
+              "fqdn": "host-234e0373",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "dc708ad9-663b-5b7e-8274-69fcddfb4f9a",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 9412,
+              "tagging": null,
+              "name": "host-8b063311",
+              "subnet": [
+                "198.51.100.225",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-b65c8c10",
+              "color": 0,
+              "uuid": "80202a74-6fa1-58cc-a10d-151942b21756",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8953,
+              "tagging": null,
+              "name": "host-0b0049b9",
+              "subnet": [
+                "198.51.100.125",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-5c7e856e",
+              "color": 0,
+              "uuid": "id-f98df91b089a",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 9863,
+              "tagging": null,
+              "name": "host-292decbb",
+              "subnet": [
+                "198.51.100.232",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-b65c8c10",
+              "color": 0,
+              "uuid": "id-43e889e543c7",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 6795,
+              "tagging": null,
+              "name": "host-096bd58d",
+              "subnet": [
+                "198.51.100.116",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-5c7e856e",
+              "color": 0,
+              "uuid": "c653d073-689d-5860-a6dd-3827afeac433",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 3624,
+              "tagging": null,
+              "name": "host-7c80aa44",
+              "subnet": [
+                "198.51.100.121",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-2fed340d",
+              "color": 0,
+              "uuid": "id-5bc5967253be",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1875,
+              "tagging": null,
+              "name": "host-b32d3564",
+              "subnet": [
+                "198.51.100.70",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "id-be5e9012cbe9",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 7569,
+              "tagging": null,
+              "name": "host-e16d2002",
+              "subnet": [
+                "198.51.100.81",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-76e29b22",
+              "color": 0,
+              "uuid": "id-7055629c88a0",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 7684,
+              "tagging": null,
+              "name": "host-c84207c1",
+              "subnet": [
+                "198.51.100.125",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-cfa10b72",
+              "color": 0,
+              "uuid": "9eac6b8b-e8b6-503b-baf1-cd2becbc1a6c",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1478,
+              "tagging": null,
+              "name": "host-6ec38635",
+              "subnet": [
+                "198.51.100.35",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-97534b11",
+              "color": 0,
+              "uuid": "d782c6f9-ae1b-584c-ba7a-620dd14fd6d3",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 6350,
+              "tagging": null,
+              "name": "host-b0bd6e57",
+              "subnet": [
+                "198.51.100.73",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-76e29b22",
+              "color": 0,
+              "uuid": "925df3ee-1fbf-5ae3-b1ae-87e51b3dce7f",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 4121,
+              "tagging": null,
+              "name": "host-3e2a7536",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-76e29b22",
+              "color": 0,
+              "uuid": "ec96c36e-1bf5-5b23-82ac-e1321ca3680b",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 9714,
+              "tagging": null,
+              "name": "host-8eb402c1",
+              "subnet": [
+                "198.51.100.100",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-97534b11",
+              "color": 0,
+              "uuid": "b1e2b7cd-2ad8-5e81-b564-64f074c08ad2",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8008,
+              "tagging": null,
+              "name": "host-041808e3",
+              "subnet": [
+                "198.51.100.108",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "comment": "text-f8d2a7c4",
+              "color": 0,
+              "uuid": "a9c59f1a-5203-57e7-80ef-4db484256177",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1439,
+              "tagging": null,
+              "name": "host-f4d72d67",
+              "type": 2,
+              "fqdn": "host-f4d72d67",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "342696bb-7b10-58a3-8bd3-a80f6d42942c",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 7944,
+              "tagging": null,
+              "name": "host-3a835982",
+              "type": 2,
+              "fqdn": "host-3a835982",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "7e2f5609-30dd-539f-9430-ace60080155e",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 7479,
+              "tagging": null,
+              "name": "host-800d3cb9",
+              "type": 2,
+              "fqdn": "host-800d3cb9",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "76fea282-5a72-5a6d-9ba6-c871baff928a",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1643,
+              "tagging": null,
+              "name": "host-6e7c0a31",
+              "subnet": [
+                "198.51.100.36",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "f29ab470-fe4c-5926-9601-44bc2702bba4",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 8552,
+              "tagging": null,
+              "name": "none",
+              "subnet": [
+                "198.51.100.99",
+                "198.51.100.36"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "fdc800a0-437e-5802-8d2b-a0aa1b87d30a",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 1373,
+              "tagging": null,
+              "name": "host-2dc22d30",
+              "subnet": [
+                "198.51.100.0",
+                "198.51.100.186"
+              ],
+              "type": 0,
+              "associated-interface": [
+                "any"
+              ],
+              "color": 0,
+              "uuid": "bdf00f2c-e6d5-5682-814f-feb8687c3c39",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 5902,
+              "tagging": null,
+              "name": "host-20238541",
+              "type": 2,
+              "fqdn": "host-189903b1",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "10d98dbc-0ac5-5f1a-be4b-2b63cb5368f5",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            },
+            {
+              "dynamic_mapping": null,
+              "list": null,
+              "oid": 2023,
+              "tagging": null,
+              "name": "host-82d6a3a9",
+              "type": 2,
+              "fqdn": "host-5d7fb817",
+              "associated-interface": [
+                "any"
+              ],
+              "cache-ttl": 0,
+              "color": 0,
+              "uuid": "3d94ea04-bba7-5e11-a1fb-8f633618df46",
+              "allow-routing": 0,
+              "clearpass-spt": 0,
+              "obj-type": 9,
+              "node-ip-only": 0,
+              "fabric-object": 0,
+              "dirty": 1,
+              "route-tag": 0,
+              "sso-attribute-value": [],
+              "agent-id": [],
+              "passive-fqdn-learning": 1
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "step": 6,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address\"}],\"session\":\"id-c989a5d330de\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--err-missing-package",
+  "requiredScenarioState": "step-6",
+  "newScenarioState": "step-7"
+}

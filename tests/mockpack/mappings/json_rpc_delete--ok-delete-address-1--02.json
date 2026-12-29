@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_delete ok-delete-address-1 step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2598,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-49e91774"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-address-1",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"delete\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-49e91774\"}],\"session\":\"id-e7c5fb7e70d2\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_delete--ok-delete-address-1",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

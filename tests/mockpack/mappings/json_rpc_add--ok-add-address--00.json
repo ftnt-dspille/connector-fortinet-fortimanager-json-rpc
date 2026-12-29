@@ -1,0 +1,82 @@
+{
+  "name": "json_rpc_add ok-add-address step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2454,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-84d10b2ff17c"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "ok-add-address",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "url": "/pm/config/adom/root/obj/firewall/address",
+          "data": {
+            "name": "host-49e91774",
+            "subnet": [
+              "198.51.100.81",
+              "198.51.100.36"
+            ]
+          }
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "add_response": {
+            "name": "host-49e91774"
+          },
+          "status": 0
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "json_rpc_add--ok-add-address",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

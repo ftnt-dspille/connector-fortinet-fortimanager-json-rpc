@@ -1,0 +1,50 @@
+{
+  "name": "json_rpc_update err-missing step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2488,
+      "id": 7,
+      "result": [
+        {
+          "data": {},
+          "status": {
+            "code": -3,
+            "message": "Object does not exist"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-4c5d0aae"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_update",
+      "case": "err-missing",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"update\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-4c5d0aae\",\"data\":{\"comment\":\"text-ca333b52\"}}],\"session\":\"id-d1213a9e4823\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_update--err-missing",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

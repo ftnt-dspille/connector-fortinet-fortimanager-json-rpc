@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_add ok-add-policy step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2468,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "policyid": 17
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "ok-add-policy",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy\",\"data\":{\"name\":\"host-992efa6f\",\"status\":0,\"action\":0,\"logtraffic\":\"disable\",\"srcintf\":[\"any\"],\"dstintf\":[\"any\"],\"srcaddr\":[\"host-49e91774\"],\"dstaddr\":[\"host-e854696f\"],\"service\":[\"ALL\"],\"schedule\":\"always\"}}],\"session\":\"id-dc784e690420\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--ok-add-policy",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

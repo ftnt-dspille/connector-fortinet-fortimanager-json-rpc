@@ -1,0 +1,666 @@
+{
+  "name": "get_package_policies ok-demo-policies step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2410,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-6dd4796429fd"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "ok-demo-policies",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "adom": "root",
+          "policy_package": "host-6a5062ab",
+          "fields": "policyid,name,action"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": [
+          {
+            "_byte": 0,
+            "_first_hit": null,
+            "_first_session": null,
+            "_global-label-color": null,
+            "_global-vpn": [],
+            "_global-vpn-tgt": null,
+            "_hitcount": 0,
+            "_label-color": null,
+            "_last_hit": null,
+            "_last_session": null,
+            "_pkts": 0,
+            "_sesscount": 0,
+            "action": 0,
+            "anti-replay": 1,
+            "app-monitor": 0,
+            "block-notification": 0,
+            "captive-portal-exempt": 0,
+            "cgn-resource-quota": 16,
+            "cgn-session-quota": 16777215,
+            "cgn-sw-eif-ctrl": 0,
+            "comments": "text-46046d42",
+            "custom-log-fields": [],
+            "delay-tcp-npu-session": 0,
+            "diameter-filter-profile": [],
+            "diffserv-forward": 0,
+            "diffserv-reverse": 0,
+            "dsri": 0,
+            "dstaddr": [
+              "snow-feed-quarantine"
+            ],
+            "dstaddr-negate": 0,
+            "dstaddr6": [],
+            "dstaddr6-negate": 0,
+            "dstintf": [
+              "port1"
+            ],
+            "dynamic-shaping": 0,
+            "email-collect": 0,
+            "fec": 0,
+            "file-filter-profile": [],
+            "fsso-agent-for-ntlm": [],
+            "fsso-groups": [],
+            "geoip-anycast": 0,
+            "geoip-match": 0,
+            "groups": [],
+            "internet-service": 0,
+            "internet-service-fortiguard": [],
+            "internet-service-src": 0,
+            "internet-service-src-fortiguard": [],
+            "internet-service-src-name": [],
+            "internet-service6": 0,
+            "internet-service6-fortiguard": [],
+            "internet-service6-src": 0,
+            "internet-service6-src-fortiguard": [],
+            "ip-version-type": "ipv4",
+            "logtraffic": 2,
+            "logtraffic-start": 0,
+            "match-vip": 1,
+            "match-vip-only": 0,
+            "name": "host-ec3b72c9",
+            "nat46": 0,
+            "nat64": 0,
+            "natip": [
+              "text-a1d42d26",
+              "text-a1d42d26"
+            ],
+            "np-acceleration": 1,
+            "obj seq": 1,
+            "oid": 4799,
+            "pcp-inbound": 0,
+            "pcp-outbound": 0,
+            "pcp-poolname": [],
+            "permit-any-host": 0,
+            "policy-behaviour-type": "standard",
+            "policy-expiry": 0,
+            "policy-expiry-date": "1970-01-01 00:00:00",
+            "policyid": 88,
+            "port-random": 0,
+            "radius-ip-auth-bypass": 0,
+            "radius-mac-auth-bypass": 0,
+            "replacemsg-override-group": [],
+            "reputation-minimum": 0,
+            "reputation-minimum6": 0,
+            "rtp-nat": 0,
+            "saml-server": [],
+            "schedule": [
+              "always"
+            ],
+            "schedule-timeout": 0,
+            "scim": 0,
+            "scim-groups": [],
+            "scim-users": [],
+            "sctp-filter-profile": [],
+            "send-deny-packet": 0,
+            "service": [
+              "ALL"
+            ],
+            "service-negate": 0,
+            "session-ttl": "0",
+            "sgt": [],
+            "sgt-check": 0,
+            "src-vendor-mac": [],
+            "srcaddr": [
+              "all"
+            ],
+            "srcaddr-negate": 0,
+            "srcaddr6": [],
+            "srcaddr6-negate": 0,
+            "srcintf": [
+              "port3"
+            ],
+            "status": 1,
+            "tcp-mss-receiver": 0,
+            "tcp-mss-sender": 0,
+            "tcp-session-without-syn": 2,
+            "tos": "text-d3facba8",
+            "tos-mask": "text-d3facba8",
+            "tos-negate": 0,
+            "users": [],
+            "uuid": "05ce4e94-ede3-567e-8bf7-c4317afad73c",
+            "vlan-cos-fwd": 255,
+            "vlan-cos-rev": 255,
+            "vpn_dst_node": null,
+            "vpn_src_node": null,
+            "wccp": 0,
+            "ztna-ems-tag": [],
+            "ztna-ems-tag-negate": 0,
+            "ztna-status": 0,
+            "srcaddr_resolved": [
+              {
+                "dynamic_mapping": null,
+                "list": null,
+                "oid": 3292,
+                "tagging": null,
+                "name": "all",
+                "subnet": [
+                  "198.51.100.99",
+                  "198.51.100.99"
+                ],
+                "type": 0,
+                "associated-interface": [
+                  "any"
+                ],
+                "color": 0,
+                "uuid": "79d11367-95fb-595d-a4c4-b42c8e381ebb",
+                "allow-routing": 0,
+                "clearpass-spt": 0,
+                "obj-type": 9,
+                "node-ip-only": 0,
+                "fabric-object": 0,
+                "dirty": 1,
+                "route-tag": 0,
+                "sso-attribute-value": [],
+                "agent-id": [],
+                "passive-fqdn-learning": 1
+              }
+            ],
+            "dstaddr_resolved": [],
+            "service_resolved": [
+              {
+                "oid": 3323,
+                "name": "ALL",
+                "protocol": 2,
+                "protocol-number": 0,
+                "udp-portrange": [],
+                "color": 0,
+                "iprange": "text-a1d42d26",
+                "category": [
+                  "General"
+                ],
+                "app-service-type": 0,
+                "app-category": [],
+                "application": [],
+                "helper": 1,
+                "proxy": 0,
+                "fabric-object": 0,
+                "tcp-rst-timer": 0,
+                "uuid": "52b5df3c-98f4-547a-b196-b1a1dddf3c81"
+              }
+            ]
+          },
+          {
+            "_byte": 0,
+            "_first_hit": null,
+            "_first_session": null,
+            "_global-label-color": null,
+            "_global-vpn": [],
+            "_global-vpn-tgt": null,
+            "_hitcount": 0,
+            "_label-color": null,
+            "_last_hit": null,
+            "_last_session": null,
+            "_pkts": 0,
+            "_sesscount": 0,
+            "action": 1,
+            "anti-replay": 1,
+            "app-monitor": 0,
+            "auto-asic-offload": 1,
+            "block-notification": 0,
+            "captive-portal-exempt": 0,
+            "capture-packet": 0,
+            "cgn-resource-quota": 16,
+            "cgn-session-quota": 16777215,
+            "cgn-sw-eif-ctrl": 0,
+            "comments": "text-36decf48",
+            "custom-log-fields": [],
+            "delay-tcp-npu-session": 0,
+            "diameter-filter-profile": [],
+            "diffserv-forward": 0,
+            "diffserv-reverse": 0,
+            "disclaimer": 0,
+            "dsri": 0,
+            "dstaddr": [
+              "host-93b1e203"
+            ],
+            "dstaddr-negate": 0,
+            "dstaddr6": [],
+            "dstaddr6-negate": 0,
+            "dstintf": [
+              "port4"
+            ],
+            "dynamic-shaping": 0,
+            "email-collect": 0,
+            "fec": 0,
+            "file-filter-profile": [],
+            "fsso-agent-for-ntlm": [],
+            "fsso-groups": [],
+            "geoip-anycast": 0,
+            "geoip-match": 0,
+            "groups": [],
+            "inspection-mode": 1,
+            "internet-service": 0,
+            "internet-service-fortiguard": [],
+            "internet-service-src": 0,
+            "internet-service-src-fortiguard": [],
+            "internet-service-src-name": [],
+            "internet-service6": 0,
+            "internet-service6-fortiguard": [],
+            "internet-service6-src": 0,
+            "internet-service6-src-fortiguard": [],
+            "ip-version-type": "ipv4",
+            "log-http-transaction": 0,
+            "logtraffic": 2,
+            "logtraffic-start": 0,
+            "match-vip": 1,
+            "match-vip-only": 0,
+            "name": "host-1486fa4d",
+            "nat": 0,
+            "nat46": 0,
+            "nat64": 0,
+            "natip": [
+              "text-a1d42d26",
+              "text-a1d42d26"
+            ],
+            "np-acceleration": 1,
+            "obj seq": 2,
+            "oid": 4919,
+            "passive-wan-health-measurement": 0,
+            "pcp-inbound": 0,
+            "pcp-outbound": 0,
+            "pcp-poolname": [],
+            "per-ip-shaper": [],
+            "permit-any-host": 0,
+            "policy-behaviour-type": "standard",
+            "policy-expiry": 0,
+            "policy-expiry-date": "1970-01-01 00:00:00",
+            "policyid": 86,
+            "port-random": 0,
+            "profile-protocol-options": [
+              "default"
+            ],
+            "radius-ip-auth-bypass": 0,
+            "radius-mac-auth-bypass": 0,
+            "replacemsg-override-group": [],
+            "reputation-minimum": 0,
+            "reputation-minimum6": 0,
+            "rtp-nat": 0,
+            "saml-server": [],
+            "schedule": [
+              "always"
+            ],
+            "schedule-timeout": 0,
+            "scim": 0,
+            "scim-groups": [],
+            "scim-users": [],
+            "sctp-filter-profile": [],
+            "service": [
+              "ALL"
+            ],
+            "service-negate": 0,
+            "session-ttl": "0",
+            "sgt": [],
+            "sgt-check": 0,
+            "src-vendor-mac": [],
+            "srcaddr": [
+              "all"
+            ],
+            "srcaddr-negate": 0,
+            "srcaddr6": [],
+            "srcaddr6-negate": 0,
+            "srcintf": [
+              "port3"
+            ],
+            "ssl-ssh-profile": [
+              "text-0e5f8434"
+            ],
+            "status": 1,
+            "tcp-mss-receiver": 0,
+            "tcp-mss-sender": 0,
+            "tcp-session-without-syn": 2,
+            "timeout-send-rst": 0,
+            "tos": "text-d3facba8",
+            "tos-mask": "text-d3facba8",
+            "tos-negate": 0,
+            "traffic-shaper": [],
+            "traffic-shaper-reverse": [],
+            "users": [],
+            "utm-status": 0,
+            "uuid": "id-0e0ee3f3d9d6",
+            "vlan-cos-fwd": 255,
+            "vlan-cos-rev": 255,
+            "vpn_dst_node": null,
+            "vpn_src_node": null,
+            "wccp": 0,
+            "webcache-https": 0,
+            "ztna-ems-tag": [],
+            "ztna-ems-tag-negate": 0,
+            "ztna-status": 0,
+            "srcaddr_resolved": [
+              {
+                "dynamic_mapping": null,
+                "list": null,
+                "oid": 3292,
+                "tagging": null,
+                "name": "all",
+                "subnet": [
+                  "198.51.100.99",
+                  "198.51.100.99"
+                ],
+                "type": 0,
+                "associated-interface": [
+                  "any"
+                ],
+                "color": 0,
+                "uuid": "79d11367-95fb-595d-a4c4-b42c8e381ebb",
+                "allow-routing": 0,
+                "clearpass-spt": 0,
+                "obj-type": 9,
+                "node-ip-only": 0,
+                "fabric-object": 0,
+                "dirty": 1,
+                "route-tag": 0,
+                "sso-attribute-value": [],
+                "agent-id": [],
+                "passive-fqdn-learning": 1
+              }
+            ],
+            "dstaddr_resolved": [
+              {
+                "dynamic_mapping": null,
+                "list": null,
+                "oid": 1345,
+                "tagging": null,
+                "name": "host-93b1e203",
+                "subnet": [
+                  "198.51.100.74",
+                  "198.51.100.36"
+                ],
+                "type": 0,
+                "associated-interface": [
+                  "any"
+                ],
+                "comment": "text-7218d3a0",
+                "color": 0,
+                "uuid": "id-56edbd9736dd",
+                "allow-routing": 0,
+                "clearpass-spt": 0,
+                "obj-type": 9,
+                "node-ip-only": 0,
+                "fabric-object": 0,
+                "dirty": 1,
+                "route-tag": 0,
+                "sso-attribute-value": [],
+                "agent-id": [],
+                "passive-fqdn-learning": 1
+              }
+            ],
+            "service_resolved": [
+              {
+                "oid": 3323,
+                "name": "ALL",
+                "protocol": 2,
+                "protocol-number": 0,
+                "udp-portrange": [],
+                "color": 0,
+                "iprange": "text-a1d42d26",
+                "category": [
+                  "General"
+                ],
+                "app-service-type": 0,
+                "app-category": [],
+                "application": [],
+                "helper": 1,
+                "proxy": 0,
+                "fabric-object": 0,
+                "tcp-rst-timer": 0,
+                "uuid": "52b5df3c-98f4-547a-b196-b1a1dddf3c81"
+              }
+            ]
+          },
+          {
+            "_byte": 0,
+            "_first_hit": null,
+            "_first_session": null,
+            "_global-label-color": null,
+            "_global-vpn": [],
+            "_global-vpn-tgt": null,
+            "_hitcount": 0,
+            "_label-color": null,
+            "_last_hit": null,
+            "_last_session": null,
+            "_pkts": 0,
+            "_sesscount": 0,
+            "action": 0,
+            "anti-replay": 1,
+            "app-monitor": 0,
+            "block-notification": 0,
+            "captive-portal-exempt": 0,
+            "cgn-resource-quota": 16,
+            "cgn-session-quota": 16777215,
+            "cgn-sw-eif-ctrl": 0,
+            "comments": "text-be962d38",
+            "custom-log-fields": [],
+            "delay-tcp-npu-session": 0,
+            "diameter-filter-profile": [],
+            "diffserv-forward": 0,
+            "diffserv-reverse": 0,
+            "dsri": 0,
+            "dstaddr": [
+              "snow-feed-stix-159"
+            ],
+            "dstaddr-negate": 0,
+            "dstaddr6": [],
+            "dstaddr6-negate": 0,
+            "dstintf": [
+              "port1"
+            ],
+            "dynamic-shaping": 0,
+            "email-collect": 0,
+            "fec": 0,
+            "file-filter-profile": [],
+            "fsso-agent-for-ntlm": [],
+            "fsso-groups": [],
+            "geoip-anycast": 0,
+            "geoip-match": 0,
+            "groups": [],
+            "internet-service": 0,
+            "internet-service-fortiguard": [],
+            "internet-service-src": 0,
+            "internet-service-src-fortiguard": [],
+            "internet-service-src-name": [],
+            "internet-service6": 0,
+            "internet-service6-fortiguard": [],
+            "internet-service6-src": 0,
+            "internet-service6-src-fortiguard": [],
+            "ip-version-type": "ipv4",
+            "logtraffic": 2,
+            "logtraffic-start": 0,
+            "match-vip": 1,
+            "match-vip-only": 0,
+            "name": "host-a6544c2d",
+            "nat46": 0,
+            "nat64": 0,
+            "natip": [
+              "text-a1d42d26",
+              "text-a1d42d26"
+            ],
+            "np-acceleration": 1,
+            "obj seq": 3,
+            "oid": 1566,
+            "pcp-inbound": 0,
+            "pcp-outbound": 0,
+            "pcp-poolname": [],
+            "permit-any-host": 0,
+            "policy-behaviour-type": "standard",
+            "policy-expiry": 0,
+            "policy-expiry-date": "1970-01-01 00:00:00",
+            "policyid": 97,
+            "port-random": 0,
+            "radius-ip-auth-bypass": 0,
+            "radius-mac-auth-bypass": 0,
+            "replacemsg-override-group": [],
+            "reputation-minimum": 0,
+            "reputation-minimum6": 0,
+            "rtp-nat": 0,
+            "saml-server": [],
+            "schedule": [
+              "always"
+            ],
+            "schedule-timeout": 0,
+            "scim": 0,
+            "scim-groups": [],
+            "scim-users": [],
+            "sctp-filter-profile": [],
+            "send-deny-packet": 0,
+            "service": [
+              "ALL"
+            ],
+            "service-negate": 0,
+            "session-ttl": "0",
+            "sgt": [],
+            "sgt-check": 0,
+            "src-vendor-mac": [],
+            "srcaddr": [
+              "all"
+            ],
+            "srcaddr-negate": 0,
+            "srcaddr6": [],
+            "srcaddr6-negate": 0,
+            "srcintf": [
+              "port3"
+            ],
+            "status": 1,
+            "tcp-mss-receiver": 0,
+            "tcp-mss-sender": 0,
+            "tcp-session-without-syn": 2,
+            "tos": "text-d3facba8",
+            "tos-mask": "text-d3facba8",
+            "tos-negate": 0,
+            "users": [],
+            "uuid": "a94002c7-8b0e-50a7-94e3-14a10f73e230",
+            "vlan-cos-fwd": 255,
+            "vlan-cos-rev": 255,
+            "vpn_dst_node": null,
+            "vpn_src_node": null,
+            "wccp": 0,
+            "ztna-ems-tag": [],
+            "ztna-ems-tag-negate": 0,
+            "ztna-status": 0,
+            "srcaddr_resolved": [
+              {
+                "dynamic_mapping": null,
+                "list": null,
+                "oid": 3292,
+                "tagging": null,
+                "name": "all",
+                "subnet": [
+                  "198.51.100.99",
+                  "198.51.100.99"
+                ],
+                "type": 0,
+                "associated-interface": [
+                  "any"
+                ],
+                "color": 0,
+                "uuid": "79d11367-95fb-595d-a4c4-b42c8e381ebb",
+                "allow-routing": 0,
+                "clearpass-spt": 0,
+                "obj-type": 9,
+                "node-ip-only": 0,
+                "fabric-object": 0,
+                "dirty": 1,
+                "route-tag": 0,
+                "sso-attribute-value": [],
+                "agent-id": [],
+                "passive-fqdn-learning": 1
+              }
+            ],
+            "dstaddr_resolved": [],
+            "service_resolved": [
+              {
+                "oid": 3323,
+                "name": "ALL",
+                "protocol": 2,
+                "protocol-number": 0,
+                "udp-portrange": [],
+                "color": 0,
+                "iprange": "text-a1d42d26",
+                "category": [
+                  "General"
+                ],
+                "app-service-type": 0,
+                "app-category": [],
+                "application": [],
+                "helper": 1,
+                "proxy": 0,
+                "fabric-object": 0,
+                "tcp-rst-timer": 0,
+                "uuid": "52b5df3c-98f4-547a-b196-b1a1dddf3c81"
+              }
+            ]
+          }
+        ],
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "get_package_policies--ok-demo-policies",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

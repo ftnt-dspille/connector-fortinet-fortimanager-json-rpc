@@ -1,0 +1,92 @@
+{
+  "name": "json_rpc_gui ok-gui-get step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/cgi-bin/module/flatui_proxy"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "result": [
+        {
+          "data": [
+            {
+              "name": "root",
+              "oid": 7,
+              "type": 1,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-dc63a587",
+              "oid": 839,
+              "type": 2,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-5abac118",
+              "oid": 622,
+              "type": 32768,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-ef26eade",
+              "oid": 520,
+              "type": 8388608,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-e9543eaa",
+              "oid": 855,
+              "type": 8192,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-1ee10250",
+              "oid": 928,
+              "type": 4503599627370495,
+              "workspace_mode": "disabled"
+            },
+            {
+              "name": "host-6aa9c78d",
+              "oid": 392,
+              "type": 512,
+              "workspace_mode": "disabled"
+            }
+          ],
+          "id": null,
+          "status": {
+            "code": 0,
+            "message": ""
+          },
+          "url": "/gui/adoms"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_gui",
+      "case": "ok-gui-get",
+      "step": 1,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"url\":\"/gui/adoms\"}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_gui--ok-gui-get",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_get err-verify-gone step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2606,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -3,
+            "message": "Object does not exist"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-49e91774"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "err-verify-gone",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-49e91774\"}],\"session\":\"id-5be2013f3977\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--err-verify-gone",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

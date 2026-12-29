@@ -10,7 +10,7 @@
 #   Raw API playbooks ("JSON RPC ...") are one-per-operation escape hatches that send
 #   the URL and data you type straight to the connector.
 
-collection: Sample - Fortinet FortiManager JSON RPC - 1.2.9
+collection: Sample - Fortinet FortiManager JSON RPC - 1.2.11
 description: >-
   Ready-to-run playbooks for the Fortinet FortiManager JSON RPC connector. The
   use-case playbooks cover the common FortiManager jobs (device onboarding, config
@@ -1340,6 +1340,519 @@ playbooks:
         params:
           method: "{{ vars.input.params.method }}"
           data: "{{ vars.input.params.data }}"
+        next: End
+
+      - name: End
+        type: end
+
+  # ---------------------------------------------------------------------------
+  # Sample jobs: chains of operations that do one real FortiManager job each,
+  # read every change back, show the refusal paths, and clean up what they made.
+  # Each job creates only its own objects, named from its inputs (default
+  # sample-fmg-*), and nothing is installed to a device.
+  # ---------------------------------------------------------------------------
+
+  - name: "Sample - FortiManager - Address Object Lifecycle"
+    description: "Creates a host address, shows the duplicate refusal, reads it back, updates, sets a second copy, clones and replaces the clone, then deletes its own objects and checks they are gone. Covers add, get, update, set, clone, replace and delete. Nothing is installed."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Sample - FortiManager - Address Object Lifecycle"
+        requires_record: false
+        inputVariables:
+          - {name: address_name, label: "Address name (blank = sample-fmg-addr)", formType: text}
+          - {name: ip_address, label: "Host IP, documentation range e.g. 192.0.2.20", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          name: "{{ vars.input.params.address_name or 'sample-fmg-addr' }}"
+          name_set: "{{ (vars.input.params.address_name or 'sample-fmg-addr') ~ '-set' }}"
+          name_clone: "{{ (vars.input.params.address_name or 'sample-fmg-addr') ~ '-clone' }}"
+          ip: "{{ vars.input.params.ip_address or '' }}"
+          addr_url: "/pm/config/adom/{{ vars.input.params.adom or 'root' }}/obj/firewall/address"
+        next: Input Valid
+
+      - name: Input Valid
+        type: decision
+        conditions:
+          - display: ip given
+            when: "{{ vars.ip | length > 0 }}"
+            next: Check Existing
+        default: Refuse Missing Input
+
+      - name: Refuse Missing Input
+        type: set_variable
+        vars:
+          summary: "Not run: no host IP was given. Enter an IP such as 192.0.2.20 for the sample address. Nothing was changed in FortiManager."
+        next: End
+
+      - name: Check Existing
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+        next: Already Exists
+
+      - name: Already Exists
+        type: decision
+        conditions:
+          - display: exists
+            when: "{{ (vars.steps.Check_Existing.data or {}).status == 0 }}"
+            next: Refuse Existing
+        default: Create Address
+
+      - name: Refuse Existing
+        type: set_variable
+        vars:
+          summary: "Refused: an address named {{ vars.name }} already exists in ADOM {{ vars.adom }}. Nothing was changed. Use another name."
+        next: End
+
+      - name: Create Address
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.addr_url }}"
+          data: '{{ {"name": vars.name, "subnet": [vars.ip, "255.255.255.255"], "comment": "Sample FortiManager address lifecycle (temporary)"} }}'
+        ignore_errors: true
+        next: Create Duplicate
+
+      - name: Create Duplicate
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.addr_url }}"
+          data: '{{ {"name": vars.name, "subnet": [vars.ip, "255.255.255.255"]} }}'
+        ignore_errors: true
+        next: Read Back
+
+      - name: Read Back
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+        ignore_errors: true
+        next: Update Comment
+
+      - name: Update Comment
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_update
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+          data: '{{ {"comment": "Updated by the sample address lifecycle"} }}'
+        ignore_errors: true
+        next: Set Copy
+
+      - name: Set Copy
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_set
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name_set }}"
+          data: '{{ {"name": vars.name_set, "subnet": [vars.ip, "255.255.255.255"], "comment": "Set copy from the sample"} }}'
+        ignore_errors: true
+        next: Clone Address
+
+      - name: Clone Address
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_clone
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+          data: '{{ {"name": vars.name_clone} }}'
+        ignore_errors: true
+        next: Replace Clone
+
+      - name: Replace Clone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_replace
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name_clone }}"
+          data: '{{ {"name": vars.name_clone, "subnet": [vars.ip, "255.255.255.255"], "comment": "Replaced clone"} }}'
+        ignore_errors: true
+        next: Delete Clone
+
+      - name: Delete Clone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name_clone }}"
+        ignore_errors: true
+        next: Delete Set Copy
+
+      - name: Delete Set Copy
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name_set }}"
+        ignore_errors: true
+        next: Delete Address
+
+      - name: Delete Address
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+        ignore_errors: true
+        next: Verify Gone
+
+      - name: Verify Gone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "{{ vars.addr_url }}/{{ vars.name }}"
+        ignore_errors: true
+        next: Summary
+
+      - name: Summary
+        type: set_variable
+        vars:
+          summary: |
+            {%- set s = vars.steps -%}
+            Address lifecycle in ADOM {{ vars.adom }} for {{ vars.name }} ({{ vars.ip }}).
+            Create: FortiManager status {{ ((s.Create_Address.data or {}) or {}).status | default('no answer') }}.
+            Duplicate add refused: status {{ ((s.Create_Duplicate.data or {}) or {}).status | default('no answer') }} (-2 means it already exists).
+            Read back: {{ ((((s.Read_Back.data or {}) or {}).get_response or {}).status or {}).message | default('no answer') }}.
+            Update, set, clone and replace ran against {{ vars.name }}, {{ vars.name_set }} and {{ vars.name_clone }}.
+            Cleanup: delete clone, set copy and address; verify gone: {{ ((((s.Verify_Gone.data or {}) or {}).get_response or {}).status or {}).message | default('no answer') }}.
+            Nothing was installed to any device.
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Sample - FortiManager - Policy Package Lifecycle"
+    description: "Creates a policy package with two disabled deny policies, shows the vendor refusal for a bad policy, reads the policies back, moves one policy, clones the package, shows the execute refusal for a package clone, then deletes its own objects and checks the package is gone. Covers add, move, clone, execute, get_package_policies and delete. Nothing is installed."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Sample - FortiManager - Policy Package Lifecycle"
+        requires_record: false
+        inputVariables:
+          - {name: package_name, label: "Package name (blank = sample-fmg-pkg)", formType: text}
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          pkg: "{{ vars.input.params.package_name or 'sample-fmg-pkg' }}"
+          pkg_copy: "{{ (vars.input.params.package_name or 'sample-fmg-pkg') ~ '-copy' }}"
+          pkg_url: "/pm/pkg/adom/{{ vars.input.params.adom or 'root' }}"
+          pol_url: "/pm/config/adom/{{ vars.input.params.adom or 'root' }}/pkg/{{ vars.input.params.package_name or 'sample-fmg-pkg' }}/firewall/policy"
+        next: Create Package
+
+      - name: Create Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.pkg_url }}"
+          data: '{{ {"name": vars.pkg, "type": "pkg"} }}'
+        ignore_errors: true
+        next: Package Created
+
+      - name: Package Created
+        type: decision
+        conditions:
+          - display: created
+            when: "{{ (vars.steps.Create_Package.data or {}).status == 0 }}"
+            next: Add Policy One
+        default: Refuse Package
+
+      - name: Refuse Package
+        type: set_variable
+        vars:
+          summary: "Refused: package {{ vars.pkg }} could not be created in ADOM {{ vars.adom }} (FortiManager status {{ ((vars.steps.Create_Package.data or {}) or {}).status | default('no answer') }}). Nothing else was changed."
+        next: End
+
+      - name: Add Policy One
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.pol_url }}"
+          data: '{{ {"name": "sample-pol-1", "status": 0, "action": 0, "logtraffic": "disable", "srcintf": ["any"], "dstintf": ["any"], "srcaddr": ["all"], "dstaddr": ["all"], "service": ["ALL"], "schedule": "always", "comments": "Sample policy one, disabled"} }}'
+        ignore_errors: true
+        next: Add Policy Two
+
+      - name: Add Policy Two
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.pol_url }}"
+          data: '{{ {"name": "sample-pol-2", "status": 0, "action": 0, "logtraffic": "disable", "srcintf": ["any"], "dstintf": ["any"], "srcaddr": ["all"], "dstaddr": ["all"], "service": ["ALL"], "schedule": "always", "comments": "Sample policy two, disabled"} }}'
+        ignore_errors: true
+        next: Note Policy Ids
+
+      - name: Note Policy Ids
+        type: set_variable
+        vars:
+          pol_id1: "{{ (((vars.steps.Add_Policy_One.data or {}) or {}).add_response or {}).policyid | default('') }}"
+          pol_id2: "{{ (((vars.steps.Add_Policy_Two.data or {}) or {}).add_response or {}).policyid | default('') }}"
+        next: Refuse Bad Policy
+
+      - name: Refuse Bad Policy
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_add
+        params:
+          url: "{{ vars.pol_url }}"
+          data: '{{ {"name": "sample-pol-bad", "status": 0, "action": 0, "logtraffic": "utm", "srcintf": ["any"], "dstintf": ["any"], "srcaddr": ["all"], "dstaddr": ["all"], "service": ["ALL"], "schedule": "always"} }}'
+        ignore_errors: true
+        next: Read Policies
+
+      - name: Read Policies
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_package_policies
+        params:
+          adom: "{{ vars.adom }}"
+          policy_package: "{{ vars.pkg }}"
+          fields: "policyid,name,status"
+        ignore_errors: true
+        next: Move Policy
+
+      - name: Move Policy
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_move
+        params:
+          url: "{{ vars.pol_url }}/{{ vars.pol_id2 }}"
+          option: before
+          target: "{{ vars.pol_id1 }}"
+        ignore_errors: true
+        next: Clone Package
+
+      - name: Clone Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_clone
+        params:
+          url: "{{ vars.pkg_url }}/{{ vars.pkg }}"
+          data: '{{ {"name": vars.pkg_copy} }}'
+        ignore_errors: true
+        next: Refuse Exec Clone
+
+      - name: Refuse Exec Clone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "{{ vars.pkg_url }}/{{ vars.pkg }}"
+          data: '{{ {"target": vars.pkg_copy ~ "-exec"} }}'
+        ignore_errors: true
+        next: Read Clone
+
+      - name: Read Clone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_package_policies
+        params:
+          adom: "{{ vars.adom }}"
+          policy_package: "{{ vars.pkg_copy }}"
+          fields: "policyid,name"
+        ignore_errors: true
+        next: Delete Policy Two
+
+      - name: Delete Policy Two
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.pol_url }}/{{ vars.pol_id2 }}"
+        ignore_errors: true
+        next: Delete Policy One
+
+      - name: Delete Policy One
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.pol_url }}/{{ vars.pol_id1 }}"
+        ignore_errors: true
+        next: Delete Clone Package
+
+      - name: Delete Clone Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.pkg_url }}/{{ vars.pkg_copy }}"
+        ignore_errors: true
+        next: Delete Package
+
+      - name: Delete Package
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_delete
+        params:
+          url: "{{ vars.pkg_url }}/{{ vars.pkg }}"
+        ignore_errors: true
+        next: Verify Package Gone
+
+      - name: Verify Package Gone
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_get
+        params:
+          url: "{{ vars.pkg_url }}/{{ vars.pkg }}"
+        ignore_errors: true
+        next: Summary
+
+      - name: Summary
+        type: set_variable
+        vars:
+          summary: |
+            {%- set s = vars.steps -%}
+            Policy package lifecycle in ADOM {{ vars.adom }}: package {{ vars.pkg }}.
+            Created: FortiManager status {{ ((s.Create_Package.data or {}) or {}).status | default('no answer') }}. Policies added: {{ vars.pol_id1 or 'none' }} and {{ vars.pol_id2 or 'none' }}, both disabled and deny.
+            Bad policy (utm logging on deny) refused: status {{ ((s.Refuse_Bad_Policy.data or {}) or {}).status | default('no answer') }}.
+            Policies read back: {{ ((s.Read_Policies.data or {}) or []) | length }} in {{ vars.pkg }}.
+            Moved policy {{ vars.pol_id2 }} before {{ vars.pol_id1 }}: status {{ ((s.Move_Policy.data or {}) or {}).status | default('no answer') }}.
+            Cloned package to {{ vars.pkg_copy }}: status {{ ((s.Clone_Package.data or {}) or {}).status | default('no answer') }}.
+            Package clone through execute refused: {{ ((s.Refuse_Exec_Clone.data or {}) or {}).status | default('no answer') }} (no such command; clone is the clone operation).
+            Cleanup done for both packages and their policies. Package gone: {{ ((((s.Verify_Package_Gone.data or {}) or {}).get_response or {}).status or {}).message | default('no answer') }}.
+            Nothing was installed to any device.
+        next: End
+
+      - name: End
+        type: end
+
+  - name: "Sample - FortiManager - Device Health Check"
+    description: "Read-only check of an ADOM: device statistics with uptime and policies, one device's system status through an execute proxy read, a batch of freeform reads, a policy package read, the ADOM list through the GUI endpoint, and the device vulnerability feed. Changes nothing in FortiManager."
+    tag: "#Fortinet FortiManager JSON RPC"
+    steps:
+      - name: Start
+        type: start
+        module: alerts
+        button_label: "Sample - FortiManager - Device Health Check"
+        requires_record: false
+        inputVariables:
+          - {name: adom, label: "ADOM (blank = root)", formType: text}
+          - {name: policy_package, label: "Policy package to read (blank = default)", formType: text}
+          - {name: adom_oid, label: "ADOM OID for the vulnerability feed (blank = 3, root)", formType: text}
+        next: Prepare
+
+      - name: Prepare
+        type: set_variable
+        vars:
+          adom: "{{ vars.input.params.adom or 'root' }}"
+          pkg: "{{ vars.input.params.policy_package or 'default' }}"
+          oid: "{{ vars.input.params.adom_oid or 3 }}"
+        next: Device Stats
+
+      - name: Device Stats
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_fortimanager_device_stats
+        params:
+          adom: "{{ vars.adom }}"
+          vdom: "root"
+          include_policies: false
+          include_policy_stats: false
+          include_uptime: true
+          include_resource_usage: false
+        ignore_errors: true
+        next: Has Devices
+
+      - name: Has Devices
+        type: decision
+        conditions:
+          - display: devices found
+            when: "{{ (((vars.steps.Device_Stats.data or {}) or {}).devices or []) | length > 0 }}"
+            next: Device Proxy Read
+        default: Batch Read
+
+      - name: Device Proxy Read
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_execute
+        params:
+          url: "/sys/proxy/json"
+          data: '{{ {"action": "get", "target": ["/device/" ~ (((vars.steps.Device_Stats.data or {}) or {}).devices or [{"name": "none"}])[0].name], "resource": "/api/v2/monitor/system/status"} }}'
+        ignore_errors: true
+        next: Batch Read
+
+      - name: Batch Read
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_freeform
+        params:
+          method: get
+          data: '{{ [{"url": "/dvmdb/adom/" ~ vars.adom ~ "/device"}, {"url": "/pm/pkg/adom/" ~ vars.adom}] }}'
+        ignore_errors: true
+        next: Read Policies
+
+      - name: Read Policies
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_package_policies
+        params:
+          adom: "{{ vars.adom }}"
+          policy_package: "{{ vars.pkg }}"
+          fields: "policyid,name,action"
+        ignore_errors: true
+        next: ADOM List
+
+      - name: ADOM List
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: json_rpc_gui
+        params:
+          gui_method: get
+          url: "/gui/adoms"
+        ignore_errors: true
+        next: Vulnerabilities
+
+      - name: Vulnerabilities
+        type: connector
+        connector: fortinet-fortimanager-json-rpc
+        operation: get_device_vulnerabilities
+        params:
+          adom_oid: "{{ vars.oid | int }}"
+          fortios_only: true
+          simplify: true
+          severity_filter: "Critical"
+        ignore_errors: true
+        next: Summary
+
+      - name: Summary
+        type: set_variable
+        vars:
+          summary: |
+            {%- set s = vars.steps -%}
+            Device health check for ADOM {{ vars.adom }}.
+            Managed devices: {{ (((s.Device_Stats.data or {}) or {}).devices or []) | length }}.
+            {%- if (((s.Device_Stats.data or {}) or {}).devices or []) | length == 0 %}
+            Device system status: skipped, no managed device was returned to read through the proxy.
+            {%- else %}
+            Device system status through the proxy read: FortiManager status {{ ((s.Device_Proxy_Read.data or {}) or {}).status | default('no answer') }}.
+            {%- endif %}
+            Batch of freeform reads: status {{ ((s.Batch_Read.data or {}) or {}).status | default('no answer') }}.
+            Policies read from {{ vars.pkg }}: {{ ((s.Read_Policies.data or {}) or []) | length }}.
+            ADOM list through the GUI endpoint: {{ 'returned' if (s.ADOM_List.data or {}).gui_response is defined else 'no answer' }}.
+            Critical vulnerabilities for ADOM OID {{ vars.oid }}: {{ ((s.Vulnerabilities.data or {}).vulnerabilities | length) if (s.Vulnerabilities.data or {}).vulnerabilities is defined else 'no answer (the feed returned nothing or failed; see the step error)' }}.
+            Nothing in FortiManager was changed.
         next: End
 
       - name: End

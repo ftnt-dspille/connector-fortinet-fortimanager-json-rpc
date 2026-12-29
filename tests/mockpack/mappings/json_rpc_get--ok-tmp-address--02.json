@@ -1,0 +1,89 @@
+{
+  "name": "json_rpc_get ok-tmp-address step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2558,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "_image-base64": null,
+            "agent-id": [],
+            "allow-routing": 0,
+            "associated-interface": [
+              "any"
+            ],
+            "clearpass-spt": 0,
+            "color": 0,
+            "comment": "text-4ae47ed7",
+            "dirty": 1,
+            "dynamic_mapping": null,
+            "fabric-object": 0,
+            "hw-model": null,
+            "hw-vendor": null,
+            "list": null,
+            "name": "host-49e91774",
+            "node-ip-only": 0,
+            "obj-tag": null,
+            "obj-type": 9,
+            "oid": 3940,
+            "organization": null,
+            "os": null,
+            "passive-fqdn-learning": 1,
+            "policy-group": null,
+            "route-tag": 0,
+            "sso-attribute-value": [],
+            "subnet": [
+              "198.51.100.81",
+              "198.51.100.36"
+            ],
+            "subnet-name": null,
+            "sw-version": null,
+            "tag-detection-level": null,
+            "tag-type": null,
+            "tag-uuid": null,
+            "tagging": null,
+            "type": 0,
+            "uuid": "ebc817e0-b6f1-5a3c-b4e4-ce243a475d1b"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-49e91774"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "ok-tmp-address",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-49e91774\"}],\"session\":\"id-da141cabc908\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--ok-tmp-address",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

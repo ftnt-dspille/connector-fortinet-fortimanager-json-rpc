@@ -10,113 +10,11 @@
     "debug_connection": false,
     "verbose_json": false
   },
-  "cases": [
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-normal",
-      "kind": "success",
-      "params": {
-        "url": "/sys/status",
-        "data": {}
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-adoms",
-      "kind": "success",
-      "params": {
-        "url": "/dvmdb/adom",
-        "data": {
-          "range": [
-            0,
-            3
-          ]
-        }
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-devices",
-      "kind": "success",
-      "params": {
-        "url": "/dvmdb/device",
-        "data": {
-          "range": [
-            0,
-            3
-          ]
-        }
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-packages",
-      "kind": "success",
-      "params": {
-        "url": "/pm/pkg/adom/root",
-        "data": {}
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-tasks",
-      "kind": "success",
-      "params": {
-        "url": "/task/task",
-        "data": {
-          "range": [
-            0,
-            3
-          ]
-        }
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_freeform",
-      "case": "ok-normal",
-      "kind": "success",
-      "params": {
-        "method": "get",
-        "data": {
-          "data": [
-            {
-              "url": "/sys/status"
-            }
-          ]
-        }
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "ok-not-found",
-      "kind": "success",
-      "params": {
-        "url": "/dvmdb/adom/mockpack-no-such-adom",
-        "data": {}
-      },
-      "read_only_post": true
-    },
-    {
-      "operation": "json_rpc_get",
-      "case": "err-login",
-      "kind": "error",
-      "variant": "login",
-      "params": {
-        "url": "/sys/status",
-        "data": {}
-      },
-      "read_only_post": true,
-      "config": {
-        "password": "REDACTED-wrong-on-purpose"
-      }
-    }
-  ],
+  "source": {
+    "vendor": "Fortinet",
+    "api_version": "FortiManager 7.6.6",
+    "docs": "https://docs.fortinet.com/product/fortimanager"
+  },
   "fields": {
     "method": "keep",
     "type": "keep",
@@ -234,6 +132,819 @@
     "secondary_dns_ip4": "keep",
     "devid": "id",
     "mgmt_uuid": "id",
-    "title": "text"
-  }
+    "title": "text",
+    "target": "keep",
+    "resource": "keep",
+    "member": "keep",
+    "srcaddr": "keep",
+    "dstaddr": "keep",
+    "srcintf": "keep",
+    "dstintf": "keep",
+    "service": "keep",
+    "schedule": "keep",
+    "policy_package": "keep",
+    "policyid": "keep",
+    "logtraffic": "keep",
+    "gui_method": "keep",
+    "adom": "keep",
+    "vdom": "keep",
+    "simplify": "keep",
+    "fortios_only": "keep",
+    "range": "keep",
+    "adom_oid": "keep",
+    "obj seq": "keep",
+    "vpn_src_node": "keep",
+    "vpn_dst_node": "keep"
+  },
+  "cases": [
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-normal",
+      "kind": "success",
+      "params": {
+        "url": "/sys/status",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-adoms",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/adom",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-devices",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/adom/root/device",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-packages",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-tasks",
+      "kind": "success",
+      "params": {
+        "url": "/task/task",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-addresses",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-demo-policies",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/$env:MP_DEMO_PKG/firewall/policy",
+        "data": {
+          "range": [
+            0,
+            3
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "err-not-found",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-missing",
+        "data": {}
+      },
+      "read_only_post": true,
+      "note": "FortiManager answers code -3 in a 200 body"
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "err-adom-missing",
+      "kind": "success",
+      "params": {
+        "url": "/dvmdb/adom/mockpack-tmp-no-such-adom",
+        "data": {}
+      },
+      "read_only_post": true,
+      "note": "FortiManager answers code -3 in a 200 body"
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "err-login",
+      "kind": "error",
+      "params": {
+        "url": "/sys/status",
+        "data": {}
+      },
+      "variant": "login",
+      "config": {
+        "username": "mockpack-tmp-nouser"
+      },
+      "read_only_post": true,
+      "note": "login with a non-existent user (no lockout of a real admin)"
+    },
+    {
+      "operation": "json_rpc_freeform",
+      "case": "ok-get",
+      "kind": "success",
+      "params": {
+        "method": "get",
+        "data": [
+          {
+            "url": "/sys/status"
+          }
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_freeform",
+      "case": "ok-exec-proxy-read",
+      "kind": "success",
+      "params": {
+        "method": "exec",
+        "data": [
+          {
+            "url": "/sys/proxy/json",
+            "data": {
+              "action": "get",
+              "target": [
+                "/device/$env:MP_DEVICE"
+              ],
+              "resource": "/api/v2/monitor/system/status"
+            }
+          }
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_execute",
+      "case": "ok-proxy-read",
+      "kind": "success",
+      "params": {
+        "url": "/sys/proxy/json",
+        "data": {
+          "action": "get",
+          "target": [
+            "/device/$env:MP_DEVICE"
+          ],
+          "resource": "/api/v2/monitor/system/status"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-summary",
+      "kind": "success",
+      "params": {
+        "adom": "root",
+        "vdom": "root",
+        "include_policies": false,
+        "include_policy_stats": false,
+        "include_uptime": true
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_fortimanager_device_stats",
+      "case": "err-no-such-adom",
+      "kind": "success",
+      "params": {
+        "adom": "mockpack-tmp-no-such-adom",
+        "vdom": "root",
+        "include_policies": false,
+        "include_policy_stats": false,
+        "include_uptime": false
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-policies",
+      "kind": "success",
+      "params": {
+        "adom": "root",
+        "vdom": "root",
+        "include_policies": true,
+        "include_policy_stats": false,
+        "policy_fields": [
+          "policyid",
+          "name",
+          "action"
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_package_policies",
+      "case": "ok-demo-policies",
+      "kind": "success",
+      "params": {
+        "adom": "root",
+        "policy_package": "$env:MP_DEMO_PKG",
+        "fields": "policyid,name,action"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "kind": "error",
+      "params": {
+        "adom": "root",
+        "policy_package": "mockpack-tmp-missing",
+        "fields": "policyid,name"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_gui",
+      "case": "ok-gui-get",
+      "kind": "success",
+      "params": {
+        "gui_method": "get",
+        "url": "/gui/adoms"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_gui",
+      "case": "err-no-url",
+      "kind": "error",
+      "params": {
+        "gui_method": "get",
+        "url": ""
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_device_vulnerabilities",
+      "case": "err-empty-psirt",
+      "kind": "error",
+      "params": {
+        "adom_oid": 3,
+        "fortios_only": true,
+        "simplify": true,
+        "severity_filter": "Critical"
+      },
+      "read_only_post": true,
+      "note": "the lab PSIRT feed answers HTTP 200 with an empty body; the connector raises a JSON decode error"
+    },
+    {
+      "operation": "get_device_vulnerabilities",
+      "case": "err-bad-adom-oid",
+      "kind": "error",
+      "params": {
+        "adom_oid": 999999
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-package",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root",
+        "data": {
+          "name": "mockpack-tmp-pkg",
+          "type": "pkg"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address",
+        "data": {
+          "name": "mockpack-tmp-addr-1",
+          "subnet": [
+            "192.0.2.10",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "err-duplicate",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address",
+        "data": {
+          "name": "mockpack-tmp-addr-1",
+          "subnet": [
+            "192.0.2.11",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-address-2",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address",
+        "data": {
+          "name": "mockpack-tmp-addr-2",
+          "subnet": [
+            "192.0.2.11",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-policy",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy",
+        "data": {
+          "name": "mockpack-tmp-pol-1",
+          "status": 0,
+          "action": 0,
+          "logtraffic": "disable",
+          "srcintf": [
+            "any"
+          ],
+          "dstintf": [
+            "any"
+          ],
+          "srcaddr": [
+            "mockpack-tmp-addr-1"
+          ],
+          "dstaddr": [
+            "mockpack-tmp-addr-2"
+          ],
+          "service": [
+            "ALL"
+          ],
+          "schedule": "always"
+        }
+      },
+      "capture": {
+        "MP_POL1": "add_response.policyid"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-policy-2",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy",
+        "data": {
+          "name": "mockpack-tmp-pol-2",
+          "status": 0,
+          "action": 0,
+          "logtraffic": "disable",
+          "srcintf": [
+            "any"
+          ],
+          "dstintf": [
+            "any"
+          ],
+          "srcaddr": [
+            "all"
+          ],
+          "dstaddr": [
+            "all"
+          ],
+          "service": [
+            "ALL"
+          ],
+          "schedule": "always"
+        }
+      },
+      "capture": {
+        "MP_POL2": "add_response.policyid"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "ok-add-group",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/addrgrp",
+        "data": {
+          "name": "mockpack-tmp-grp-1",
+          "member": [
+            "mockpack-tmp-addr-1"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_add",
+      "case": "err-invalid-policy",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy",
+        "data": {
+          "name": "mockpack-tmp-pol-bad",
+          "status": 0,
+          "action": 0,
+          "logtraffic": "utm",
+          "srcintf": [
+            "any"
+          ],
+          "dstintf": [
+            "any"
+          ],
+          "srcaddr": [
+            "all"
+          ],
+          "dstaddr": [
+            "all"
+          ],
+          "service": [
+            "ALL"
+          ],
+          "schedule": "always"
+        }
+      },
+      "read_only_post": true,
+      "note": "FortiManager refuses utm logging on a deny policy"
+    },
+    {
+      "operation": "json_rpc_update",
+      "case": "ok-update-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1",
+        "data": {
+          "comment": "mockpack-tmp updated"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_update",
+      "case": "err-missing",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-missing",
+        "data": {
+          "comment": "mockpack-tmp"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_set",
+      "case": "ok-set-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-2",
+        "data": {
+          "comment": "mockpack-tmp set"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_set",
+      "case": "err-missing-adom",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/mockpack-tmp-no-such-adom/obj/firewall/address/mockpack-tmp-set-bad",
+        "data": {
+          "name": "mockpack-tmp-set-bad",
+          "subnet": [
+            "192.0.2.30",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true,
+      "note": "FortiManager answers code -3 in a 200 body; nothing is created"
+    },
+    {
+      "operation": "json_rpc_replace",
+      "case": "ok-replace-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-2",
+        "data": {
+          "name": "mockpack-tmp-addr-2",
+          "subnet": [
+            "192.0.2.12",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_replace",
+      "case": "err-missing",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-missing",
+        "data": {
+          "name": "mockpack-tmp-missing",
+          "subnet": [
+            "192.0.2.13",
+            "255.255.255.255"
+          ]
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_clone",
+      "case": "ok-clone-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1",
+        "data": {
+          "name": "mockpack-tmp-addr-3"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_clone",
+      "case": "err-no-name",
+      "kind": "error",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1",
+        "data": {}
+      },
+      "read_only_post": true,
+      "note": "local check: a clone needs a name, no call is sent"
+    },
+    {
+      "operation": "json_rpc_clone",
+      "case": "ok-clone-package",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root/mockpack-tmp-pkg",
+        "data": {
+          "name": "mockpack-tmp-pkg-2"
+        }
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_move",
+      "case": "ok-move-policy",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy/$env:MP_POL2",
+        "option": "before",
+        "target": "$env:MP_POL1"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_move",
+      "case": "err-bad-option",
+      "kind": "error",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy/$env:MP_POL2",
+        "option": "sideways",
+        "target": "$env:MP_POL1"
+      },
+      "read_only_post": true,
+      "note": "local check: position must be before or after"
+    },
+    {
+      "operation": "json_rpc_execute",
+      "case": "err-package-clone-exec",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root/mockpack-tmp-pkg",
+        "data": {
+          "target": "mockpack-tmp-pkg-3"
+        }
+      },
+      "read_only_post": true,
+      "note": "FortiManager answers 'No such command': package clone is the clone method"
+    },
+    {
+      "operation": "json_rpc_freeform",
+      "case": "ok-batch-add-address",
+      "kind": "success",
+      "params": {
+        "method": "add",
+        "data": [
+          {
+            "url": "/pm/config/adom/root/obj/firewall/address",
+            "data": {
+              "name": "mockpack-tmp-addr-4",
+              "subnet": [
+                "192.0.2.14",
+                "255.255.255.255"
+              ]
+            }
+          }
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_freeform",
+      "case": "err-batch-not-found",
+      "kind": "success",
+      "params": {
+        "method": "get",
+        "data": [
+          {
+            "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-missing"
+          }
+        ]
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "get_package_policies",
+      "case": "ok-tmp-policies",
+      "kind": "success",
+      "params": {
+        "adom": "root",
+        "policy_package": "mockpack-tmp-pkg",
+        "fields": "policyid,name,status"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-tmp-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "ok-tmp-policies",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy",
+        "data": {}
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-group",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/addrgrp/mockpack-tmp-grp-1"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-policy",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy/$env:MP_POL2"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-policy-1",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/pkg/mockpack-tmp-pkg/firewall/policy/$env:MP_POL1"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-clone-package",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root/mockpack-tmp-pkg-2"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-package",
+      "kind": "success",
+      "params": {
+        "url": "/pm/pkg/adom/root/mockpack-tmp-pkg"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-address",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-3"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-address-4",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-4"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-address-2",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-2"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-address-1",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1"
+      },
+      "read_only_post": true
+    },
+    {
+      "operation": "json_rpc_delete",
+      "case": "err-missing",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-missing"
+      },
+      "read_only_post": true,
+      "note": "FortiManager answers code -3 in a 200 body"
+    },
+    {
+      "operation": "json_rpc_get",
+      "case": "err-verify-gone",
+      "kind": "success",
+      "params": {
+        "url": "/pm/config/adom/root/obj/firewall/address/mockpack-tmp-addr-1",
+        "data": {}
+      },
+      "read_only_post": true
+    }
+  ]
 }

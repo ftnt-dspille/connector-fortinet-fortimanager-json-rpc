@@ -1,0 +1,364 @@
+{
+  "name": "get_fortimanager_device_stats ok-summary step 6",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2396,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "response": {
+                "http_method": "GET",
+                "results": {
+                  "model_name": "text-d7fa5709",
+                  "model_number": "text-afc17e1b",
+                  "model": "text-c2ac4506",
+                  "model_subtype": "",
+                  "model_level": "high",
+                  "eos": false,
+                  "csf_root_restriction": "none",
+                  "admin_using_default_password": "REDACTED",
+                  "admin": {
+                    "name": "host-15667e4a",
+                    "login_name": "text-cff2f83f",
+                    "profile": {
+                      "name": "host-8c0286b4",
+                      "q_origin_key": "text-1ed445f7",
+                      "scope": "global",
+                      "comments": "",
+                      "secfabgrp": "text-515e13c6",
+                      "ftviewgrp": "text-515e13c6",
+                      "authgrp": "text-515e13c6",
+                      "sysgrp": "text-515e13c6",
+                      "netgrp": "text-515e13c6",
+                      "loggrp": "text-515e13c6",
+                      "fwgrp": "text-515e13c6",
+                      "vpngrp": "text-515e13c6",
+                      "utmgrp": "text-515e13c6",
+                      "wanoptgrp": "text-515e13c6",
+                      "wifi": "text-515e13c6",
+                      "netgrp-permission": {
+                        "cfg": "none",
+                        "packet-capture": "none",
+                        "route-cfg": "none"
+                      },
+                      "sysgrp-permission": {
+                        "admin": "none",
+                        "upd": "none",
+                        "cfg": "none",
+                        "mnt": "none"
+                      },
+                      "fwgrp-permission": {
+                        "policy": "none",
+                        "address": "none",
+                        "service": "none",
+                        "schedule": "none",
+                        "others": "none"
+                      },
+                      "loggrp-permission": {
+                        "config": "none",
+                        "data-access": "none",
+                        "report-access": "none",
+                        "threat-weight": "none"
+                      },
+                      "utmgrp-permission": {
+                        "antivirus": "none",
+                        "ips": "none",
+                        "webfilter": "none",
+                        "emailfilter": "none",
+                        "dlp": "none",
+                        "file-filter": "none",
+                        "application-control": "none",
+                        "icap": "none",
+                        "voip": "none",
+                        "waf": "none",
+                        "dnsfilter": "none",
+                        "endpoint-control": "none",
+                        "videofilter": "none",
+                        "virtual-patch": "none",
+                        "casb": "none",
+                        "telemetry": "none"
+                      },
+                      "secfabgrp-permission": {
+                        "csfsys": "none",
+                        "csffoo": "none"
+                      },
+                      "admintimeout-override": "disable",
+                      "admintimeout": 10,
+                      "cli-diagnose": "enable",
+                      "cli-get": "enable",
+                      "cli-show": "enable",
+                      "cli-exec": "enable",
+                      "cli-config": "enable",
+                      "system-execute-ssh": "enable",
+                      "system-execute-telnet": "enable"
+                    },
+                    "global_admin": true,
+                    "super_admin": true,
+                    "ignore_release_overview": "",
+                    "ignore_invalid_signature_version": "",
+                    "dashboard_template": "",
+                    "guest_admin": false,
+                    "fmg_admin": true,
+                    "sso_login_type": "none",
+                    "remote_admin": false,
+                    "pki_admin": false,
+                    "vdoms": [
+                      "root"
+                    ],
+                    "vdom_info": {
+                      "root": {
+                        "central_nat_enabled": false,
+                        "transparent_mode": false,
+                        "ngfw_mode": "text-3d3506a5",
+                        "features": {
+                          "gui-icap": false,
+                          "gui-implicit-policy": true,
+                          "gui-dns-database": false,
+                          "gui-load-balance": false,
+                          "gui-multicast-policy": false,
+                          "gui-dos-policy": true,
+                          "gui-object-colors": true,
+                          "gui-route-tag-address-creation": false,
+                          "gui-voip-profile": false,
+                          "gui-ap-profile": true,
+                          "gui-security-profile-group": false,
+                          "gui-local-in-policy": false,
+                          "gui-explicit-proxy": false,
+                          "gui-dynamic-routing": true,
+                          "gui-policy-based-ipsec": false,
+                          "gui-threat-weight": true,
+                          "gui-spamfilter": false,
+                          "gui-file-filter": true,
+                          "gui-application-control": true,
+                          "gui-ips": true,
+                          "gui-dhcp-advanced": true,
+                          "gui-vpn": true,
+                          "gui-sslvpn": false,
+                          "gui-wireless-controller": true,
+                          "gui-advanced-wireless-features": false,
+                          "gui-switch-controller": false,
+                          "gui-fortiap-split-tunneling": false,
+                          "gui-webfilter-advanced": false,
+                          "gui-traffic-shaping": true,
+                          "gui-wan-load-balancing": true,
+                          "gui-antivirus": true,
+                          "gui-webfilter": true,
+                          "gui-videofilter": true,
+                          "gui-dnsfilter": true,
+                          "gui-waf-profile": false,
+                          "gui-dlp-profile": false,
+                          "gui-dlp-advanced": false,
+                          "gui-virtual-patch-profile": false,
+                          "gui-casb": false,
+                          "gui-fortiextender-controller": false,
+                          "gui-advanced-policy": false,
+                          "gui-allow-unnamed-policy": false,
+                          "gui-email-collection": false,
+                          "gui-multiple-interface-policy": false,
+                          "gui-policy-disclaimer": false,
+                          "gui-ztna": true,
+                          "gui-ot": false,
+                          "gui-dynamic-device-os-id": false
+                        },
+                        "virtual_wire_pair_count": 0,
+                        "is_admin_type_vdom": false,
+                        "is_lan_extension_vdom": false,
+                        "is_management_vdom": true,
+                        "log_device_state": {
+                          "memory": {
+                            "is_available": true,
+                            "is_enabled": true,
+                            "is_default": true,
+                            "is_ha_supported": true
+                          },
+                          "disk": {
+                            "is_available": false,
+                            "is_enabled": false,
+                            "is_loggable": false,
+                            "num_ssds_available": 0,
+                            "disabled_by_default": true,
+                            "is_ha_supported": true,
+                            "is_fortiview_enabled": false
+                          },
+                          "fortianalyzer": {
+                            "is_available": true,
+                            "is_enabled": true,
+                            "overrides_global_faz": false,
+                            "ip": "198.51.100.3"
+                          },
+                          "fortianalyzer_cloud": {
+                            "is_available": false,
+                            "is_enabled": false,
+                            "overrides_global_faz_cloud": false
+                          },
+                          "forticloud": {
+                            "is_available": false,
+                            "is_enabled": false,
+                            "is_faz_cloud": false
+                          },
+                          "is_fortiview_supported": true,
+                          "log_device_default": "text-002f45f7"
+                        },
+                        "log_device_default": "text-002f45f7",
+                        "resolve_hostnames": true
+                      }
+                    }
+                  },
+                  "initial_vdom": "root",
+                  "hostname": "host-1bd857b3",
+                  "fext_enabled": false,
+                  "snapshot_utc_time": 86065000,
+                  "utc_last_reboot": 12863000,
+                  "time_zone_offset": 480,
+                  "time_zone_text": "text-1fa88a00",
+                  "time_zone_db_name": "text-0e9f7c8a",
+                  "is_dst_observed": false,
+                  "is_dst_timezone": true,
+                  "date_format": "text-004cf56a",
+                  "date_format_device": "system",
+                  "fortimanager": "text-b6d3a73e",
+                  "sov_sase_enabled": false,
+                  "has_sov_sase_license": false,
+                  "fortimanager_configured": true,
+                  "centrally_managed": true,
+                  "fortimanager_backup_mode": false,
+                  "fips_cc_enabled": false,
+                  "fips_ciphers_enabled": false,
+                  "vdom_mode": "",
+                  "management_vdom": "root",
+                  "conserve_mode": false,
+                  "bios_security_level": 2,
+                  "image_sign_status": "text-62e325fe",
+                  "forticare_registration_level": 1,
+                  "has_hyperscale_license": false,
+                  "need_fs_check": false,
+                  "carrier_mode": false,
+                  "csf_enabled": false,
+                  "csf_group_name": "",
+                  "csf_upstream_ip": "",
+                  "csf_sync_mode": "default",
+                  "csf_object_sync_mode": "local",
+                  "ha_mode": 0,
+                  "is_ha_master": 1,
+                  "autoscale_enabled": false,
+                  "is_autoscale_primary": false,
+                  "ngfw_mode": "text-3d3506a5",
+                  "forced_low_crypto": false,
+                  "has_log_disk": false,
+                  "has_local_config_revisions": true,
+                  "lenc_mode": false,
+                  "usg_mode": false,
+                  "govramp_mode": false,
+                  "admin_https_redirection": true,
+                  "config_save_mode": "text-abd85125",
+                  "mgmt_port_use_admin_sport": true,
+                  "usb_mode": false,
+                  "features": {
+                    "gui-ipv6": false,
+                    "gui-replacement-message-groups": false,
+                    "gui-local-out": false,
+                    "gui-certificates": true,
+                    "gui-custom-language": false,
+                    "gui-wireless-opensecurity": false,
+                    "gui-app-detection-sdwan": false,
+                    "gui-display-hostname": false,
+                    "gui-fortigate-cloud-sandbox": false,
+                    "gui-firmware-upgrade-warning": true,
+                    "gui-forticare-registration-setup-warning": true,
+                    "gui-auto-upgrade-setup-warning": true,
+                    "gui-workflow-management": false,
+                    "gui-cdn-usage": true,
+                    "switch-controller": false,
+                    "wireless-controller": true,
+                    "fortiextender": false,
+                    "fortitoken-cloud-service": true
+                  },
+                  "is_support_tpm": true,
+                  "vm_license_status": "text-3f2add78",
+                  "is_vm": true,
+                  "debug_supported_daemons": [
+                    "text-98a8d9ac",
+                    "text-b2c737e1",
+                    "text-286e834f",
+                    "text-91f4c458",
+                    "text-700e98d6",
+                    "text-d25c6325",
+                    "text-1baa9596",
+                    "text-69783cc1",
+                    "text-9f4a70d0",
+                    "text-fbef7356",
+                    "text-9a08d7f4",
+                    "text-940d7556",
+                    "text-7e77bbac",
+                    "text-5a179c8b",
+                    "text-53813a8e",
+                    "text-d2bdbe33",
+                    "text-a3010d7c",
+                    "text-37a63b24",
+                    "text-2d28499d",
+                    "text-9746f2eb",
+                    "text-1b4056cb",
+                    "text-babfe4f5"
+                  ],
+                  "theme": "text-ad095a90",
+                  "language_code": "text-e4bd48c9",
+                  "timeout_minutes": 5
+                },
+                "vdom": "root",
+                "path": "text-1a34864f",
+                "name": "host-0980ab5f",
+                "status": "success",
+                "serial": "id-66210f8242c8",
+                "version": "v7.6.6",
+                "build": 3652
+              },
+              "status": {
+                "code": 0,
+                "message": "OK"
+              },
+              "target": "host-5cb727e3"
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/sys/proxy/json"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_fortimanager_device_stats",
+      "case": "ok-summary",
+      "step": 6,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"/sys/proxy/json\",\"data\":{\"action\":\"get\",\"target\":[\"/device/host-5cb727e3\"],\"resource\":\"/api/v2/monitor/web-ui/state\"}}],\"session\":\"id-942e28b60f23\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_fortimanager_device_stats--ok-summary",
+  "requiredScenarioState": "step-6",
+  "newScenarioState": "step-7"
+}

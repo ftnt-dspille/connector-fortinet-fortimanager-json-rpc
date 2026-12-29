@@ -1,0 +1,75 @@
+{
+  "name": "json_rpc_freeform ok-get step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2380,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "Admin Domain Configuration": "Disabled",
+            "BIOS version": "04000002",
+            "Branch Point": "3654",
+            "Build": "3654",
+            "Current Time": "Thu Jan 1 15:54:20 PST 1970",
+            "Daylight Time Saving": "Yes",
+            "FIPS Mode": "Disabled",
+            "HA Mode": "Stand Alone",
+            "Hostname": "host-6139aa26",
+            "License Status": "Valid",
+            "Major": 7,
+            "Max Number of Admin Domains": 8,
+            "Max Number of Device Groups": 10,
+            "Minor": 6,
+            "Offline Mode": "Disabled",
+            "Patch": 6,
+            "Platform Full Name": "FortiManager-VM64-KVM",
+            "Platform Type": "host-6139aa26",
+            "Release Version Information": " (GA.M)",
+            "Serial Number": "id-c4de3f20b585",
+            "TZ": "US/Pacific",
+            "Time Zone": "(GMT-8:00) Pacific Time (US & Canada).",
+            "Version": "v7.6.6-build3654 260127 (GA.M)",
+            "x86-64 Applications": "Yes"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/sys/status"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_freeform",
+      "case": "ok-get",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/sys/status\"}],\"session\":\"id-21f1e2fc78f1\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_freeform--ok-get",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

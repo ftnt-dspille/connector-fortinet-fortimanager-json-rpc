@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_update ok-update-address step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2484,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "name": "host-49e91774"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-49e91774"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_update",
+      "case": "ok-update-address",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"update\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-49e91774\",\"data\":{\"comment\":\"text-4ae47ed7\"}}],\"session\":\"id-47773714ff0c\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_update--ok-update-address",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

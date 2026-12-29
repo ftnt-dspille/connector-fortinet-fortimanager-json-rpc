@@ -11,12 +11,16 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2358,
+      "id": 4,
       "result": [
         {
           "data": {
             "adom-status": 0,
+            "mc-policy-disabled-adoms": null,
             "obj flags": 2,
-            "ssl-cipher-suites": null
+            "ssl-cipher-suites": null,
+            "workspace-mode": 0
           },
           "status": {
             "code": 0,
@@ -24,8 +28,7 @@
           },
           "url": "/cli/global/system/global"
         }
-      ],
-      "id": 4
+      ]
     }
   },
   "metadata": {
@@ -42,7 +45,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-232d6af44783\",\"id\":4}"
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-443099a5856e\",\"id\":4}"
       },
       "read_only": true
     }

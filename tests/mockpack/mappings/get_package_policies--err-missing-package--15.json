@@ -1,0 +1,49 @@
+{
+  "name": "get_package_policies err-missing-package step 15",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2445,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/logout"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "step": 15,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/logout\"}],\"session\":\"id-56bf522716de\",\"id\":1}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--err-missing-package",
+  "requiredScenarioState": "step-15",
+  "newScenarioState": "step-16"
+}

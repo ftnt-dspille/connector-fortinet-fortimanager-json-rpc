@@ -1,0 +1,79 @@
+{
+  "name": "json_rpc_delete ok-delete-group step 0",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2564,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/login/user"
+        }
+      ],
+      "session": "id-0f3e924416ad"
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_delete",
+      "case": "ok-delete-group",
+      "step": 0,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
+      },
+      "read_only": true,
+      "case_meta": {
+        "config": {
+          "address": "IDaf4cb60e7ef3cc",
+          "auth_method": "Username/Password",
+          "username": "admin",
+          "password": "REDACTED",
+          "port": "13001",
+          "verify_ssl": false,
+          "debug_connection": false,
+          "verbose_json": false
+        },
+        "params": {
+          "url": "/pm/config/adom/root/obj/firewall/addrgrp/host-53dfc966"
+        },
+        "variant": "normal",
+        "data_class": "tenant",
+        "note": "",
+        "result": {
+          "delete_response": {
+            "status": {
+              "code": 0,
+              "message": "OK"
+            },
+            "url": "/pm/config/adom/root/obj/firewall/addrgrp/host-53dfc966"
+          },
+          "status": 0
+        },
+        "error": null
+      }
+    }
+  },
+  "scenarioName": "json_rpc_delete--ok-delete-group",
+  "requiredScenarioState": "Started",
+  "newScenarioState": "step-1"
+}

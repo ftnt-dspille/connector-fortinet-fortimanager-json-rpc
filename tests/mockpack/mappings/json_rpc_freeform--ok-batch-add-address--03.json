@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_freeform ok-batch-add-address step 3",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2531,
+      "id": 1,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "sys/logout"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_freeform",
+      "case": "ok-batch-add-address",
+      "step": 3,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/logout\"}],\"session\":\"id-8c7759a6643b\",\"id\":1}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_freeform--ok-batch-add-address",
+  "requiredScenarioState": "step-3",
+  "newScenarioState": "step-4"
+}

@@ -1,0 +1,56 @@
+{
+  "name": "get_package_policies ok-demo-policies step 17",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2427,
+      "id": 4,
+      "result": [
+        {
+          "data": {
+            "adom-status": 0,
+            "mc-policy-disabled-adoms": null,
+            "obj flags": 2,
+            "ssl-cipher-suites": null,
+            "workspace-mode": 0
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/cli/global/system/global"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "ok-demo-policies",
+      "step": 17,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-9b5f3bf244dd\",\"id\":4}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--ok-demo-policies",
+  "requiredScenarioState": "step-17",
+  "newScenarioState": "step-18"
+}

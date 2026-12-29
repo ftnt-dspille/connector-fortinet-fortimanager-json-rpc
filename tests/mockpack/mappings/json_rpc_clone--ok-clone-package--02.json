@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_clone ok-clone-package step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2515,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/pkg/adom/root/host-1e86a08b"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_clone",
+      "case": "ok-clone-package",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"clone\",\"params\":[{\"url\":\"/pm/pkg/adom/root/host-1e86a08b\",\"data\":{\"name\":\"host-f865e501\"}}],\"session\":\"id-95fa789a2525\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_clone--ok-clone-package",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

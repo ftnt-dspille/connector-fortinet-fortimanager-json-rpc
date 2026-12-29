@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_move ok-move-policy step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2519,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "policyid": 18
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy/18"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_move",
+      "case": "ok-move-policy",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"move\",\"params\":[{\"url\":\"/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy/18\",\"option\":\"before\",\"target\":\"17\"}],\"session\":\"id-a39bb6ef0376\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_move--ok-move-policy",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

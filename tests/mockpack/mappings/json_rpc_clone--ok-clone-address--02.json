@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_clone ok-clone-address step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2508,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "name": "host-0b472027"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/address/host-49e91774"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_clone",
+      "case": "ok-clone-address",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"clone\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/address/host-49e91774\",\"data\":{\"name\":\"host-0b472027\"}}],\"session\":\"id-f18e1a902b3b\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_clone--ok-clone-address",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

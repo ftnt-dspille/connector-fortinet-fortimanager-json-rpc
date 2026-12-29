@@ -30,7 +30,27 @@ Following enhancements have been made to the Fortinet FortiManager JSON RPC Conn
 - The FortiSOAR&trade; server should have outbound connectivity to port 443 on the Fortinet FortiManager JSON RPC server.
 
 ## Minimum Permissions Required
-- Not applicable
+
+The connector logs in with a FortiManager administrator (Username/Password, or an API key). The permissions below are
+set on that administrator's profile. They are **inferred** from the object each operation changes; a read-only
+administrator was not yet tried against the operations in a lab, so treat them as the starting point to check.
+
+| Operation | Minimum permission (inferred) | Read or write |
+|---|---|---|
+| JSON RPC Get | Read on the ADOM's Policy & Objects and Device Manager | Read |
+| JSON RPC Freeform (get only) | Read on the same categories | Read |
+| JSON RPC Freeform (add, update, set, replace, clone, delete, move) | Read-Write on Policy & Objects in the ADOM | Write |
+| JSON RPC Add, Update, Set, Replace, Clone, Move, Delete | Read-Write on Policy & Objects in the ADOM | Write |
+| JSON RPC Exec (proxy read of a device) | Read on Device Manager | Read |
+| JSON RPC Exec (anything else) | Depends on the URL; a package clone through Exec is refused by FortiManager | Varies |
+| Get Package Policies | Read on Policy & Objects | Read |
+| Get FortiManager Device Stats | Read on Device Manager | Read |
+| JSON RPC GUI (get) | Read; GUI login needs the Username/Password method | Read |
+| Get Device Vulnerabilities | Read on Device Manager; the PSIRT feed must be reachable from FortiManager (FortiGuard) | Read |
+
+Workspace mode: when it is enabled, a write also needs the ADOM locked by the same administrator, which the connector
+does for you. Installing policy packages or running scripts on devices is not needed for any operation here, and none
+of the sample playbooks does either.
 
 ## Configuring the connector
 For the procedure to configure a connector, click [here](https://docs.fortinet.com/document/fortisoar/0.0.0/configuring-a-connector/1/configuring-a-connector)
@@ -157,13 +177,12 @@ The output contains a non-dictionary value.
 
  The output contains a non-dictionary value.
 ## Included playbooks
-The `Sample - fortinet-fortimanager-json-rpc - 1.1.0` playbook collection comes bundled with the Fortinet FortiManager JSON RPC connector. These playbooks contain steps using which you can perform all supported actions. You can see bundled playbooks in the **Automation** > **Playbooks** section in FortiSOAR&trade; after importing the Fortinet FortiManager JSON RPC connector.
+The `Sample - Fortinet FortiManager JSON RPC - 1.2.11` playbook collection comes bundled with the Fortinet FortiManager JSON RPC connector. These playbooks contain steps using which you can perform all supported actions. You can see bundled playbooks in the **Automation** > **Playbooks** section in FortiSOAR&trade; after importing the Fortinet FortiManager JSON RPC connector.
 
-- JSON RPC Add
-- JSON RPC Delete
-- JSON RPC Exec
-- JSON RPC Freeform
-- JSON RPC Get
-- JSON RPC Set
+- Device: List Managed Devices, Device: Authorize Device, Device: Install Config, and the other use-case playbooks (device, policy package, address, variable, firmware, task and ADOM)
+- Sample - FortiManager - Address Object Lifecycle: create, read back, update, set, clone, replace, then delete its own objects
+- Sample - FortiManager - Policy Package Lifecycle: package with policies, move, package clone, then delete its own objects
+- Sample - FortiManager - Device Health Check: a read-only ADOM and device health check
+- JSON RPC Add, Delete, Exec, Freeform, Get, Move, Replace, Set, Update, Clone (one raw API playbook per operation)
 
 **Note**: If you are planning to use any of the sample playbooks in your environment, ensure that you clone those playbooks and move them to a different collection since the sample playbook collection gets deleted during connector upgrade and delete.

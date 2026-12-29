@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_add err-invalid-policy step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2480,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": -9998,
+            "message": "firewall/policy/19/ : logtraffic cannot be set to utm when policy action is deny"
+          },
+          "url": "/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "err-invalid-policy",
+      "step": 2,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/config/adom/root/pkg/host-1e86a08b/firewall/policy\",\"data\":{\"name\":\"host-29358080\",\"status\":0,\"action\":0,\"logtraffic\":\"utm\",\"srcintf\":[\"any\"],\"dstintf\":[\"any\"],\"srcaddr\":[\"all\"],\"dstaddr\":[\"all\"],\"service\":[\"ALL\"],\"schedule\":\"always\"}}],\"session\":\"id-259bbd407cb1\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--err-invalid-policy",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

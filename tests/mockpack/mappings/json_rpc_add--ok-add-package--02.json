@@ -1,0 +1,49 @@
+{
+  "name": "json_rpc_add ok-add-package step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2452,
+      "id": 7,
+      "result": [
+        {
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/pkg/adom/root"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "ok-add-package",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/pkg/adom/root\",\"data\":{\"name\":\"host-1e86a08b\",\"type\":\"pkg\"}}],\"session\":\"id-f850e34c109e\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--ok-add-package",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

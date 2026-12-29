@@ -1,0 +1,56 @@
+{
+  "name": "json_rpc_get err-not-found step 1",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2370,
+      "id": 4,
+      "result": [
+        {
+          "data": {
+            "adom-status": 0,
+            "mc-policy-disabled-adoms": null,
+            "obj flags": 2,
+            "ssl-cipher-suites": null,
+            "workspace-mode": 0
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/cli/global/system/global"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_get",
+      "case": "err-not-found",
+      "step": 1,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/cli/global/system/global\",\"fields\":[\"workspace-mode\",\"adom-status\"]}],\"session\":\"id-9f74979cdf5d\",\"id\":4}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_get--err-not-found",
+  "requiredScenarioState": "step-1",
+  "newScenarioState": "step-2"
+}

@@ -11,6 +11,8 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2341,
+      "id": 1,
       "result": [
         {
           "status": {
@@ -20,8 +22,7 @@
           "url": "sys/login/user"
         }
       ],
-      "session": "id-0921fc443ff7",
-      "id": 1
+      "session": "id-73377eb7e9df"
     }
   },
   "metadata": {
@@ -38,7 +39,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"admin\"}}],\"session\":null,\"id\":1}"
+        "request_body": "{\"method\":\"exec\",\"params\":[{\"url\":\"sys/login/user\",\"data\":{\"passwd\":\"REDACTED\",\"user\":\"fmg-user\"}}],\"session\":null,\"id\":1}"
       },
       "read_only": true,
       "case_meta": {
@@ -47,7 +48,7 @@
           "auth_method": "Username/Password",
           "username": "admin",
           "password": "REDACTED",
-          "port": "13002",
+          "port": "13001",
           "verify_ssl": false,
           "debug_connection": false,
           "verbose_json": false
@@ -63,25 +64,27 @@
           "get_response": {
             "Admin Domain Configuration": "Disabled",
             "BIOS version": "04000002",
-            "Branch Point": "3579",
-            "Build": "3579",
-            "Current Time": "Thu Jan 1 04:37:54 PST 1970",
+            "Branch Point": "3654",
+            "Build": "3654",
+            "Current Time": "Thu Jan 1 15:54:06 PST 1970",
             "Daylight Time Saving": "Yes",
-            "Disk Usage": "Free 2.43GB, Total 9.74GB",
             "FIPS Mode": "Disabled",
-            "Hostname": "host-47b06c49",
+            "HA Mode": "Stand Alone",
+            "Hostname": "host-6139aa26",
             "License Status": "Valid",
             "Major": 7,
-            "Max Number of Admin Domains": 7,
+            "Max Number of Admin Domains": 8,
+            "Max Number of Device Groups": 10,
             "Minor": 6,
-            "Patch": 4,
-            "Platform Full Name": "host-ed981b7d-VM64-KVM",
-            "Platform Type": "host-47b06c49",
-            "Release Version Information": " (GA.F)",
-            "Serial Number": "id-2cbddafa6af1",
+            "Offline Mode": "Disabled",
+            "Patch": 6,
+            "Platform Full Name": "FortiManager-VM64-KVM",
+            "Platform Type": "host-6139aa26",
+            "Release Version Information": " (GA.M)",
+            "Serial Number": "id-c4de3f20b585",
             "TZ": "US/Pacific",
             "Time Zone": "(GMT-8:00) Pacific Time (US & Canada).",
-            "Version": "v7.6.4-build3579 250825 (GA.F)",
+            "Version": "v7.6.6-build3654 260127 (GA.M)",
             "x86-64 Applications": "Yes"
           },
           "status": 0

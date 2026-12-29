@@ -1,0 +1,122 @@
+{
+  "name": "get_package_policies err-missing-package step 10",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2440,
+      "id": 7,
+      "result": [
+        {
+          "data": [
+            {
+              "dynamic_mapping": null,
+              "oid": 8659,
+              "tagging": null,
+              "name": "host-d414c5fb",
+              "member": [
+                "host-234e0373",
+                "host-82d6a3a9"
+              ],
+              "color": 0,
+              "uuid": "d9b4169d-5746-5ac6-a896-097688521bb0",
+              "allow-routing": 0,
+              "exclude": 0,
+              "exclude-member": [],
+              "type": 3,
+              "category": 0,
+              "fabric-object": 0
+            },
+            {
+              "dynamic_mapping": null,
+              "oid": 6563,
+              "tagging": null,
+              "name": "host-3cbd3a01",
+              "member": [
+                "host-3a835982",
+                "host-f4d72d67",
+                "host-800d3cb9"
+              ],
+              "color": 0,
+              "uuid": "287fb5f9-f0f1-5c89-b6e4-7058b75f359e",
+              "allow-routing": 0,
+              "exclude": 0,
+              "exclude-member": [],
+              "type": 3,
+              "category": 0,
+              "fabric-object": 0
+            },
+            {
+              "dynamic_mapping": null,
+              "oid": 8801,
+              "tagging": null,
+              "name": "host-09430f28",
+              "member": [
+                "host-208986ba",
+                "host-959113c1",
+                "host-ea2745a3"
+              ],
+              "color": 0,
+              "uuid": "237b94d0-18b5-545a-889a-42e55b9e691d",
+              "allow-routing": 0,
+              "exclude": 0,
+              "exclude-member": [],
+              "type": 3,
+              "category": 0,
+              "fabric-object": 0
+            },
+            {
+              "dynamic_mapping": null,
+              "oid": 1662,
+              "tagging": null,
+              "name": "host-0ccee153",
+              "member": [],
+              "color": 0,
+              "uuid": "6ebd2bef-2983-53e7-b793-413726ec525c",
+              "allow-routing": 0,
+              "exclude": 0,
+              "exclude-member": [],
+              "type": 3,
+              "category": 3,
+              "fabric-object": 0
+            }
+          ],
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/addrgrp"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "get_package_policies",
+      "case": "err-missing-package",
+      "step": 10,
+      "kind": "error",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/addrgrp\"}],\"session\":\"id-ccba8e44c0a4\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "get_package_policies--err-missing-package",
+  "requiredScenarioState": "step-10",
+  "newScenarioState": "step-11"
+}

@@ -1,0 +1,52 @@
+{
+  "name": "json_rpc_add ok-add-group step 2",
+  "priority": 5,
+  "request": {
+    "method": "POST",
+    "urlPath": "/jsonrpc"
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "jsonBody": {
+      "cid": 2476,
+      "id": 7,
+      "result": [
+        {
+          "data": {
+            "name": "host-53dfc966"
+          },
+          "status": {
+            "code": 0,
+            "message": "OK"
+          },
+          "url": "/pm/config/adom/root/obj/firewall/addrgrp"
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "mockpack": {
+      "operation": "json_rpc_add",
+      "case": "ok-add-group",
+      "step": 2,
+      "kind": "success",
+      "provenance": "recorded",
+      "auth": true,
+      "exchange": {
+        "query": {},
+        "request_headers": {
+          "accept": "*/*",
+          "content-type": "application/json"
+        },
+        "request_body": "{\"method\":\"add\",\"params\":[{\"url\":\"/pm/config/adom/root/obj/firewall/addrgrp\",\"data\":{\"name\":\"host-53dfc966\",\"member\":[\"host-49e91774\"]}}],\"session\":\"id-ee97a77bfdf4\",\"id\":7}"
+      },
+      "read_only": true
+    }
+  },
+  "scenarioName": "json_rpc_add--ok-add-group",
+  "requiredScenarioState": "step-2",
+  "newScenarioState": "step-3"
+}

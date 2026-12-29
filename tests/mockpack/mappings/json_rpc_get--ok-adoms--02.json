@@ -11,6 +11,8 @@
       "content-type": "application/json"
     },
     "jsonBody": {
+      "cid": 2347,
+      "id": 7,
       "result": [
         {
           "data": [
@@ -31,7 +33,7 @@
               "mr": 6,
               "name": "host-ed981b7d",
               "obj_customize": "",
-              "oid": 332,
+              "oid": 737,
               "os_ver": 7,
               "primary_dns_ip4": "198.51.100.99",
               "primary_dns_ip6_1": 0,
@@ -47,7 +49,7 @@
               "state": 1,
               "tab_status": "",
               "tz": -1,
-              "uuid": "a466fde9-cb9b-58da-97ac-64302333b1f5",
+              "uuid": "b86719c5-2319-5af9-a341-244c0f5b9bbc",
               "workspace_mode": 0
             },
             {
@@ -67,7 +69,7 @@
               "mr": 6,
               "name": "host-46e937a8",
               "obj_customize": "",
-              "oid": 576,
+              "oid": 128,
               "os_ver": 6,
               "primary_dns_ip4": "198.51.100.99",
               "primary_dns_ip6_1": 0,
@@ -83,7 +85,7 @@
               "state": 1,
               "tab_status": "",
               "tz": -1,
-              "uuid": "92e4aa38-973a-57e5-95bd-982889040cda",
+              "uuid": "id-0cb6c96f442e",
               "workspace_mode": 0
             },
             {
@@ -103,7 +105,7 @@
               "mr": 2,
               "name": "host-0c858517",
               "obj_customize": "",
-              "oid": 340,
+              "oid": 126,
               "os_ver": 4,
               "primary_dns_ip4": "198.51.100.99",
               "primary_dns_ip6_1": 0,
@@ -119,7 +121,7 @@
               "state": 1,
               "tab_status": "",
               "tz": -1,
-              "uuid": "d4008206-9129-5e80-8692-07fd2efbd78a",
+              "uuid": "id-fa426fd536ce",
               "workspace_mode": 0
             }
           ],
@@ -129,8 +131,7 @@
           },
           "url": "/dvmdb/adom"
         }
-      ],
-      "id": 7
+      ]
     }
   },
   "metadata": {
@@ -147,7 +148,7 @@
           "accept": "*/*",
           "content-type": "application/json"
         },
-        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/dvmdb/adom\",\"range\":[0,3]}],\"session\":\"id-17bf4dc65765\",\"id\":7}"
+        "request_body": "{\"method\":\"get\",\"params\":[{\"url\":\"/dvmdb/adom\",\"range\":[0,3]}],\"session\":\"id-7755d5d7bf45\",\"id\":7}"
       },
       "read_only": true
     }
