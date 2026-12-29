@@ -21,10 +21,10 @@ jobs:
         with:
           python-version: '3.9'
 
-      - name: install pytest
-        run: pip3 install pytest
+      - name: install test dependencies
+        run: pip3 install pytest "pyFMG>=0.8.6.3" requests urllib3
 
-
-      - name: trigger-pytest
-        continue-on-error: true
-        run: pytest
+      # Unit tests and the offline capture and playbook tests. The live, concurrent and script
+      # probes under tests/ need a real FortiManager and are not run here.
+      - name: run offline and unit tests
+        run: pytest tests/unit tests/offline
