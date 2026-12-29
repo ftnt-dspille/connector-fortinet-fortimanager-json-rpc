@@ -20,6 +20,10 @@ from urllib.parse import urlsplit
 
 import pytest
 
+# The connector needs pyFMG and requests (its requirements.txt). Without them the replay cannot run.
+pytest.importorskip("pyFMG", reason="install tests/requirements.txt to run the capture replay")
+pytest.importorskip("requests", reason="install tests/requirements.txt to run the capture replay")
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.abspath(os.path.join(HERE, os.pardir, os.pardir))
 PKG = "fortinet-fortimanager-json-rpc"
