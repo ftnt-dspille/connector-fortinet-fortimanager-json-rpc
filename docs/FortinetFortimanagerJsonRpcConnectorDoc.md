@@ -177,7 +177,7 @@ The output contains a non-dictionary value.
 
  The output contains a non-dictionary value.
 ## Included playbooks
-The `Sample - Fortinet FortiManager JSON RPC - 1.2.11` playbook collection comes bundled with the Fortinet FortiManager JSON RPC connector. These playbooks contain steps using which you can perform all supported actions. You can see bundled playbooks in the **Automation** > **Playbooks** section in FortiSOAR&trade; after importing the Fortinet FortiManager JSON RPC connector.
+The `Sample - Fortinet FortiManager JSON RPC - 1.2.12` playbook collection comes bundled with the Fortinet FortiManager JSON RPC connector. These playbooks contain steps using which you can perform all supported actions. You can see bundled playbooks in the **Automation** > **Playbooks** section in FortiSOAR&trade; after importing the Fortinet FortiManager JSON RPC connector.
 
 - Device: List Managed Devices, Device: Authorize Device, Device: Install Config, and the other use-case playbooks (device, policy package, address, variable, firmware, task and ADOM)
 - Sample - FortiManager - Address Object Lifecycle: create, read back, update, set, clone, replace, then delete its own objects

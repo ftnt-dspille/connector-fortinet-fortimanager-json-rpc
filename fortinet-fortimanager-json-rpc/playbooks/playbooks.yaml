@@ -10,7 +10,7 @@
 #   Raw API playbooks ("JSON RPC ...") are one-per-operation escape hatches that send
 #   the URL and data you type straight to the connector.
 
-collection: Sample - Fortinet FortiManager JSON RPC - 1.2.11
+collection: Sample - Fortinet FortiManager JSON RPC - 1.2.12
 description: >-
   Ready-to-run playbooks for the Fortinet FortiManager JSON RPC connector. The
   use-case playbooks cover the common FortiManager jobs (device onboarding, config

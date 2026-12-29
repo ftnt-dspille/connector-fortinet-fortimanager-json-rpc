@@ -40,7 +40,7 @@ The Fortinet FortiManager JSON RPC Connector is an advanced connector with freef
 
 ## Sample jobs
 
-The `Sample - Fortinet FortiManager JSON RPC - 1.2.11` collection (in `fortinet-fortimanager-json-rpc/playbooks/`)
+The `Sample - Fortinet FortiManager JSON RPC - 1.2.12` collection (in `fortinet-fortimanager-json-rpc/playbooks/`)
 has three job playbooks that chain the operations into one FortiManager job each. They create only their own
 `sample-fmg-*` objects (or the names you give), read each change back, show the refusal paths, and clean up.
 Nothing is installed to a device.

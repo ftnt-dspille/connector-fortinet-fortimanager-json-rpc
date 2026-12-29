@@ -1,3 +1,12 @@
+#### What's Fixed in 1.2.12
+
+- **Get Device Vulnerabilities**: when FortiManager has no vulnerability data and answers with an empty body, the action now says so, instead of failing with "Expecting value: line 1 column 1".
+- **Get FortiManager Device Stats**: an unknown ADOM is now an error with FortiManager's reason. Before, it returned success with zero devices.
+
+#### What's New in 1.2.12
+
+- Three sample playbooks that use all 14 actions end to end and clean up after themselves: address object lifecycle, policy package lifecycle, and device health check.
+
 #### What's Fixed in 1.2.11
 
 - **Add, Set, Update and Delete** accept a list written as JSON text, the same way as a real list. Before, the text form failed with "argument after ** must be a mapping, not list".
