@@ -51,3 +51,15 @@ recorder.
   behaviour in `tests/offline/test_offline_capture_replay.py`.
 - Package clone is the `clone` method on the package. Through `json_rpc_execute` FortiManager
   answers "No such command".
+
+## Status
+
+- **Replayed offline (every run, no appliance needed):** all 58 cases, through the connector's operations
+  (`tests/offline`), and the recorder's `check` and `replay`.
+- **Live, once:** the three sample jobs ran on a FortiSOAR 8 lab box against this FortiManager, with a
+  temporary configuration and a temporary copy of the jobs. Every step ran as designed, and the refusal
+  branches were taken where expected. The temporary configuration, the copy and the objects the jobs made
+  were removed afterwards, and a read-back found nothing left on the FortiManager.
+- **Not verified live:** the job summaries (the box keeps no step outputs with its default log setting, so
+  the summary text was checked against the captured outputs instead); the success path of the vulnerability
+  feed (no PSIRT data here); the per-operation permissions (inferred, see the connector doc).
