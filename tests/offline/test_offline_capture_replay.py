@@ -143,11 +143,9 @@ def replay(monkeypatch):
     return install
 
 
-# Refusals the connector does not report as errors. The FortiManager answer is a refusal (for an
-# ADOM that does not exist the device list says "Invalid url"), but the device helper logs a
-# warning and returns no devices, so the operation answers 200 with an empty list. A fix would
-# raise instead; until then this test pins the current behaviour.
-KNOWN_SILENT = {("get_fortimanager_device_stats", "err-no-such-adom")}
+# Refusals that the connector reports as errors (fixed on the fix branch): FortiManager answers the
+# device list of an ADOM that does not exist with "Invalid url", which used to read as "no devices".
+REFUSED_BY_CONNECTOR = {("get_fortimanager_device_stats", "err-no-such-adom"): "could not list devices"}
 
 CASES = _cases()
 
@@ -160,17 +158,19 @@ def test_capture_replays_through_the_operation(case, replay):
     fake = replay(steps)
     call = operations[case["operation"]]
     params = _resolve(json.loads(json.dumps(case["params"])))
-    if case["kind"] == "error":
+    key = (case["operation"], case["case"])
+    if case["kind"] == "error" or key in REFUSED_BY_CONNECTOR:
         with pytest.raises(Exception) as raised:
             call(_config(case), params)
         assert type(raised.value).__name__ == "ConnectorError", raised.value
+        if key in REFUSED_BY_CONNECTOR:
+            assert REFUSED_BY_CONNECTOR[key] in str(raised.value), raised.value
+        if key == ("get_device_vulnerabilities", "err-empty-psirt"):
+            assert "empty response" in str(raised.value), raised.value
     else:
         result = call(_config(case), params)
         assert isinstance(result, (dict, list))
-        if (case["operation"], case["case"]) in KNOWN_SILENT:
-            # Known behaviour, see KNOWN_SILENT: the answer is 200 with no devices, not an error.
-            assert result.get("devices") == [], result
-        elif isinstance(result, dict) and result.get("status") is not None:
+        if isinstance(result, dict) and result.get("status") is not None:
             # ok-* captures succeed (FortiManager code 0, or 200 for a batch); err-* captures are refusals.
             succeeded = result["status"] in (0, 200)
             assert succeeded == case["case"].startswith("ok-"), (case["case"], result["status"])

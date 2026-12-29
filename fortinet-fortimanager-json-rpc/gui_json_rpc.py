@@ -85,6 +85,14 @@ class FortiManagerGUI:
             )
 
             if response.ok:
+                if not response.text.strip():
+                    # FortiManager answers 200 with no body when it has no data for the request, for
+                    # example the PSIRT vulnerability feed before it has been downloaded. Say so, instead
+                    # of passing the JSON decode error on.
+                    raise ConnectorError(
+                        f"FortiManager returned an empty response for {url}. For vulnerabilities, its PSIRT "
+                        "data may not be downloaded yet or FortiGuard may not be reachable from FortiManager."
+                    )
                 return response.json()
             else:
                 error_msg = f"Request failed: {response.status_code} - {response.text}"

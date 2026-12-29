@@ -454,9 +454,14 @@ def _get_devices_from_dvmdb(
             devices = response["get_response"]
             logger.info(f"Retrieved {len(devices)} devices from {url}")
             return devices
-        else:
-            logger.warning(f"No devices returned from {url}: {response}")
-            return []
+        fmg_status = response.get("status")
+        if fmg_status not in (0, None):
+            # A refusal (for example an ADOM that does not exist): report it, do not read it as "no devices".
+            raise ConnectorError(
+                f"FortiManager could not list devices at {url} (status {fmg_status}). Check that the ADOM exists."
+            )
+        logger.warning(f"No devices returned from {url}: {response}")
+        return []
 
     except Exception as e:
         logger.error(f"Error querying /dvmdb/device: {str(e)}")
